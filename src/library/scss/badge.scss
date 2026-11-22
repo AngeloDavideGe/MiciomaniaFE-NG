@@ -1,0 +1,22 @@
+$badge-colors: (
+  1: #B8860B,
+  2: #C1663A,
+  3: #C75B5B,
+  4: #B03A73,
+  5: #7E3F8F,
+  6: #3F51B5,
+  7: #0F7B7B,
+  8: #2E7D5B,
+  9: #4A6FA5,
+  10: #5A6472,
+  11: #8E5A7E,
+  12: #A6762E,
+);
+
+@each $index, $color in $badge-colors {
+  .badge-color-#{$index} {
+    color: #fff;
+    background-color: $color;
+    border: 1px solid color-mix(in srgb, $color 70%, black);
+  }
+}

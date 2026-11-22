@@ -1,21 +1,25 @@
-import { CHART_COLORS } from '../../../../../../library/constants/utility.constant';
+import { Router } from '@angular/router';
 import { iTab } from '../../../../../../library/interfaces/navbar.interface';
-import { RecordColonne } from '../../../../../../library/interfaces/table.interface';
+import {
+  AzioniTabella,
+  RecordColonne,
+} from '../../../../../../library/interfaces/table.interface';
 import { ILang } from '../../../../../core/interfaces/lang.interface';
 import { Ruolo } from '../../../../../shared/enums/users.enum';
 import { UserParams } from '../../../../../shared/interfaces/users.interface';
 import { TabsRuoli } from '../models/ruoli.model';
+import { SafeHtml } from '@angular/platform-browser';
 
 export function getRuoliTabs(lang: ILang['Ruoli']['Tabs']): iTab[] {
   return [
     {
-      id: TabsRuoli.perRuolo,
-      label: lang.PerRuolo,
+      id: TabsRuoli.tutti,
+      label: lang.TuttiGliUtenti,
       color: 'var(--primary-light)',
     },
     {
-      id: TabsRuoli.tutti,
-      label: lang.TuttiGliUtenti,
+      id: TabsRuoli.perRuolo,
+      label: lang.PerRuolo,
       color: 'var(--primary-light)',
     },
   ];
@@ -54,12 +58,40 @@ export function getUsersByRole(
 }
 
 export function getBadgeRuoli(roles: Ruolo[]): Record<string, string> {
-  const badge = {} as Record<string, string>;
+  const badge: Record<string, string> = {};
 
-  roles.forEach((role: Ruolo, index: number) => {
-    const colore: string = CHART_COLORS[index];
-    badge[role] = `badge-chart-color-${colore.slice(1).toLowerCase()}`;
+  roles.forEach((role, index) => {
+    badge[role] = `badge-color-${index + 1}`;
   });
 
   return badge;
+}
+
+export function getAzioniRuoli(
+  router: Router,
+  eyeIcon: SafeHtml,
+): AzioniTabella<UserParams>[] {
+  return [
+    {
+      icona: eyeIcon,
+      titolo: 'Visualizza Profilo',
+      azione: (elem: UserParams) => router.navigate(['auth/user/' + elem.id]),
+    },
+  ];
+}
+
+export function getAzioniRuoliAll(
+  router: Router,
+  eyeIcon: SafeHtml,
+  editIcon: SafeHtml,
+  editAzione: (elem: UserParams) => void,
+): AzioniTabella<UserParams>[] {
+  return [
+    ...getAzioniRuoli(router, eyeIcon),
+    {
+      icona: editIcon,
+      titolo: 'Modifica Ruolo',
+      azione: (elem: UserParams) => editAzione(elem),
+    },
+  ];
 }

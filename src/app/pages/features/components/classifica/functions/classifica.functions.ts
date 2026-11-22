@@ -1,14 +1,14 @@
 import { iTab } from '../../../../../../library/interfaces/navbar.interface';
-import { RecordColonne } from '../../../../../../library/interfaces/table.interface';
-import {
-  Giocatore,
-  Squadra,
-} from '../../../../../shared/interfaces/opere.interface';
-import { ILang } from '../../../../../core/interfaces/lang.interface';
 import {
   SvgBar,
   SvgCircle,
 } from '../../../../../../library/interfaces/svg.interface';
+import { RecordColonne } from '../../../../../../library/interfaces/table.interface';
+import { ILang } from '../../../../../core/interfaces/lang.interface';
+import {
+  Giocatore,
+  Squadra,
+} from '../../../../../shared/interfaces/opere.interface';
 import { TabsClassifica } from '../models/classifica.model';
 
 export function getClassificaTabs(lang: ILang['Classifica']['Tabs']): iTab[] {
@@ -33,11 +33,11 @@ export function getClassificaTabs(lang: ILang['Classifica']['Tabs']): iTab[] {
 
 export function getBadgeTable(): Record<string, string> {
   return {
-    '#1': 'bg-success text-light rounded-pill px-2 py-1',
-    '#2': 'bg-secondary text-light rounded-pill px-2 py-1',
-    '#3': 'bg-warning text-dark rounded-pill px-2 py-1',
-    '#4': 'bg-info text-light rounded-pill px-2 py-1',
-    '#5': 'bg-light text-secondary rounded-pill px-2 py-1 border',
+    '#1': 'badge-color-1',
+    '#2': 'badge-color-2',
+    '#3': 'badge-color-3',
+    '#4': 'badge-color-4',
+    '#5': 'badge-color-5',
   };
 }
 
