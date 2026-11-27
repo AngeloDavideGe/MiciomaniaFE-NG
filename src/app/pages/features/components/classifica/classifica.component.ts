@@ -53,6 +53,7 @@ export class ClassificaComponent implements OnInit {
   private readonly appConfig = inject(AppConfigService);
 
   public readonly lang = this.appConfig.lang.Classifica;
+  public readonly picPage = this.appConfig.config.picsPage.classifica;
   public readonly tabs = getClassificaTabs(this.lang.Tabs);
   public readonly colonneGiocatori = getColonneTabellaGiocatori(
     this.lang.Colonne,

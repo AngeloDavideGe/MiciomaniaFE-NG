@@ -47,6 +47,7 @@ export class RuoliComponent implements OnInit {
 
   public readonly enumTabs = TabsRuoli;
   public readonly lang = this.appConfig.lang.Ruoli;
+  public readonly picPage = this.appConfig.config.picsPage.ruoli;
   public readonly roles = Object.values(Ruolo);
   public readonly tabs = getRuoliTabs(this.lang.Tabs);
   public readonly badgeRuoli = getBadgeRuoli(this.roles);

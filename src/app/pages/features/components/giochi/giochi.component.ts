@@ -36,6 +36,7 @@ export class GiochiComponent {
   private readonly router = inject(Router);
 
   public readonly lang = this.appConfig.lang.Giochi;
+  public readonly picPage = this.appConfig.config.picsPage.giochi;
   public readonly arrayRaggi = defaultGiochiArrayPags();
   public readonly giochiSelect = getGiochiCheckbox();
 

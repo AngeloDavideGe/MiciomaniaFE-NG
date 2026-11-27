@@ -75,6 +75,7 @@ export class CanzoniComponent implements OnInit {
   private appConfig = inject(AppConfigService);
 
   public readonly lang = this.appConfig.lang.Canzoni;
+  public readonly picPage = this.appConfig.config.picsPage.canzoni;
   public readonly categorie = getCanzoniSidebar(this.lang.Categorie);
   public readonly arrayRaggi = defaultCanzoniArrayPags();
 

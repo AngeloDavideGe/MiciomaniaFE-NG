@@ -53,6 +53,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
   public readonly lang = this.appConfig.lang.Profilo;
   public readonly tabs: iTab[] = getProfiloTabs(this.lang.Tabs);
   public readonly defaultPic = this.appConfig.config.defaultPicsUrl.user;
+  public readonly picPage = this.appConfig.config.picsPage.profilo;
   public readonly roleIcon: SafeHtml = getIconSafe(SOCIAL_ICONS.star, {
     stroke: 'currentColor',
     size: '1em',

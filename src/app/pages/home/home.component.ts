@@ -72,6 +72,7 @@ export class HomeComponent implements OnInit {
   private readonly confirmService = inject(ConfirmService);
 
   public readonly pic = this.appConfig.config.defaultPicsUrl.user;
+  public readonly picPage = this.appConfig.config.picsPage.home;
   public readonly maxUsers = this.appConfig.config.maxElement.users;
   private readonly keys = environment.LocalStorageKeys;
   public readonly arrayRaggi = defaultHomeArrayPags();

@@ -23,4 +23,13 @@ export interface IAppConfig {
     song: string;
     manga: string;
   };
+  picsPage: {
+    home: string;
+    ruoli: string;
+    profilo: string;
+    canzoni: string;
+    manga: string;
+    classifica: string;
+    giochi: string;
+  };
 }

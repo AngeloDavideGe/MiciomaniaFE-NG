@@ -81,6 +81,7 @@ export class MangaComponent implements OnInit {
     }),
   };
   public readonly lang = this.appConfig.lang.Manga;
+  public readonly picPage = this.appConfig.config.picsPage.manga;
   public readonly enumCategoria = CategorieManga;
   public readonly categorie = getMangaSidebar(this.lang.Categorie);
   public readonly sottoCategorie = getMangaSidebarSub(this.lang.Sottocategorie);
