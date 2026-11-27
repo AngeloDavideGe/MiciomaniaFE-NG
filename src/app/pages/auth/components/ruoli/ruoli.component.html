@@ -1,5 +1,3 @@
-<app-navbar-micio />
-
 <app-container-micio
   [titolo]="lang.Titolo"
   [descrizione]="lang.Descrizione"
@@ -29,16 +27,34 @@
       }
 
       @case (enumTabs.tutti) {
-        <app-table-indy
-          [elemTable]="allUsers()"
-          [titoloTabella]="lang.Tabs.TuttiGliUtenti"
-          [colonne]="columnsAll"
-          [noElement]="lang.NessunUtente"
-          [trackByKey]="'id'"
-          [recordBadge]="badgeRuoli"
-          [azioni]="azioniAll"
-        />
+        @if (allUsers().length > 0) {
+          <app-table-indy
+            [elemTable]="allUsers()"
+            [titoloTabella]="lang.Tabs.TuttiGliUtenti"
+            [colonne]="columnsAll"
+            [noElement]="lang.NessunUtente"
+            [trackByKey]="'id'"
+            [recordBadge]="badgeRuoli"
+            [azioni]="azioniAll"
+          />
+        }
       }
     }
   </div>
 </app-container-micio>
+
+@if (editRuoloOpen() && selectedUser()) {
+  <app-modal-indy
+    [title]="lang.Modale.Titolo"
+    [subtitle]="lang.Modale.Sottotitolo"
+    [width]="'md'"
+    (close)="editRuoloOpen.set(false); selectedUser.set(null)"
+  >
+    <div bodyModal>
+      <app-form-indy
+        [strutturaForm]="formEditRuolo()"
+        (invioDati)="updateRole($event)"
+      />
+    </div>
+  </app-modal-indy>
+}

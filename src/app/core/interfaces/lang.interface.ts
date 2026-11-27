@@ -153,6 +153,17 @@ export interface ILang {
     Titolo: string;
     Descrizione: string;
     NessunUtente: string;
+    VisualizzaProfilo: string;
+    ModificaRuolo: string;
+    Modale: {
+      Titolo: string;
+      Sottotitolo: string;
+      Form: {
+        IdUtente: string;
+        Ruolo: string;
+        ErroreRuolo: string;
+      };
+    };
     Tabs: {
       PerRuolo: string;
       TuttiGliUtenti: string;

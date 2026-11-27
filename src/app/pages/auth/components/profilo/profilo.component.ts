@@ -22,7 +22,6 @@ import { iTab } from '../../../../../library/interfaces/navbar.interface';
 import { DateFormatPipe } from '../../../../../library/pipes/date-format.pipe';
 import { AppConfigService } from '../../../../core/api/appConfig.service';
 import { ContaierMicioComponent } from '../../../../shared/components/container-micio.component';
-import { NavbarMicioComponent } from '../../../../shared/components/navbar-micio/navbar-micio.component';
 import { loadAllUsers } from '../../../../shared/functions/users.handler';
 import { User } from '../../../../shared/interfaces/users.interface';
 import { AuthService } from '../../../../shared/services/auth.service';
@@ -40,7 +39,6 @@ import { iProfilo, ProfilePost, TabsProfilo } from './models/profilo.model';
     ModalIndyComponent,
     EditUserComponent,
     DateFormatPipe,
-    NavbarMicioComponent,
     PostsUserComponent,
   ],
   templateUrl: './profilo.component.html',

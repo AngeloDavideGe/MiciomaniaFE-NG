@@ -68,30 +68,34 @@ export function getBadgeRuoli(roles: Ruolo[]): Record<string, string> {
 }
 
 export function getAzioniRuoli(
+  lang: ILang['Ruoli'],
   router: Router,
   eyeIcon: SafeHtml,
 ): AzioniTabella<UserParams>[] {
   return [
     {
       icona: eyeIcon,
-      titolo: 'Visualizza Profilo',
+      titolo: lang.VisualizzaProfilo,
       azione: (elem: UserParams) => router.navigate(['auth/user/' + elem.id]),
     },
   ];
 }
 
-export function getAzioniRuoliAll(
-  router: Router,
-  eyeIcon: SafeHtml,
+export function getAzioniEditRuolo(
+  permesso: boolean,
+  lang: ILang['Ruoli'],
   editIcon: SafeHtml,
   editAzione: (elem: UserParams) => void,
 ): AzioniTabella<UserParams>[] {
-  return [
-    ...getAzioniRuoli(router, eyeIcon),
-    {
-      icona: editIcon,
-      titolo: 'Modifica Ruolo',
-      azione: (elem: UserParams) => editAzione(elem),
-    },
-  ];
+  if (permesso) {
+    return [
+      {
+        icona: editIcon,
+        titolo: lang.ModificaRuolo,
+        azione: (elem: UserParams) => editAzione(elem),
+      },
+    ];
+  } else {
+    return [];
+  }
 }

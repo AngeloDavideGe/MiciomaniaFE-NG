@@ -162,6 +162,17 @@
     "Titolo": "User role management",
     "Descrizione": "View all users grouped by their role.",
     "NessunUtente": "No users found",
+    "VisualizzaProfilo": "View Profile",
+    "ModificaRuolo": "Edit Role",
+    "Modale": {
+      "Titolo": "Edit user role",
+      "Sottotitolo": "Select the role to assign to the user.",
+      "Form": {
+        "IdUtente": "User ID",
+        "Ruolo": "User role",
+        "ErroreRuolo": "Select a valid role"
+      }
+    },
     "Tabs": {
       "PerRuolo": "By role",
       "TuttiGliUtenti": "All users"

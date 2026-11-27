@@ -162,6 +162,17 @@
     "Titolo": "Gestione ruoli utenti",
     "Descrizione": "Visualizza tutti gli utenti suddivisi in base al loro ruolo.",
     "NessunUtente": "Nessun utente trovato",
+    "VisualizzaProfilo": "Visualizza Profilo",
+    "ModificaRuolo": "Modifica Ruolo",
+    "Modale": {
+      "Titolo": "Modifica ruolo utente",
+      "Sottotitolo": "Seleziona il ruolo da assegnare all'utente.",
+      "Form": {
+        "IdUtente": "ID utente",
+        "Ruolo": "Ruolo utente",
+        "ErroreRuolo": "Seleziona un ruolo valido"
+      }
+    },
     "Tabs": {
       "PerRuolo": "Per ruolo",
       "TuttiGliUtenti": "Tutti gli utenti"
