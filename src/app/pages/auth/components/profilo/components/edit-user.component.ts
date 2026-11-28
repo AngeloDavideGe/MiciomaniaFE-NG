@@ -45,7 +45,7 @@ export class EditUserComponent {
         ...user.credenziali,
         nome: value.account.nome,
         email: value.account.email,
-        password: value.account.password,
+        password: value.account.password || undefined,
       },
       iscrizione: {
         ...user.iscrizione,
@@ -74,10 +74,17 @@ export class EditUserComponent {
     handlerFunc<void>({
       callHttp: () => this.authService.updateUser(updatedUser, true),
       nextCall: () => {
-        this.authService.currentUser.set(updatedUser);
+        const safeUser: User = {
+          ...updatedUser,
+          credenziali: {
+            ...updatedUser.credenziali,
+            password: undefined,
+          },
+        };
+        this.authService.currentUser.set(safeUser);
         this.authService.accountsUser.update((accounts: User[]) =>
           accounts.map((account: User) =>
-            account.id === updatedUser.id ? updatedUser : account,
+            account.id === safeUser.id ? safeUser : account,
           ),
         );
         this.chiudi.emit();

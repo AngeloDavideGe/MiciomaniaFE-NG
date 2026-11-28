@@ -8,8 +8,6 @@
       <app-tabs-indy [tabs]="tabs" [(selectTab)]="currentTab" />
     </div>
 
-    <div class="u-mt-2"></div>
-
     @switch (currentTab()) {
       @case (enumTabs.perRuolo) {
         @for (role of roles; track role) {
@@ -29,6 +27,7 @@
       @case (enumTabs.tutti) {
         @if (allUsers().length > 0) {
           <app-table-indy
+            style="min-width: 0"
             [elemTable]="allUsers()"
             [titoloTabella]="lang.Tabs.TuttiGliUtenti"
             [colonne]="columnsAll"

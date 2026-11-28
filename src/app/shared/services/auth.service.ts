@@ -1,8 +1,10 @@
 import { HttpParams } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { getLocalStorage } from '../../../library/functions/storage.function';
 import { LOADING_CONTEXT } from '../../../library/interceptors/loading.interceptor';
+import { iProfilo } from '../../pages/auth/components/profilo/models/profilo.model';
 import { Ruolo } from '../enums/users.enum';
 import {
   CronUtenti,
@@ -11,15 +13,13 @@ import {
   UserToken,
 } from '../interfaces/users.interface';
 import { BaseMicioService } from './base-micio.service';
-import { environment } from '../../../environments/environment';
-import { iProfilo } from '../../pages/auth/components/profilo/models/profilo.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService extends BaseMicioService {
   private readonly keys = environment.LocalStorageKeys;
-  public token = signal<string | null>('');
+
   public currentUser = signal<User | null>(
     getLocalStorage<User | null>(this.keys.CURRENT_USER, null),
   );
@@ -44,16 +44,9 @@ export class AuthService extends BaseMicioService {
     });
   }
 
-  getUserByEmailAndPassword(
-    email: string,
-    password: string,
-  ): Observable<UserToken> {
-    const params = new HttpParams()
-      .set('email', email)
-      .set('password', password);
-
-    return this.getCustom<UserToken>('Utenti/get_utente_by_email', {
-      params: params,
+  login(email: string, password: string): Observable<UserToken> {
+    return this.postCustom<UserToken>('Utenti/login', {
+      body: { email, password },
       contexts: [{ contextToken: LOADING_CONTEXT, value: true }],
     });
   }
@@ -70,14 +63,18 @@ export class AuthService extends BaseMicioService {
   }
 
   getNotifiche(): Observable<CronUtenti[]> {
-    const params = new HttpParams().set(
-      'maxElems',
-      this.appConfig.config.maxElement.notifiche,
-    );
+    // if (!this.currentUser()) {
+    return of([]);
+    // }
 
-    return this.getCustom<CronUtenti[]>('Crono/get_notifiche', {
-      params: params,
-    });
+    // const params = new HttpParams().set(
+    //   'maxElems',
+    //   this.appConfig.config.maxElement.notifiche,
+    // );
+
+    // return this.getCustom<CronUtenti[]>('Crono/get_notifiche', {
+    //   params: params,
+    // });
   }
 
   postUser(

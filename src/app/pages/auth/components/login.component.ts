@@ -56,8 +56,7 @@ export class LoginComponent {
 
   public loginComplete(event: { email: string; password: string }): void {
     handlerFunc<UserToken>({
-      callHttp: () =>
-        this.authService.getUserByEmailAndPassword(event.email, event.password),
+      callHttp: () => this.authService.login(event.email, event.password),
       nextCall: (data: UserToken) => {
         this.authService.currentUser.set(data.user);
 
@@ -75,7 +74,6 @@ export class LoginComponent {
               index === accountIndex ? (data.user as User) : account,
             );
           });
-          this.authService.token.set(data.token);
           this.router.navigate(['home']);
         }
       },

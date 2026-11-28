@@ -245,7 +245,6 @@ export class HomeComponent implements OnInit {
       confirmFunc: () => {
         this.authService.currentUser.set(null);
         this.authService.accountsUser.set([]);
-        this.authService.token.set(null);
         removeLocalStorage(this.keys.CURRENT_USER);
         removeLocalStorage(this.keys.ACCOUNTS_USER);
         this.menuOpen.set('');

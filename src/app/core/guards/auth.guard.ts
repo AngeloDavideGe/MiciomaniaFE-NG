@@ -4,6 +4,7 @@ import { AuthService } from '../../shared/services/auth.service';
 import { AppConfigService } from '../api/appConfig.service';
 
 export const authGuard: CanActivateFn = () => authGuardFunc(true);
+export const loginGuard: CanActivateFn = () => loginGuardFunc();
 export const notAuthGuard: CanActivateFn = () => authGuardFunc(false);
 
 export const userGuard: CanActivateFn = () => userGuardFunc(true);
@@ -23,6 +24,23 @@ function authGuardFunc(cond: boolean): boolean {
     router.navigate(['/home']);
     return false;
   }
+}
+
+function loginGuardFunc(): boolean {
+  const router = inject(Router);
+  const authService = inject(AuthService);
+  const appConfig = inject(AppConfigService);
+
+  if (
+    !authService.currentUser() ||
+    authService.accountsUser().length <
+      appConfig.config.maxElement.users
+  ) {
+    return true;
+  }
+
+  router.navigate(['/home']);
+  return false;
 }
 
 function userGuardFunc(cond: boolean): boolean {

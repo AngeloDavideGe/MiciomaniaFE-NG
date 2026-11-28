@@ -27,7 +27,7 @@ export function getLoginForm(lang: ILang['Login']['Form']): RecordStruttura {
     },
     password: {
       titolo: lang.Password,
-      validators: [Validators.required, Validators.maxLength(20)],
+      validators: [Validators.required, Validators.maxLength(128)],
       tipo: 'Password',
       errorMessage: lang.ErrorePassword,
     },
@@ -62,7 +62,11 @@ export function getRegisterForm(
     },
     password: {
       titolo: lang.Password,
-      validators: [Validators.required, Validators.maxLength(20)],
+      validators: [
+        Validators.required,
+        Validators.minLength(12),
+        Validators.maxLength(128),
+      ],
       tipo: 'Password',
       errorMessage: lang.ErrorePassword,
     },
@@ -118,9 +122,9 @@ export function getEditUserForm(
         },
         password: {
           titolo: lang.Campi.Password,
-          validators: [Validators.required, Validators.maxLength(20)],
+          validators: [Validators.minLength(12), Validators.maxLength(128)],
           tipo: 'Password',
-          valueInit: user?.credenziali.password || '',
+          valueInit: '',
           errorMessage: lang.Errori.Password,
           onChange: (_value: string, form) => {
             form.get('confirmPassword')?.updateValueAndValidity();
@@ -129,10 +133,15 @@ export function getEditUserForm(
         confirmPassword: {
           titolo: lang.Campi.ConfermaPassword,
           validators: [
-            Validators.required,
             dynamicValidator(
-              (control: AbstractControl) =>
-                control.value === control.parent?.get('password')?.value,
+              (control: AbstractControl) => {
+                const password = control.parent?.get('password')?.value || '';
+                const confirmation = control.value || '';
+                return (
+                  (!password && !confirmation) ||
+                  (!!password && password === confirmation)
+                );
+              },
             ),
           ],
           tipo: 'Password',

@@ -12,18 +12,18 @@ export abstract class BaseService {
   protected http = inject(HttpClient);
 
   private readonly baseUrl: string;
-  private readonly headers: HttpHeaders;
+  private readonly getHeaders: () => HttpHeaders;
 
   constructor(config: BaseServiceConfig) {
     this.baseUrl = config.baseUrl;
-    this.headers = config.headers || new HttpHeaders();
+    this.getHeaders = config.getHeaders ?? (() => new HttpHeaders());
   }
 
   protected getCustom<T>(url: string, input?: HttpBaseInput): Observable<T> {
     const context: HttpContext = getContext(input?.contexts);
 
     return this.http.get<T>(`${this.baseUrl}${url}`, {
-      headers: this.headers,
+      headers: this.getHeaders(),
       params: input?.params,
       context: context,
     });
@@ -34,7 +34,7 @@ export abstract class BaseService {
     const context: HttpContext = getContext(input?.contexts);
 
     return this.http.post<T>(`${this.baseUrl}${url}`, body, {
-      headers: this.headers,
+      headers: this.getHeaders(),
       context: context,
     });
   }
@@ -44,7 +44,7 @@ export abstract class BaseService {
     const context: HttpContext = getContext(input?.contexts);
 
     return this.http.put<T>(`${this.baseUrl}${url}`, body, {
-      headers: this.headers,
+      headers: this.getHeaders(),
       context: context,
     });
   }
@@ -53,7 +53,7 @@ export abstract class BaseService {
     const context: HttpContext = getContext(input?.contexts);
 
     return this.http.delete<T>(`${this.baseUrl}${url}`, {
-      headers: this.headers,
+      headers: this.getHeaders(),
       context: context,
     });
   }
@@ -61,7 +61,7 @@ export abstract class BaseService {
 
 export interface BaseServiceConfig {
   baseUrl: string;
-  headers?: HttpHeaders;
+  getHeaders?: () => HttpHeaders;
 }
 
 function getContext(contexts: HttpContextInput[] = []): HttpContext {

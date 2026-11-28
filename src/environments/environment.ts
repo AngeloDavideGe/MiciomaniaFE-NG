@@ -11,6 +11,8 @@ export const environment: IEnvironment = {
   LocalStorageKeys: {
     CURRENT_USER: 'currentUtente',
     ACCOUNTS_USER: 'accountsUtente',
+    AUTH_TOKEN: 'authToken',
+    AUTH_TOKENS: 'authTokens',
     CURRENT_LANG: 'currentLingua',
     CURRENT_CURSOR: 'currentCursor',
   },

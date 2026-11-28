@@ -1,11 +1,5 @@
 export interface IAppConfig {
   HEADERS: {
-    CS: {
-      KEY: string;
-    };
-    PY: {
-      KEY: string;
-    };
     DB2: {
       KEY: string;
       STORAGE_KEY: string;

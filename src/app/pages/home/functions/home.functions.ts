@@ -174,7 +174,13 @@ export function getToggleProps(
                   authService.accountsUser.update((x: User[]) =>
                     x.filter((y: User) => y.id != currentUser.id),
                   );
-                  authService.currentUser.set(authService.accountsUser()[0]);
+                  const nextUser = authService.accountsUser()[0];
+                  if (nextUser) {
+                    authService.currentUser.set(nextUser);
+                  } else {
+                    authService.currentUser.set(null);
+                    router.navigate(['auth/login']);
+                  }
                 } else {
                   authService.accountsUser.set([]);
                   authService.currentUser.set(null);

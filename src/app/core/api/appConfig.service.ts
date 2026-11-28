@@ -7,7 +7,10 @@ import {
 } from '../../../library/functions/handler.function';
 import { IAppConfig } from '../interfaces/appConfig.interface';
 import { ILang } from '../interfaces/lang.interface';
-import { getLocalStorage } from '../../../library/functions/storage.function';
+import {
+  getLocalStorage,
+  getSessionStorage,
+} from '../../../library/functions/storage.function';
 import { LOADING_CONTEXT } from '../../../library/interceptors/loading.interceptor';
 import { environment } from '../../../environments/environment';
 import { IEnvironment } from '../../../environments/environment.interface';
@@ -27,6 +30,9 @@ export class AppConfigService {
   );
   public currentCursor = signal<string>(
     getLocalStorage<string>(this.keys.CURRENT_CURSOR, ''),
+  );
+  public token = signal<string | null>(
+    getSessionStorage<string | null>(this.keys.AUTH_TOKEN, null),
   );
 
   public config!: IAppConfig;

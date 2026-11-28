@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, userGuard } from '../../core/guards/auth.guard';
+import { authGuard, loginGuard } from '../../core/guards/auth.guard';
 import { ruoliUtentePermissionGuard } from '../../core/guards/permission.guard';
 
 export const AUTH_ROUTES: Routes = [
@@ -10,7 +10,7 @@ export const AUTH_ROUTES: Routes = [
         path: 'login',
         loadComponent: () =>
           import('./components/login.component').then((m) => m.LoginComponent),
-        canActivate: [authGuard],
+        canActivate: [loginGuard],
       },
       {
         path: 'register',
