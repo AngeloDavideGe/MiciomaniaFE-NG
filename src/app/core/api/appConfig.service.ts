@@ -1,19 +1,17 @@
 import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { forkJoin } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { IEnvironment } from '../../../environments/environment.interface';
 import {
   handlerFunc,
   handlerFuncAsync,
 } from '../../../library/functions/handler.function';
+import { getLocalStorage } from '../../../library/functions/storage.function';
+import { LOADING_CONTEXT } from '../../../library/interceptors/loading.interceptor';
+import { User } from '../../shared/interfaces/users.interface';
 import { IAppConfig } from '../interfaces/appConfig.interface';
 import { ILang } from '../interfaces/lang.interface';
-import {
-  getLocalStorage,
-  getSessionStorage,
-} from '../../../library/functions/storage.function';
-import { LOADING_CONTEXT } from '../../../library/interceptors/loading.interceptor';
-import { environment } from '../../../environments/environment';
-import { IEnvironment } from '../../../environments/environment.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -31,14 +29,17 @@ export class AppConfigService {
   public currentCursor = signal<string>(
     getLocalStorage<string>(this.keys.CURRENT_CURSOR, ''),
   );
-  public token = signal<string | null>(
-    getSessionStorage<string | null>(this.keys.AUTH_TOKEN, null),
-  );
+  public token = signal<string>('');
 
   public config!: IAppConfig;
   public lang!: ILang;
 
   public async loadConfig(): Promise<void> {
+    const currentUser = getLocalStorage<User | null>(
+      this.keys.CURRENT_USER,
+      null,
+    );
+
     return handlerFuncAsync<IConfigService>({
       callHttp: () =>
         forkJoin({
@@ -46,10 +47,17 @@ export class AppConfigService {
           lang: this.http.get<ILang>(
             `assets/lang/lang.${this.currentLang()}.json`,
           ),
+          token: currentUser
+            ? this.http.post<ITokenResponse>(
+                environment.BE.CS + '/Utenti/get_token',
+                { id: currentUser.id },
+              )
+            : of({ response: true, data: '' }),
         }),
       nextCall: (data: IConfigService) => {
         this.config = data.config;
         this.lang = data.lang;
+        this.token.set(data.token.data);
       },
     });
   }
@@ -71,6 +79,12 @@ export class AppConfigService {
 interface IConfigService {
   config: IAppConfig;
   lang: ILang;
+  token: ITokenResponse;
+}
+
+interface ITokenResponse {
+  response: boolean;
+  data: string;
 }
 
 export enum LangEnum {

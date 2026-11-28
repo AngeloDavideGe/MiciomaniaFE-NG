@@ -58,6 +58,7 @@ export class LoginComponent {
     handlerFunc<UserToken>({
       callHttp: () => this.authService.login(event.email, event.password),
       nextCall: (data: UserToken) => {
+        this.appConfig.token.set(data.token);
         this.authService.currentUser.set(data.user);
 
         if (data.user) {

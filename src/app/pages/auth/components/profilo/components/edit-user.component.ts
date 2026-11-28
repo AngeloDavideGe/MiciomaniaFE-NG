@@ -45,7 +45,7 @@ export class EditUserComponent {
         ...user.credenziali,
         nome: value.account.nome,
         email: value.account.email,
-        password: value.account.password || undefined,
+        password: value.account.password || '',
       },
       iscrizione: {
         ...user.iscrizione,
@@ -78,7 +78,7 @@ export class EditUserComponent {
           ...updatedUser,
           credenziali: {
             ...updatedUser.credenziali,
-            password: undefined,
+            password: '',
           },
         };
         this.authService.currentUser.set(safeUser);

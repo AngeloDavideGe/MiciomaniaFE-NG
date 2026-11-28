@@ -63,18 +63,18 @@ export class AuthService extends BaseMicioService {
   }
 
   getNotifiche(): Observable<CronUtenti[]> {
-    // if (!this.currentUser()) {
-    return of([]);
-    // }
+    if (!this.currentUser()) {
+      return of([]);
+    }
 
-    // const params = new HttpParams().set(
-    //   'maxElems',
-    //   this.appConfig.config.maxElement.notifiche,
-    // );
+    const params = new HttpParams().set(
+      'maxElems',
+      this.appConfig.config.maxElement.notifiche,
+    );
 
-    // return this.getCustom<CronUtenti[]>('Crono/get_notifiche', {
-    //   params: params,
-    // });
+    return this.getCustom<CronUtenti[]>('/Crono/get_notifiche', {
+      params: params,
+    });
   }
 
   postUser(
@@ -113,6 +113,7 @@ export class AuthService extends BaseMicioService {
 
     return this.putCustom<any>(`Utenti/update_utente/${user.id}`, {
       body: body,
+      requiresToken: true,
       contexts: [{ contextToken: LOADING_CONTEXT, value: valueContext }],
     });
   }
@@ -124,6 +125,7 @@ export class AuthService extends BaseMicioService {
 
     return this.putCustom<void>(`Utenti/update_ruolo_admin/${id}`, {
       body: body,
+      requiresToken: true,
       contexts: [{ contextToken: LOADING_CONTEXT, value: true }],
     });
   }

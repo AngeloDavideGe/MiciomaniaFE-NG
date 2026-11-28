@@ -16,7 +16,15 @@ import { ConfirmService } from '../../../library/dialogs/confirm/confirm.service
 import { gestisciCursore } from '../../../library/functions/cursor.functions';
 import { debounceTimeoutCustom } from '../../../library/functions/debounce.function';
 import { handlerFunc } from '../../../library/functions/handler.function';
+import { getIconSafe } from '../../../library/functions/icons.function';
 import { removeLocalStorage } from '../../../library/functions/storage.function';
+import { ACTION_ICONS } from '../../../library/icons/actions-icons.constant';
+import { DEVELOPMENT_ICONS } from '../../../library/icons/development-icons.constant';
+import { INTERFACE_ICONS } from '../../../library/icons/interface-icons.constant';
+import { LOCATION_ICONS } from '../../../library/icons/location-icons.constant';
+import { STATUS_ICONS } from '../../../library/icons/status-icons.constant';
+import { USER_ICONS } from '../../../library/icons/users-icons.constant';
+import { UTILITY_ICONS } from '../../../library/icons/utility-icons.constant';
 import { iCard } from '../../../library/interfaces/card.interface';
 import {
   ToggleProps,
@@ -33,22 +41,14 @@ import {
 } from '../../shared/interfaces/users.interface';
 import { AuthService } from '../../shared/services/auth.service';
 import { OpereService } from '../../shared/services/opere.service';
-import { FooterComponent } from './components/ui/footer/footer.component';
-import { SocialLinkComponent } from './components/ui/social-link/social-link.component';
 import {
   defaultHomeArrayPags,
   getCategorieCard,
   getToggleProps,
   HomeToggleIcons,
 } from './functions/home.functions';
-import { getIconSafe } from '../../../library/functions/icons.function';
-import { INTERFACE_ICONS } from '../../../library/icons/interface-icons.constant';
-import { USER_ICONS } from '../../../library/icons/users-icons.constant';
-import { LOCATION_ICONS } from '../../../library/icons/location-icons.constant';
-import { ACTION_ICONS } from '../../../library/icons/actions-icons.constant';
-import { UTILITY_ICONS } from '../../../library/icons/utility-icons.constant';
-import { DEVELOPMENT_ICONS } from '../../../library/icons/development-icons.constant';
-import { STATUS_ICONS } from '../../../library/icons/status-icons.constant';
+import { SocialLinkComponent } from './components/ui/social-link/social-link.component';
+import { FooterComponent } from './components/ui/footer/footer.component';
 
 @Component({
   selector: 'app-home',
@@ -248,6 +248,8 @@ export class HomeComponent implements OnInit {
         removeLocalStorage(this.keys.CURRENT_USER);
         removeLocalStorage(this.keys.ACCOUNTS_USER);
         this.menuOpen.set('');
+        this.authService.notifiche.set([]);
+        this.authService.notificheCaricate = false;
       },
     });
   }
@@ -260,7 +262,9 @@ export class HomeComponent implements OnInit {
       errorCall: () => (this.authService.notificheCaricate = false),
     });
 
-    this.authService.notificheCaricate = true;
+    if (this.appConfig.token() && this.authService.notifiche().length == 0) {
+      this.authService.notificheCaricate = true;
+    }
   }
 }
 

@@ -184,6 +184,8 @@ export function getToggleProps(
                 } else {
                   authService.accountsUser.set([]);
                   authService.currentUser.set(null);
+                  authService.notifiche.set([]);
+                  authService.notificheCaricate = false;
                 }
               },
             });

@@ -10,7 +10,6 @@ export interface IEnvironment {
     CURRENT_USER: string;
     ACCOUNTS_USER: string;
     AUTH_TOKEN: string;
-    AUTH_TOKENS: string;
     CURRENT_LANG: string;
     CURRENT_CURSOR: string;
   };

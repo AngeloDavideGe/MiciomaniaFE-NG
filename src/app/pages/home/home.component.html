@@ -1,14 +1,16 @@
 <app-navbar-indy>
   <div rightContent>
     <div class="elementi-laterali u-gap-3">
-      <app-toggle-indy
-        [icona]="notificheIcon"
-        [titolo]="lang().Notifiche"
-        [tipo]="'single'"
-        [toggleMenus]="notificheToggle()"
-        [toggleStyles]="toggleStylesNotifiche()"
-        [(menuOpen)]="menuOpen"
-      />
+      @if (authService.notifiche().length > 0) {
+        <app-toggle-indy
+          [icona]="notificheIcon"
+          [titolo]="lang().Notifiche"
+          [tipo]="'single'"
+          [toggleMenus]="notificheToggle()"
+          [toggleStyles]="toggleStylesNotifiche()"
+          [(menuOpen)]="menuOpen"
+        />
+      }
       <app-toggle-indy
         [icona]="impostazioniIcon"
         [titolo]="lang().Impostazioni"

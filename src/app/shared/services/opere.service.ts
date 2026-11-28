@@ -62,6 +62,7 @@ export class OpereService extends BaseMicioService {
     } else {
       return this.getCustom<OpereUtente>(
         `Manga/get_manga_utente/${currentUser?.id}`,
+        { requiresToken: true },
       );
     }
   }

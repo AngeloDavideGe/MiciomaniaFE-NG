@@ -47,8 +47,12 @@ export const errorInterceptor: HttpInterceptorFn = (
         }
 
         case 401: {
-          title = 'Non autorizzato';
-          message = 'Sessione scaduta';
+          if (!problem?.title) {
+            title = 'Non autorizzato';
+          }
+          if (!problem?.detail) {
+            message = 'Sessione scaduta';
+          }
           break;
         }
 

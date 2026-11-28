@@ -1,8 +1,7 @@
 import { HttpHeaders } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { BaseService } from '../../../library/services/base.service';
 import { environment } from '../../../environments/environment';
-import { getSessionStorage } from '../../../library/functions/storage.function';
+import { BaseService } from '../../../library/services/base.service';
 import { AppConfigService } from '../../core/api/appConfig.service';
 
 export type MicioDatabase = 'CS' | 'PY' | 'DB2';
@@ -15,20 +14,16 @@ export abstract class BaseMicioService extends BaseService {
 
     super({
       baseUrl: environment.BE[db],
-      getHeaders: () => getHeaders(),
+      getHeaders: () => getHeaders(appConfig),
     });
 
     this.appConfig = appConfig;
   }
 }
 
-function getHeaders(): HttpHeaders {
+function getHeaders(appConfig: AppConfigService): HttpHeaders {
   const headers = new HttpHeaders();
-
-  const token = getSessionStorage<string | null>(
-    environment.LocalStorageKeys.AUTH_TOKEN,
-    null,
-  );
+  const token: string | null = appConfig.token();
 
   return token ? headers.set('Authorization', `Bearer ${token}`) : headers;
 }

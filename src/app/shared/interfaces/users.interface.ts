@@ -16,7 +16,7 @@ export interface User {
 export interface Credenziali {
   nome: string;
   email: string;
-  password?: string;
+  password: string;
   profilePic: string | null;
 }
 
