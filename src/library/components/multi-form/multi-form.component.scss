@@ -49,16 +49,22 @@
 
       .array-item {
         position: relative;
+        display: flex;
+        flex-direction: column;
         border: 1px solid var(--border);
         border-radius: 10px;
         background: var(--background);
 
         .btn-remove {
-          display: block;
+          align-self: flex-end;
+          min-height: 2.75rem;
+          margin: 0 0.85rem 0.85rem;
+          padding: 0.65rem 1rem;
           border: 1px solid var(--primary-light);
-          border-radius: 8px;
+          border-radius: 10px;
           background: transparent;
           color: var(--primary-light);
+          font-size: 0.95rem;
           font-weight: 600;
           cursor: pointer;
           transition:

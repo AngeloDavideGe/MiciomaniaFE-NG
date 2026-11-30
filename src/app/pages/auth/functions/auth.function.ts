@@ -73,6 +73,44 @@ export function getRegisterForm(
   };
 }
 
+export function getChangePasswordForm(
+  lang: ILang['Profilo']['EditUser'],
+): RecordStruttura {
+  return {
+    password: {
+      titolo: lang.Campi.Password,
+      validators: [Validators.required, Validators.maxLength(128)],
+      tipo: 'Password',
+      errorMessage: lang.Errori.Password,
+    },
+    newPassword: {
+      titolo: lang.Campi.NewPassword,
+      validators: [
+        Validators.required,
+        Validators.minLength(12),
+        Validators.maxLength(128),
+      ],
+      tipo: 'Password',
+      errorMessage: lang.Errori.NewPassword,
+      onChange: (_value: string, form) => {
+        form.get('confirmPassword')?.updateValueAndValidity();
+      },
+    },
+    confirmPassword: {
+      titolo: lang.Campi.ConfermaPassword,
+      validators: [
+        Validators.required,
+        dynamicValidator(
+          (control: AbstractControl) =>
+            control.value === control.parent?.get('newPassword')?.value,
+        ),
+      ],
+      tipo: 'Password',
+      errorMessage: lang.Errori.ConfermaPassword,
+    },
+  };
+}
+
 export function getEditUserForm(
   user: User | null,
   lang: ILang['Profilo']['EditUser'],
@@ -119,34 +157,6 @@ export function getEditUserForm(
           tipo: 'Text',
           valueInit: user?.credenziali.email || '',
           errorMessage: lang.Errori.Email,
-        },
-        password: {
-          titolo: lang.Campi.Password,
-          validators: [Validators.minLength(12), Validators.maxLength(128)],
-          tipo: 'Password',
-          valueInit: '',
-          errorMessage: lang.Errori.Password,
-          onChange: (_value: string, form) => {
-            form.get('confirmPassword')?.updateValueAndValidity();
-          },
-        },
-        confirmPassword: {
-          titolo: lang.Campi.ConfermaPassword,
-          validators: [
-            dynamicValidator(
-              (control: AbstractControl) => {
-                const password = control.parent?.get('password')?.value || '';
-                const confirmation = control.value || '';
-                return (
-                  (!password && !confirmation) ||
-                  (!!password && password === confirmation)
-                );
-              },
-            ),
-          ],
-          tipo: 'Password',
-          valueInit: '',
-          errorMessage: lang.Errori.ConfermaPassword,
         },
       },
     },

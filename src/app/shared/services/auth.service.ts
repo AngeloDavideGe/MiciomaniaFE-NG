@@ -96,7 +96,11 @@ export class AuthService extends BaseMicioService {
     });
   }
 
-  updateUser(user: User, valueContext: boolean): Observable<any> {
+  updateUser(
+    user: User,
+    valueContext: boolean,
+    passwordChange?: { password: string; newPassword: string },
+  ): Observable<any> {
     const getCompleanno: Function = (data: Date) => {
       const date = new Date(data);
 
@@ -105,7 +109,11 @@ export class AuthService extends BaseMicioService {
         .padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
     };
 
-    const body: User = user;
+    const body: User & { password?: string; newPassword?: string } = {
+      ...user,
+      profile: { ...user.profile },
+      ...passwordChange,
+    };
 
     if (user.profile.compleanno) {
       body.profile.compleanno = getCompleanno(user.profile.compleanno);

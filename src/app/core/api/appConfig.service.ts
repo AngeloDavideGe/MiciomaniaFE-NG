@@ -1,6 +1,6 @@
 import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { forkJoin, of } from 'rxjs';
+import { forkJoin } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { IEnvironment } from '../../../environments/environment.interface';
 import {
@@ -35,11 +35,6 @@ export class AppConfigService {
   public lang!: ILang;
 
   public async loadConfig(): Promise<void> {
-    const currentUser = getLocalStorage<User | null>(
-      this.keys.CURRENT_USER,
-      null,
-    );
-
     return handlerFuncAsync<IConfigService>({
       callHttp: () =>
         forkJoin({
@@ -47,17 +42,10 @@ export class AppConfigService {
           lang: this.http.get<ILang>(
             `assets/lang/lang.${this.currentLang()}.json`,
           ),
-          token: currentUser
-            ? this.http.post<ITokenResponse>(
-                environment.BE.CS + '/Utenti/get_token',
-                { id: currentUser.id },
-              )
-            : of({ response: true, data: '' }),
         }),
       nextCall: (data: IConfigService) => {
         this.config = data.config;
         this.lang = data.lang;
-        this.token.set(data.token.data);
       },
     });
   }
@@ -74,12 +62,24 @@ export class AppConfigService {
       },
     });
   }
+
+  public requestToken(user: User | null): void {
+    if (user) {
+      handlerFunc<ITokenResponse>({
+        callHttp: () =>
+          this.http.post<ITokenResponse>(
+            environment.BE.CS + '/Utenti/get_token',
+            { id: user.id },
+          ),
+        nextCall: (value: ITokenResponse) => this.token.set(value.data),
+      });
+    }
+  }
 }
 
 interface IConfigService {
   config: IAppConfig;
   lang: ILang;
-  token: ITokenResponse;
 }
 
 interface ITokenResponse {

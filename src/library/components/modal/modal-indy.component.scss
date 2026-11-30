@@ -1,3 +1,5 @@
+@use '../../scss/mixin.scss' as mixin;
+
 .custom-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -106,7 +108,7 @@
 
 .custom-modal-body {
   padding: 0.5rem;
-  overflow-y: auto;
+  @include mixin.scrollbar-y();
   max-height: 70vh;
   color: var(--text);
 }

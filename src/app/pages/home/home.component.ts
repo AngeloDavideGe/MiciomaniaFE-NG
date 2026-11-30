@@ -225,12 +225,12 @@ export class HomeComponent implements OnInit {
       }
     });
 
+    effect(() => this.loadNotifiche());
     effect(() => gestisciCursore(this.appConfig.currentCursor()));
   }
 
   ngOnInit(): void {
     loadAllUsers(this.authService);
-    this.loadNotifiche();
   }
 
   @HostListener('window:resize')
@@ -255,14 +255,16 @@ export class HomeComponent implements OnInit {
   }
 
   private loadNotifiche(): void {
+    const token: string = this.appConfig.token();
+
     handlerFunc<CronUtenti[]>({
-      skipCall: this.authService.notificheCaricate,
+      skipCall: this.authService.notificheCaricate || !token,
       callHttp: () => this.authService.getNotifiche(),
       nextCall: (data: CronUtenti[]) => this.authService.notifiche.set(data),
       errorCall: () => (this.authService.notificheCaricate = false),
     });
 
-    if (this.appConfig.token() && this.authService.notifiche().length == 0) {
+    if (token && this.authService.notifiche().length == 0) {
       this.authService.notificheCaricate = true;
     }
   }

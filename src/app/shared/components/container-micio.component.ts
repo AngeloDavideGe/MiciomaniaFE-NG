@@ -13,7 +13,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       @if (customContent()) {
         <ng-content />
       } @else {
-        <div class="descrizione-micio'">
+        <div class="descrizione-micio">
           <div
             class="overlay"
             [style.background-image]="'url(' + immagine() + ')'"
@@ -45,6 +45,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       border: 1px solid var(--border);
       border-radius: 1.25rem;
       box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.25);
+      overflow: hidden;
 
       @media (max-width: 576px) {
         margin-inline: 0;
@@ -53,10 +54,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
       .descrizione-micio {
         width: 100%;
-        border-radius: 1.5rem;
+        border-radius: calc(1.25rem - 1px);
         overflow: hidden;
-        border: 1px solid var(--border);
-        box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.3);
       }
 
       .overlay {

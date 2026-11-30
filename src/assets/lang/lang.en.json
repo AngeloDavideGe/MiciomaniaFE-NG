@@ -204,6 +204,10 @@
       "PostFoto": "Photo posts"
     },
     "EditUser": {
+      "Tabs": {
+        "DatiUtente": "User data",
+        "Password": "Password"
+      },
       "Sezioni": {
         "Account": "Account",
         "Profilo": "Profile",
@@ -214,7 +218,8 @@
         "IdUtente": "User ID",
         "Nome": "Name",
         "Email": "Email",
-        "Password": "Password",
+        "Password": "Current password",
+        "NewPassword": "New password",
         "ConfermaPassword": "Confirm password",
         "Compleanno": "Birthday",
         "Biografia": "Bio",
@@ -228,7 +233,8 @@
       "Errori": {
         "Nome": "Name is required and can have a maximum of 30 characters",
         "Email": "Please enter a valid email address",
-        "Password": "Password is required and can have a maximum of 20 characters",
+        "Password": "Enter your current password",
+        "NewPassword": "The new password must be between 12 and 128 characters",
         "ConfermaPassword": "Passwords must match",
         "Piattaforma": "Please indicate the social platform",
         "LinkUsername": "Please enter the link or username"

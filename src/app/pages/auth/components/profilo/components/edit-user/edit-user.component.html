@@ -1,0 +1,29 @@
+<div class="edit-user-tabs">
+  <app-tabs-indy [tabs]="tabs" (clickTab)="currentTab.set($event)" />
+</div>
+
+<div [hidden]="currentTab() !== 'user-data'">
+  <app-multi-form
+    [strutturaForm]="formEditUser()"
+    (invioDati)="updateUser($event)"
+    (secondaryButton)="chiudi.emit()"
+  />
+</div>
+
+<div [hidden]="currentTab() !== 'password'">
+  <app-form-indy
+    #passwordForm
+    [strutturaForm]="formChangePassword"
+    [visualizzaPulsanti]="false"
+    (formValido)="passwordFormValid.set($event)"
+    (invioDati)="changePassword($event)"
+  />
+  <div class="form-actions">
+    <app-button-indy [text]="'Indietro'" (clickButton)="chiudi.emit()" />
+    <app-button-indy
+      [text]="'Invia'"
+      [disabled]="!passwordFormValid()"
+      (clickButton)="submitPassword()"
+    />
+  </div>
+</div>

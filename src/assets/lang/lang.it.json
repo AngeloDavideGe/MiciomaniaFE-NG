@@ -204,6 +204,10 @@
       "PostFoto": "Post con foto"
     },
     "EditUser": {
+      "Tabs": {
+        "DatiUtente": "Dati utente",
+        "Password": "Password"
+      },
       "Sezioni": {
         "Account": "Account",
         "Profilo": "Profilo",
@@ -214,7 +218,8 @@
         "IdUtente": "ID utente",
         "Nome": "Nome",
         "Email": "Email",
-        "Password": "Password",
+        "Password": "Password attuale",
+        "NewPassword": "Nuova password",
         "ConfermaPassword": "Conferma password",
         "Compleanno": "Compleanno",
         "Biografia": "Biografia",
@@ -228,7 +233,8 @@
       "Errori": {
         "Nome": "Il nome è obbligatorio e può avere massimo 30 caratteri",
         "Email": "Inserisci un indirizzo email valido",
-        "Password": "La password è obbligatoria e può avere massimo 20 caratteri",
+        "Password": "Inserisci la password attuale",
+        "NewPassword": "La nuova password deve avere almeno 12 caratteri e massimo 128",
         "ConfermaPassword": "Le password devono coincidere",
         "Piattaforma": "Indica la piattaforma social",
         "LinkUsername": "Inserisci il link o lo username"

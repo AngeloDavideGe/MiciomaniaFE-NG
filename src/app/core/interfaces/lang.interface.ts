@@ -189,6 +189,10 @@ export interface ILang {
     Modale: { Titolo: string; Sottotitolo: string };
     Tabs: { PostTesto: string; PostFoto: string };
     EditUser: {
+      Tabs: {
+        DatiUtente: string;
+        Password: string;
+      };
       Sezioni: {
         Account: string;
         Profilo: string;
@@ -200,6 +204,7 @@ export interface ILang {
         Nome: string;
         Email: string;
         Password: string;
+        NewPassword: string;
         ConfermaPassword: string;
         Compleanno: string;
         Biografia: string;
@@ -214,6 +219,7 @@ export interface ILang {
         Nome: string;
         Email: string;
         Password: string;
+        NewPassword: string;
         ConfermaPassword: string;
         Piattaforma: string;
         LinkUsername: string;

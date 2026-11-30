@@ -25,7 +25,7 @@ import { ContaierMicioComponent } from '../../../../shared/components/container-
 import { loadAllUsers } from '../../../../shared/functions/users.handler';
 import { User } from '../../../../shared/interfaces/users.interface';
 import { AuthService } from '../../../../shared/services/auth.service';
-import { EditUserComponent } from './components/edit-user.component';
+import { EditUserComponent } from './components/edit-user/edit-user.component';
 import { PostsUserComponent } from './components/posts-user/posts-user.component';
 import { getProfiloTabs } from './functions/profilo.function';
 import { iProfilo, ProfilePost, TabsProfilo } from './models/profilo.model';
