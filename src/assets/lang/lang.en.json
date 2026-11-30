@@ -23,6 +23,9 @@
       "CursoreBacchetta": "Sirius Gesualdo's wand",
       "CursoreCacciavite": "Bone screwdriver (Marrow)",
       "CursoreDisattiva": "Disable",
+      "Modalita": "Appearance",
+      "Light": "Light",
+      "Dark": "Dark",
       "LogoutTitolo": "Disconnect account",
       "LogoutMessaggio": "Do you really want to log out of"
     },

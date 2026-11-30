@@ -45,10 +45,19 @@
     cursor: pointer;
     transition: all 0.25s ease;
 
+    i {
+      color: var(--primary);
+      transition: color 0.25s ease;
+    }
+
     &:hover {
       background: var(--primary);
       box-shadow: var(--primary-shadow);
       transform: translateY(-2px);
+
+      i {
+        color: var(--badge-text);
+      }
     }
   }
 }
@@ -59,7 +68,7 @@
   border-radius: 1rem;
   overflow: auto;
   backdrop-filter: blur(20px);
-  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0.75rem 2rem var(--shadow-strong);
   color: var(--text);
 
   overflow-y: auto;

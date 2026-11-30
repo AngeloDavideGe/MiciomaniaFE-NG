@@ -16,7 +16,7 @@
   border-radius: 12px;
   border: 1px solid var(--border);
   backdrop-filter: blur(10px);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 24px var(--shadow-color);
 }
 
 // Pulsanti navigazione (prev/next)
@@ -123,7 +123,7 @@
 
     &:hover {
       transform: scale(1.05);
-      box-shadow: 0 0 24px rgba(138, 77, 255, 0.6);
+      box-shadow: var(--primary-glow);
     }
   }
 }

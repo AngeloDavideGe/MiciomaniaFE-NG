@@ -38,7 +38,7 @@ import { RouterLink } from '@angular/router';
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 1.25rem;
-      box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.2);
+      box-shadow: 0 0.75rem 2rem var(--shadow-color);
     }
 
     .permission-code {

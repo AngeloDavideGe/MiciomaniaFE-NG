@@ -42,12 +42,12 @@ export class NavbarMicioComponent {
   public readonly lang = this.appConfig.lang.Feature.Navbar;
   public readonly defaultPic = this.appConfig.config.defaultPicsUrl.user;
   public readonly searchIcon: SafeHtml = getIconSafe(INTERFACE_ICONS.search, {
-    stroke: 'white',
+    stroke: 'currentColor',
     size: '0.95rem',
   });
   public readonly chevronRightIcon: SafeHtml = getIconSafe(
     NAVIGATION_ICONS.chevronRight,
-    { stroke: 'white', size: '1em' },
+    { stroke: 'currentColor', size: '1em' },
   );
   public readonly pulsantiNavbar = getMicioNavbar(this.router, this.lang);
 

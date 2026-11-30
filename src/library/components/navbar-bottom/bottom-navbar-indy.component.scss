@@ -42,6 +42,10 @@
             background: var(--primary);
             box-shadow: var(--primary-shadow);
             transform: translateY(-3px);
+
+            i {
+              color: var(--badge-text);
+            }
           }
         }
 

@@ -14,8 +14,8 @@
       box-shadow 0.2s ease;
 
     &:hover {
-      border-color: rgba(183, 130, 255, 0.28);
-      box-shadow: 0 8px 24px rgba(var(--background-rgb), 0.3);
+      border-color: var(--primary-hover-border);
+      box-shadow: 0 8px 24px var(--shadow-color);
     }
 
     .section-header {
@@ -31,6 +31,10 @@
 
       &:hover {
         background: var(--primary);
+
+        .section-title {
+          color: var(--badge-text);
+        }
       }
 
       .section-title {

@@ -92,7 +92,7 @@
   padding: clamp(0.8rem, 2vw, 1.25rem);
   border: 1px solid var(--border);
   border-radius: 1.2rem;
-  background: rgba(var(--background-rgb), 0.38);
+  background: var(--surface-scrim);
 }
 
 .board-heading {
@@ -178,7 +178,7 @@ h3 {
   }
 
   &--miss {
-    background: rgba(var(--background-rgb), 0.7);
+    background: var(--surface-scrim-strong);
     color: var(--text-secondary);
   }
 }

@@ -73,7 +73,7 @@
 
     /* Scrollbar discreta */
     scrollbar-width: thin;
-    scrollbar-color: var(--card-light) transparent;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
 
     &::-webkit-scrollbar {
       width: 6px;
@@ -82,7 +82,7 @@
       background: transparent;
     }
     &::-webkit-scrollbar-thumb {
-      background: var(--card-light);
+      background: var(--scrollbar-thumb);
       border-radius: 999px;
     }
     &::-webkit-scrollbar-thumb:hover {

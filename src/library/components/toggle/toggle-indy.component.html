@@ -19,7 +19,6 @@
         <i
           class="u-mt-2"
           [innerHTML]="menuOpen() == titolo() ? iconX : icona()"
-          style="color: var(--primary)"
         ></i>
       </button>
 
@@ -51,6 +50,9 @@
                     </div>
                   } @else {
                     <div [innerHTML]="item.testo"></div>
+                  }
+                  @if (item.selezionato) {
+                    <span class="selected" aria-hidden="true">✓</span>
                   }
                 </a>
               </li>
@@ -92,6 +94,9 @@
                         <img class="img-icona" [src]="item.image" />
                       }
                       {{ item.testo }}
+                      @if (item.selezionato) {
+                        <span class="selected" aria-hidden="true">✓</span>
+                      }
                     </a>
                   </li>
                 }

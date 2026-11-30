@@ -23,7 +23,9 @@ import { ACTION_ICONS } from '../../icons/actions-icons.constant';
   styleUrl: './toggle-indy.component.scss',
 })
 export class ToggleIndyComponent {
-  public readonly iconX = getIconSafe(ACTION_ICONS.x, { stroke: 'white' });
+  public readonly iconX = getIconSafe(ACTION_ICONS.x, {
+    stroke: 'currentColor',
+  });
   public currentButton = signal<string>('');
 
   public titolo = input<string>('');
@@ -31,7 +33,7 @@ export class ToggleIndyComponent {
   public imgIcona = input<string>('');
   public dimToggleIcona = input<string>('2.5rem');
   public icona = input<SafeHtml>(
-    getIconSafe(DATA_ICONS.list, { stroke: 'white' }),
+    getIconSafe(DATA_ICONS.list, { stroke: 'currentColor' }),
   );
   public toggleMenus = input<ToggleProps[]>([]);
   public toggleStyles = input<ToggleStyles>({});

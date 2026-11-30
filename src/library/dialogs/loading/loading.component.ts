@@ -22,7 +22,7 @@ import { Component } from '@angular/core';
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(var(--background-rgb), 0.85);
+        background: var(--modal-backdrop);
         backdrop-filter: blur(6px);
         -webkit-backdrop-filter: blur(6px);
         z-index: 1060;

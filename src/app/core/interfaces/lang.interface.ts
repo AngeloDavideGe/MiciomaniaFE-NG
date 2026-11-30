@@ -23,6 +23,9 @@ export interface ILang {
       CursoreBacchetta: string;
       CursoreCacciavite: string;
       CursoreDisattiva: string;
+      Modalita: string;
+      Light: string;
+      Dark: string;
       LogoutTitolo: string;
       LogoutMessaggio: string;
     };

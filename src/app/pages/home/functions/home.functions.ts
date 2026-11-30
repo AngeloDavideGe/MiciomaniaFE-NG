@@ -16,6 +16,7 @@ import { ILang } from '../../../core/interfaces/lang.interface';
 import { User } from '../../../shared/interfaces/users.interface';
 import { AuthService } from '../../../shared/services/auth.service';
 import { Permessi } from '../../../shared/enums/users.enum';
+import { ThemeMode } from '../../../../library/functions/theme.function';
 
 export function getCategorieCard(lang: ILang['Home']): iCard[] {
   return [
@@ -61,6 +62,8 @@ export function getToggleProps(
   appConfig: AppConfigService,
   lang: ILang['Home']['Toggle'],
   icons: HomeToggleIcons,
+  themeMode: ThemeMode,
+  changeTheme: (theme: ThemeMode) => void,
 ): ToggleProps[] {
   const accountsUser: User[] = authService.accountsUser();
   const currentUser: User | null = authService.currentUser();
@@ -153,9 +156,30 @@ export function getToggleProps(
               ? icons.selectedLanguage
               : icons.language,
           condition: true,
+          selezionato: appConfig.currentLang() == x,
           azione: () => appConfig.changeLang(x),
         };
       }),
+    },
+    {
+      titolo: lang.Modalita,
+      icona: themeMode === 'light' ? icons.light : icons.dark,
+      menuElementi: [
+        {
+          testo: lang.Light,
+          icona: icons.light,
+          selezionato: themeMode === 'light',
+          condition: true,
+          azione: () => changeTheme('light'),
+        },
+        {
+          testo: lang.Dark,
+          icona: icons.dark,
+          selezionato: themeMode === 'dark',
+          condition: true,
+          azione: () => changeTheme('dark'),
+        },
+      ],
     },
     {
       titolo: lang.Auth,
@@ -229,6 +253,8 @@ export interface HomeToggleIcons {
   globe: SafeHtml;
   selectedLanguage: SafeHtml;
   language: SafeHtml;
+  light: SafeHtml;
+  dark: SafeHtml;
   auth: SafeHtml;
   logout: SafeHtml;
   login: SafeHtml;

@@ -80,7 +80,7 @@
     font-weight: 600;
 
     &:hover {
-      background: rgba(138, 77, 255, 0.12);
+      background: var(--primary-muted);
     }
   }
 }
@@ -129,7 +129,7 @@
   align-self: center;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background: rgba(9, 9, 19, 0.25);
+  background: var(--surface-overlay);
 
   div {
     display: grid;

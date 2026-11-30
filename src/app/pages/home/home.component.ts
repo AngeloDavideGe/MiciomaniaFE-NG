@@ -18,6 +18,7 @@ import { debounceTimeoutCustom } from '../../../library/functions/debounce.funct
 import { handlerFunc } from '../../../library/functions/handler.function';
 import { getIconSafe } from '../../../library/functions/icons.function';
 import { removeLocalStorage } from '../../../library/functions/storage.function';
+import { setTheme, ThemeMode } from '../../../library/functions/theme.function';
 import { ACTION_ICONS } from '../../../library/icons/actions-icons.constant';
 import { DEVELOPMENT_ICONS } from '../../../library/icons/development-icons.constant';
 import { INTERFACE_ICONS } from '../../../library/icons/interface-icons.constant';
@@ -77,13 +78,13 @@ export class HomeComponent implements OnInit {
   private readonly keys = environment.LocalStorageKeys;
   public readonly arrayRaggi = defaultHomeArrayPags();
   public readonly notificheIcon = getIconSafe(INTERFACE_ICONS.bell, {
-    stroke: 'white',
+    stroke: 'currentColor',
   });
   public readonly impostazioniIcon = getIconSafe(INTERFACE_ICONS.settings, {
-    stroke: 'white',
+    stroke: 'currentColor',
   });
   public readonly aggiungiAccountIcon = getIconSafe(USER_ICONS.userPlus, {
-    stroke: 'white',
+    stroke: 'currentColor',
   });
   private readonly toggleIcons: HomeToggleIcons = {
     account: getIconSafe(USER_ICONS.userCircle),
@@ -99,6 +100,8 @@ export class HomeComponent implements OnInit {
     globe: getIconSafe(LOCATION_ICONS.globe),
     selectedLanguage: getIconSafe(STATUS_ICONS.checkCircle),
     language: getIconSafe(LOCATION_ICONS.globe),
+    light: getIconSafe(INTERFACE_ICONS.sun),
+    dark: getIconSafe(INTERFACE_ICONS.moon),
     auth: getIconSafe(USER_ICONS.lock),
     logout: getIconSafe(USER_ICONS.logOut),
     login: getIconSafe(USER_ICONS.logIn),
@@ -107,6 +110,7 @@ export class HomeComponent implements OnInit {
   private openNow: boolean = true;
   public menuOpen = signal<string>('');
   public isMobile = signal<boolean>(window.innerWidth < 768);
+  public themeMode = signal<ThemeMode>(setTheme());
 
   public lang = computed<ILang['Home']>(() => {
     this.appConfig.currentLang();
@@ -123,6 +127,8 @@ export class HomeComponent implements OnInit {
       this.appConfig,
       this.lang().Toggle,
       this.toggleIcons,
+      this.themeMode(),
+      (theme: ThemeMode) => this.themeMode.set(setTheme(theme)),
     ),
   );
 

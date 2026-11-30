@@ -2,6 +2,7 @@ import { Component, HostListener, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { environment } from '../environments/environment';
 import { gestisciCursore } from '../library/functions/cursor.functions';
+import { setTheme } from '../library/functions/theme.function';
 import { setLocalStorage } from '../library/functions/storage.function';
 import { AppConfigService, LangEnum } from './core/api/appConfig.service';
 import { User } from './shared/interfaces/users.interface';
@@ -28,6 +29,7 @@ export class AppComponent implements OnInit {
   private readonly keys = environment.LocalStorageKeys;
 
   ngOnInit(): void {
+    setTheme();
     this.appConfig.requestToken(this.authService.currentUser());
     gestisciCursore(this.appConfig.currentCursor());
   }

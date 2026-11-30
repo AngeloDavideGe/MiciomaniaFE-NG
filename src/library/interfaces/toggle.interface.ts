@@ -13,6 +13,7 @@ export interface MenuElements {
   sottotitolo?: string;
   icona?: SafeHtml;
   image?: string;
+  selezionato?: boolean;
   condition: boolean;
 }
 

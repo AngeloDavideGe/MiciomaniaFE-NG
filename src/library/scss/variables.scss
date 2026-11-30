@@ -1,14 +1,120 @@
-:root {
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
   --background: #090913;
   --background-rgb: 9, 9, 19;
   --card: #11111d;
   --card-light: #17172a;
   --primary: #8a4dff;
   --primary-light: #b782ff;
+  --primary-rgb: 138, 77, 255;
+  --primary-light-rgb: 183, 130, 255;
   --text: #f5f5f7;
+  --text-rgb: 245, 245, 247;
   --text-secondary: #a3a3c2;
-  --border: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
   --navbar-bg: rgba(var(--background-rgb), 0.97);
-  --primary-shadow: 0 0 18px rgba(138, 77, 255, 0.45);
+  --primary-shadow: 0 0 18px rgba(var(--primary-rgb), 0.4);
   --badge-text: #ffffff;
+
+  --primary-subtle: rgba(var(--primary-rgb), 0.05);
+  --primary-soft: rgba(var(--primary-rgb), 0.08);
+  --primary-muted: rgba(var(--primary-rgb), 0.12);
+  --primary-active: rgba(var(--primary-rgb), 0.15);
+  --primary-orb: rgba(var(--primary-rgb), 0.4);
+  --primary-orb-light: rgba(var(--primary-light-rgb), 0.3);
+  --primary-light-soft: rgba(var(--primary-light-rgb), 0.08);
+  --primary-border: rgba(var(--primary-rgb), 0.35);
+  --primary-hover-border: rgba(var(--primary-light-rgb), 0.28);
+  --primary-focus-ring: rgba(var(--primary-rgb), 0.12);
+  --primary-glow: 0 0 24px rgba(var(--primary-rgb), 0.6);
+  --primary-glow-soft: 0 0 24px rgba(var(--primary-rgb), 0.35);
+  --primary-text-glow: 0 0 12px rgba(var(--primary-rgb), 0.45);
+  --neutral-hover-border: rgba(var(--text-rgb), 0.2);
+  --scrollbar-track: rgba(255, 255, 255, 0.03);
+  --scrollbar-thumb: rgba(var(--text-rgb), 0.2);
+  --surface-overlay: rgba(var(--background-rgb), 0.6);
+  --modal-backdrop: rgba(var(--background-rgb), 0.78);
+  --surface-scrim: rgba(var(--background-rgb), 0.38);
+  --surface-scrim-strong: rgba(var(--background-rgb), 0.7);
+  --shadow-color: rgba(0, 0, 0, 0.35);
+  --shadow-strong: rgba(0, 0, 0, 0.5);
+  --modal-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5), var(--primary-shadow);
+  --button-background: var(--primary);
+
+  --bg-light: var(--card);
+  --surface-color: var(--card-light);
+  --border-color: var(--border);
+  --border-light: var(--border);
+  --border-hover: var(--border-strong);
+  --text-color: var(--text);
+  --text-muted: var(--text-secondary);
+  --primary-color: var(--primary);
+  --primary-hover: var(--primary-light);
+  --bg-hover: var(--primary-soft);
+  --bg-active: var(--primary-muted);
+  --red-miciomania: #c62828;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --background: #f4f5fa;
+  --background-rgb: 244, 245, 250;
+  --card: #ffffff;
+  --card-light: #eef0f7;
+  --primary: #6237b2;
+  --primary-light: #7547c4;
+  --primary-rgb: 98, 55, 178;
+  --primary-light-rgb: 117, 71, 196;
+  --text: #201d2b;
+  --text-rgb: 32, 29, 43;
+  --text-secondary: #5e6072;
+  --border: rgba(32, 29, 43, 0.12);
+  --border-strong: rgba(32, 29, 43, 0.2);
+  --navbar-bg: rgba(var(--background-rgb), 0.96);
+  --primary-shadow: 0 0 18px rgba(var(--primary-rgb), 0.2);
+  --badge-text: #ffffff;
+
+  --primary-subtle: rgba(var(--primary-rgb), 0.04);
+  --primary-soft: rgba(var(--primary-rgb), 0.07);
+  --primary-muted: rgba(var(--primary-rgb), 0.11);
+  --primary-active: rgba(var(--primary-rgb), 0.14);
+  --primary-orb: rgba(var(--primary-rgb), 0.18);
+  --primary-orb-light: rgba(var(--primary-light-rgb), 0.12);
+  --primary-light-soft: rgba(var(--primary-light-rgb), 0.08);
+  --primary-border: rgba(var(--primary-rgb), 0.3);
+  --primary-hover-border: rgba(var(--primary-light-rgb), 0.38);
+  --primary-focus-ring: rgba(var(--primary-rgb), 0.16);
+  --primary-glow: 0 0 20px rgba(var(--primary-rgb), 0.25);
+  --primary-glow-soft: 0 0 20px rgba(var(--primary-rgb), 0.16);
+  --primary-text-glow: 0 0 12px rgba(var(--primary-rgb), 0.25);
+  --neutral-hover-border: rgba(var(--text-rgb), 0.24);
+  --scrollbar-track: rgba(var(--text-rgb), 0.04);
+  --scrollbar-thumb: rgba(var(--text-rgb), 0.2);
+  --surface-overlay: rgba(var(--background-rgb), 0.04);
+  --modal-backdrop: rgba(var(--text-rgb), 0.48);
+  --surface-scrim: rgba(var(--text-rgb), 0.18);
+  --surface-scrim-strong: rgba(var(--text-rgb), 0.4);
+  --shadow-color: rgba(32, 29, 43, 0.14);
+  --shadow-strong: rgba(32, 29, 43, 0.24);
+  --modal-shadow:
+    0 24px 60px rgba(32, 29, 43, 0.2), var(--primary-shadow);
+  --button-background: var(--primary);
+
+  --bg-light: var(--card);
+  --surface-color: var(--card-light);
+  --border-color: var(--border);
+  --border-light: var(--border);
+  --border-hover: var(--border-strong);
+  --text-color: var(--text);
+  --text-muted: var(--text-secondary);
+  --primary-color: var(--primary);
+  --primary-hover: var(--primary-light);
+  --bg-hover: var(--primary-soft);
+  --bg-active: var(--primary-muted);
+  --red-miciomania: #b42332;
 }
