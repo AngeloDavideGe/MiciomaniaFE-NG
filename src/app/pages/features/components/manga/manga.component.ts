@@ -64,12 +64,8 @@ export class MangaComponent implements OnInit {
   private readonly opereService = inject(OpereService);
   private readonly authService = inject(AuthService);
   private readonly appConfig = inject(AppConfigService);
-  public readonly favoriteIcon: SafeHtml = getIconSafe(SOCIAL_ICONS.heart, {
-    stroke: 'currentColor',
-  });
-  public readonly readingIcon: SafeHtml = getIconSafe(INTERFACE_ICONS.eye, {
-    stroke: 'currentColor',
-  });
+  public readonly favoriteIcon: SafeHtml = getIconSafe(SOCIAL_ICONS.heart);
+  public readonly readingIcon: SafeHtml = getIconSafe(INTERFACE_ICONS.eye);
   public readonly toolbarIcons: OpereToolbarIcons = {
     book: getIconSafe(FILE_ICONS.fileText, {
       stroke: 'currentColor',

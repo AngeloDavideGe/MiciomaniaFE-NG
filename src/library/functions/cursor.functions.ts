@@ -3,6 +3,7 @@ import { DEVELOPMENT_ICONS } from '../icons/development-icons.constant';
 import { LOCATION_ICONS } from '../icons/location-icons.constant';
 import { UTILITY_ICONS } from '../icons/utility-icons.constant';
 import { IconOptions } from './icons.function';
+import { ThemeMode } from './theme.function';
 
 const cursorIcons: Record<string, (options?: IconOptions) => string> = {
   eyedropper: LOCATION_ICONS.locate,
@@ -14,7 +15,7 @@ const cursorIcons: Record<string, (options?: IconOptions) => string> = {
 
 export async function gestisciCursore(
   icona: string,
-  colore: string = '#000000',
+  theme: ThemeMode = 'dark',
 ): Promise<void> {
   const body = document.body;
 
@@ -23,7 +24,9 @@ export async function gestisciCursore(
     return;
   }
 
-  const svg = getCursorSvg(icona, colore);
+  const coloreCursore = theme === 'light' ? '#000000' : '#ffffff';
+
+  const svg = getCursorSvg(icona, coloreCursore);
   if (!svg) {
     console.warn('Cursor icon is not supported.');
     resetCursor(body);

@@ -19,13 +19,8 @@ import { handlerFunc } from '../../../library/functions/handler.function';
 import { getIconSafe } from '../../../library/functions/icons.function';
 import { removeLocalStorage } from '../../../library/functions/storage.function';
 import { setTheme, ThemeMode } from '../../../library/functions/theme.function';
-import { ACTION_ICONS } from '../../../library/icons/actions-icons.constant';
-import { DEVELOPMENT_ICONS } from '../../../library/icons/development-icons.constant';
 import { INTERFACE_ICONS } from '../../../library/icons/interface-icons.constant';
-import { LOCATION_ICONS } from '../../../library/icons/location-icons.constant';
-import { STATUS_ICONS } from '../../../library/icons/status-icons.constant';
 import { USER_ICONS } from '../../../library/icons/users-icons.constant';
-import { UTILITY_ICONS } from '../../../library/icons/utility-icons.constant';
 import { iCard } from '../../../library/interfaces/card.interface';
 import {
   ToggleProps,
@@ -35,21 +30,25 @@ import { AppConfigService } from '../../core/api/appConfig.service';
 import { ILang } from '../../core/interfaces/lang.interface';
 import { ContaierMicioComponent } from '../../shared/components/container-micio.component';
 import { loadAllUsers } from '../../shared/functions/users.handler';
-import {
-  CronUtenti,
-  User,
-  UserParams,
-} from '../../shared/interfaces/users.interface';
+import { CronUtenti, User } from '../../shared/interfaces/users.interface';
 import { AuthService } from '../../shared/services/auth.service';
 import { OpereService } from '../../shared/services/opere.service';
+import { FooterComponent } from './components/ui/footer/footer.component';
+import { SocialLinkComponent } from './components/ui/social-link/social-link.component';
+import {
+  accountToggleComputed,
+  notificheToggleComputed,
+  toggleStylesNotificheComputed,
+  userPicComputed,
+  usersPicComputed,
+} from './functions/home-computed.functions';
+import { getHomeIcons } from './functions/home-icons.functions';
 import {
   defaultHomeArrayPags,
   getCategorieCard,
   getToggleProps,
-  HomeToggleIcons,
 } from './functions/home.functions';
-import { SocialLinkComponent } from './components/ui/social-link/social-link.component';
-import { FooterComponent } from './components/ui/footer/footer.component';
+import { UserReduced } from './models/home.model';
 
 @Component({
   selector: 'app-home',
@@ -77,35 +76,10 @@ export class HomeComponent implements OnInit {
   public readonly maxUsers = this.appConfig.config.maxElement.users;
   private readonly keys = environment.LocalStorageKeys;
   public readonly arrayRaggi = defaultHomeArrayPags();
-  public readonly notificheIcon = getIconSafe(INTERFACE_ICONS.bell, {
-    stroke: 'currentColor',
-  });
-  public readonly impostazioniIcon = getIconSafe(INTERFACE_ICONS.settings, {
-    stroke: 'currentColor',
-  });
-  public readonly aggiungiAccountIcon = getIconSafe(USER_ICONS.userPlus, {
-    stroke: 'currentColor',
-  });
-  private readonly toggleIcons: HomeToggleIcons = {
-    account: getIconSafe(USER_ICONS.userCircle),
-    profile: getIconSafe(USER_ICONS.user),
-    roles: getIconSafe(USER_ICONS.users),
-    cursor: getIconSafe(LOCATION_ICONS.navigation),
-    eyedropper: getIconSafe(LOCATION_ICONS.locate),
-    feather: getIconSafe(ACTION_ICONS.edit),
-    lightning: getIconSafe(UTILITY_ICONS.zap),
-    wand: getIconSafe(ACTION_ICONS.sliders),
-    screwdriver: getIconSafe(DEVELOPMENT_ICONS.code),
-    cancel: getIconSafe(STATUS_ICONS.xCircle),
-    globe: getIconSafe(LOCATION_ICONS.globe),
-    selectedLanguage: getIconSafe(STATUS_ICONS.checkCircle),
-    language: getIconSafe(LOCATION_ICONS.globe),
-    light: getIconSafe(INTERFACE_ICONS.sun),
-    dark: getIconSafe(INTERFACE_ICONS.moon),
-    auth: getIconSafe(USER_ICONS.lock),
-    logout: getIconSafe(USER_ICONS.logOut),
-    login: getIconSafe(USER_ICONS.logIn),
-  };
+  private readonly toggleIcons = getHomeIcons();
+  public readonly notificheIcon = getIconSafe(INTERFACE_ICONS.bell);
+  public readonly impostazioniIcon = getIconSafe(INTERFACE_ICONS.settings);
+  public readonly aggiungiAccountIcon = getIconSafe(USER_ICONS.userPlus);
 
   private openNow: boolean = true;
   public menuOpen = signal<string>('');
@@ -132,107 +106,45 @@ export class HomeComponent implements OnInit {
     ),
   );
 
-  public imgToggle = computed<string>(() => {
-    const user: User | null = this.authService.currentUser();
+  public imgToggle = computed<string>(() =>
+    userPicComputed(this.authService.currentUser(), this.pic),
+  );
 
-    if (!user || !user.credenziali || !user.credenziali.profilePic) {
-      return this.pic;
-    } else {
-      return user.credenziali.profilePic;
-    }
-  });
-
-  public accountToggle = computed<ToggleProps[]>(() => {
-    const user: User | null = this.authService.currentUser();
-    const accounts: User[] = this.authService.accountsUser();
-    const lingua: ILang['Home'] = this.lang();
-
-    return [
-      {
-        titolo: lingua.AccountMenuTitolo,
-        menuElementi: accounts.map((account: User) => ({
-          testo: account.credenziali.nome,
-          sottotitolo: account.id,
-          selezionato: account.id === user?.id,
-          image: account?.credenziali?.profilePic || this.pic,
-          condition: true,
-          azione: () => {
-            this.authService.currentUser.set(account);
-            this.menuOpen.set('');
-          },
-        })),
+  public accountToggle = computed<ToggleProps[]>(() =>
+    accountToggleComputed(
+      this.authService.currentUser(),
+      this.authService.accountsUser(),
+      this.lang(),
+      this.pic,
+      (account: User) => {
+        this.authService.currentUser.set(account);
+        this.menuOpen.set('');
       },
-    ];
-  });
+    ),
+  );
 
-  public userPic = computed<Record<string, UserReduced> | null>(() => {
-    const users: UserParams[] = this.authService.users();
+  public userPic = computed<Record<string, UserReduced> | null>(() =>
+    usersPicComputed(this.authService.users(), this.pic),
+  );
 
-    if (users.length == 0) {
-      return null;
-    }
-
-    return users.reduce(
-      (record, utente) => {
-        record[utente.id] = {
-          nome: utente.nome,
-          pic: utente.profilePic || this.pic,
-        };
-
-        return record;
-      },
-      {} as Record<string, UserReduced>,
-    );
-  });
-
-  public notificheToggle = computed<ToggleProps[]>(() => {
-    const notifiche: CronUtenti[] = this.authService.notifiche();
-    const usersPic: Record<string, UserReduced> | null = this.userPic();
-
-    if (notifiche.length == 0 || !usersPic) {
-      return [];
-    }
-
-    const toggle: ToggleProps = {
-      titolo: '',
-      menuElementi: notifiche.map((x: CronUtenti) => ({
-        azione: () => {},
-        testo: x.idUtente + x.azione,
-        condition: true,
-        image: usersPic[x.idUtente]?.pic || this.pic,
-      })),
-    };
-
-    return [toggle];
-  });
+  public notificheToggle = computed<ToggleProps[]>(() =>
+    notificheToggleComputed(
+      this.authService.notifiche(),
+      this.userPic(),
+      this.pic,
+    ),
+  );
 
   public toggleStylesNotifiche = computed<ToggleStyles>(() =>
-    this.isMobile()
-      ? { width: '100%', height: '100vh' }
-      : {
-          width: 'min(22rem, calc(100vw - 2rem))',
-          height: 'min(32rem, calc(100vh - 5rem))',
-        },
+    toggleStylesNotificheComputed(this.isMobile()),
   );
 
   constructor() {
-    effect(() => {
-      this.authService.currentUser();
-
-      if (this.openNow) {
-        this.openNow = false;
-      } else {
-        this.opereService.canzoni.set([]);
-        this.opereService.manga.set(null);
-        this.opereService.opereUtente.set(null);
-
-        this.opereService.mangaLoaded = false;
-        this.opereService.canzoniLoaded = false;
-      }
-    });
-
     effect(() => this.loadNotifiche());
-    effect(() => gestisciCursore(this.appConfig.currentCursor()));
+    effect(() => this.updateUserEffect());
+    effect(() =>
+      gestisciCursore(this.appConfig.currentCursor(), this.themeMode()),
+    );
   }
 
   ngOnInit(): void {
@@ -262,6 +174,7 @@ export class HomeComponent implements OnInit {
 
   private loadNotifiche(): void {
     const token: string = this.appConfig.token();
+    const notifiche: CronUtenti[] = this.authService.notifiche();
 
     handlerFunc<CronUtenti[]>({
       skipCall: this.authService.notificheCaricate || !token,
@@ -270,13 +183,23 @@ export class HomeComponent implements OnInit {
       errorCall: () => (this.authService.notificheCaricate = false),
     });
 
-    if (token && this.authService.notifiche().length == 0) {
+    if (token && notifiche.length == 0) {
       this.authService.notificheCaricate = true;
     }
   }
-}
 
-interface UserReduced {
-  nome: string;
-  pic: string;
+  private updateUserEffect(): void {
+    this.authService.currentUser();
+
+    if (this.openNow) {
+      this.openNow = false;
+    } else {
+      this.opereService.canzoni.set([]);
+      this.opereService.manga.set(null);
+      this.opereService.opereUtente.set(null);
+
+      this.opereService.mangaLoaded = false;
+      this.opereService.canzoniLoaded = false;
+    }
+  }
 }

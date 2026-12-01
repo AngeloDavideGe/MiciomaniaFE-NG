@@ -55,9 +55,7 @@ import { CategorieCanzoni } from './models/canzoni.model';
   templateUrl: './canzoni.component.html',
 })
 export class CanzoniComponent implements OnInit {
-  public readonly favoriteIcon: SafeHtml = getIconSafe(SOCIAL_ICONS.heart, {
-    stroke: 'currentColor',
-  });
+  public readonly favoriteIcon: SafeHtml = getIconSafe(SOCIAL_ICONS.heart);
   public readonly toolbarIcons: OpereToolbarIcons = {
     book: getIconSafe(FILE_ICONS.fileText, {
       stroke: 'currentColor',

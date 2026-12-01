@@ -1,22 +1,22 @@
 import { Router } from '@angular/router';
-import { SafeHtml } from '@angular/platform-browser';
+import { ConfirmService } from '../../../../library/dialogs/confirm/confirm.service';
+import { ThemeMode } from '../../../../library/functions/theme.function';
 import { ACTION_ICONS } from '../../../../library/icons/actions-icons.constant';
 import { DEVELOPMENT_ICONS } from '../../../../library/icons/development-icons.constant';
-import { ConfirmService } from '../../../../library/dialogs/confirm/confirm.service';
 import { LOCATION_ICONS } from '../../../../library/icons/location-icons.constant';
+import { UTILITY_ICONS } from '../../../../library/icons/utility-icons.constant';
 import { iCard } from '../../../../library/interfaces/card.interface';
 import { RaggioPage } from '../../../../library/interfaces/pagination.interface';
 import { ToggleProps } from '../../../../library/interfaces/toggle.interface';
-import { UTILITY_ICONS } from '../../../../library/icons/utility-icons.constant';
 import {
   AppConfigService,
   LangEnum,
 } from '../../../core/api/appConfig.service';
 import { ILang } from '../../../core/interfaces/lang.interface';
+import { Permessi } from '../../../shared/enums/users.enum';
 import { User } from '../../../shared/interfaces/users.interface';
 import { AuthService } from '../../../shared/services/auth.service';
-import { Permessi } from '../../../shared/enums/users.enum';
-import { ThemeMode } from '../../../../library/functions/theme.function';
+import { HomeToggleIcons } from '../models/home.model';
 
 export function getCategorieCard(lang: ILang['Home']): iCard[] {
   return [
@@ -237,25 +237,4 @@ export function defaultHomeArrayPags(): RaggioPage[] {
       raggio: 1,
     },
   ];
-}
-
-export interface HomeToggleIcons {
-  account: SafeHtml;
-  profile: SafeHtml;
-  roles: SafeHtml;
-  cursor: SafeHtml;
-  eyedropper: SafeHtml;
-  feather: SafeHtml;
-  lightning: SafeHtml;
-  wand: SafeHtml;
-  screwdriver: SafeHtml;
-  cancel: SafeHtml;
-  globe: SafeHtml;
-  selectedLanguage: SafeHtml;
-  language: SafeHtml;
-  light: SafeHtml;
-  dark: SafeHtml;
-  auth: SafeHtml;
-  logout: SafeHtml;
-  login: SafeHtml;
 }
