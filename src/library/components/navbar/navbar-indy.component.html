@@ -1,8 +1,12 @@
 <header class="top-navbar" [style]="{ height: altezzaNavbar() }">
   <nav>
+    @let startButtons = pulsantiInizio();
+    @let centerButtons = pulsantiCentro();
+    @let endButtons = pulsantiFine();
+
     <div class="elemento-iniziale" style="--align-start: center">
-      @if (pulsantiInizio().length > 0) {
-        @for (pulsante of pulsantiInizio(); track pulsante.id) {
+      @if (startButtons.length > 0) {
+        @for (pulsante of startButtons; track pulsante.id) {
           @if (pulsante.condition) {
             <a
               [class.active]="pulsante.id === selectPulsante()"
@@ -24,8 +28,8 @@
     </div>
 
     <div class="elemento-centrato">
-      @if (pulsantiCentro().length > 0) {
-        @for (pulsante of pulsantiCentro(); track pulsante.id) {
+      @if (centerButtons.length > 0) {
+        @for (pulsante of centerButtons; track pulsante.id) {
           @if (pulsante.condition) {
             <a
               [class.active]="pulsante.id === selectPulsante()"
@@ -47,8 +51,8 @@
     </div>
 
     <div class="menu elemento-finale" style="--align-end: center">
-      @if (pulsantiFine().length > 0) {
-        @for (pulsante of pulsantiFine(); track pulsante.id) {
+      @if (endButtons.length > 0) {
+        @for (pulsante of endButtons; track pulsante.id) {
           @if (pulsante.condition) {
             <a
               [class.active]="pulsante.id === selectPulsante()"

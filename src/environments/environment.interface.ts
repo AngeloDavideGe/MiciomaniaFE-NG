@@ -12,5 +12,6 @@ export interface IEnvironment {
     AUTH_TOKEN: string;
     CURRENT_LANG: string;
     CURRENT_CURSOR: string;
+    THEME_MODE: string;
   };
 }

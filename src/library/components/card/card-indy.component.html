@@ -1,4 +1,7 @@
 @if (elems()) {
+  @let filteredElements = filtri.elemFilter();
+  @let addCard = cardVoidFunction();
+
   <div [style]="{ 'text-align': cardPosition() }">
     <h5 class="card-title-list">
       {{ titoloLista() }}
@@ -12,7 +15,7 @@
       </button>
     }
 
-    @if (filtri.elemFilter().length > 0 || cardVoidFunction()) {
+    @if (filteredElements.length > 0 || addCard) {
       <div
         [class]="{
           'grid-card-layout': true,
@@ -24,7 +27,7 @@
           '--card-width': lunghezzaCard(),
         }"
       >
-        @for (elem of filtri.elemFilter(); track elem.titolo) {
+        @for (elem of filteredElements; track elem.titolo) {
           <div
             class="indy-card"
             [style]="{
@@ -81,7 +84,7 @@
           </div>
         }
 
-        @if (cardVoidFunction()) {
+        @if (addCard) {
           <div
             class="indy-card"
             [style]="{
@@ -97,7 +100,7 @@
               <i
                 [innerHTML]="addIcon"
                 style="cursor: pointer"
-                (click)="cardVoidFunction()?.()"
+                (click)="addCard?.()"
               ></i>
             </div>
           </div>

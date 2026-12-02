@@ -31,16 +31,19 @@
           @for (row of playerBoard(); track $index; let rowIndex = $index) {
             <span class="axis-label" role="rowheader">{{ rowIndex + 1 }}</span>
             @for (cell of row; track $index; let colIndex = $index) {
+              @let hasShip = cell.state !== null;
+              @let wasHit = cell.colpito;
+
               <div
                 class="cell"
                 role="gridcell"
-                [class.cell--ship]="cell.state !== null"
-                [class.cell--hit]="cell.colpito && cell.state !== null"
-                [class.cell--miss]="cell.colpito && cell.state === null"
+                [class.cell--ship]="hasShip"
+                [class.cell--hit]="wasHit && hasShip"
+                [class.cell--miss]="wasHit && !hasShip"
               >
-                @if (cell.colpito) {
+                @if (wasHit) {
                   <span aria-hidden="true">{{
-                    cell.state !== null ? "×" : "·"
+                    hasShip ? "×" : "·"
                   }}</span>
                 }
               </div>
@@ -69,17 +72,20 @@
           @for (row of botBoard(); track $index; let rowIndex = $index) {
             <span class="axis-label" role="rowheader">{{ rowIndex + 1 }}</span>
             @for (cell of row; track $index; let colIndex = $index) {
+              @let hasShip = cell.state !== null;
+              @let wasHit = cell.colpito;
+
               <div
                 class="cell"
                 role="gridcell"
-                [class.cell--hit]="cell.colpito && cell.state !== null"
-                [class.cell--miss]="cell.colpito && cell.state === null"
-                [style]="{ cursor: !cell.colpito ? 'pointer' : 'default' }"
+                [class.cell--hit]="wasHit && hasShip"
+                [class.cell--miss]="wasHit && !hasShip"
+                [style]="{ cursor: !wasHit ? 'pointer' : 'default' }"
                 (click)="playerMove(rowIndex, colIndex)"
               >
-                @if (cell.colpito) {
+                @if (wasHit) {
                   <span aria-hidden="true">{{
-                    cell.state !== null ? "×" : "·"
+                    hasShip ? "×" : "·"
                   }}</span>
                 } @else {
                   <span class="cell-ping" aria-hidden="true"></span>

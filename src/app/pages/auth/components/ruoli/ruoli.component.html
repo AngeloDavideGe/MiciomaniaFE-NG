@@ -11,9 +11,11 @@
     @switch (currentTab()) {
       @case (enumTabs.perRuolo) {
         @for (role of roles; track role) {
-          @if (usersByRole()[role].length > 0) {
+          @let users = usersByRole()[role];
+
+          @if (users.length > 0) {
             <app-table-indy
-              [elemTable]="usersByRole()[role]"
+              [elemTable]="users"
               [titoloTabella]="role"
               [colonne]="columns"
               [noElement]="lang.NessunUtente"
@@ -25,10 +27,12 @@
       }
 
       @case (enumTabs.tutti) {
-        @if (allUsers().length > 0) {
+        @let users = allUsers();
+
+        @if (users.length > 0) {
           <app-table-indy
             style="min-width: 0"
-            [elemTable]="allUsers()"
+            [elemTable]="users"
             [titoloTabella]="lang.Tabs.TuttiGliUtenti"
             [colonne]="columnsAll"
             [noElement]="lang.NessunUtente"

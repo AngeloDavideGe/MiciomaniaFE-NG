@@ -1,8 +1,10 @@
 <footer class="bottom-navbar" [style]="{ height: altezzaNavbar() }">
   <nav>
+    @let buttons = pulsanti();
+
     <div class="elementi">
-      @if (pulsanti().length > 0) {
-        @for (pulsante of pulsanti(); track pulsante.id) {
+      @if (buttons.length > 0) {
+        @for (pulsante of buttons; track pulsante.id) {
           @if (pulsante.condition) {
             <a
               [class.active]="pulsante.id === selectPulsante()"

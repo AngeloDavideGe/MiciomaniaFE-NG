@@ -13,8 +13,10 @@
     </label>
 
     <ul class="opera-add-list">
-      @if (opereFilter.elemFilter().length > 0) {
-        @for (c of opereFilter.elemFilter(); track c.id) {
+      @let filteredOpere = opereFilter.elemFilter();
+
+      @if (filteredOpere.length > 0) {
+        @for (c of filteredOpere; track c.id) {
           <li class="opera-add-card" (click)="addOperaToUtente.emit(c.id)">
             <div class="opera-add-card-cover">
               <img

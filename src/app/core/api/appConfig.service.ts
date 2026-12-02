@@ -12,6 +12,7 @@ import { LOADING_CONTEXT } from '../../../library/interceptors/loading.intercept
 import { User } from '../../shared/interfaces/users.interface';
 import { IAppConfig } from '../interfaces/appConfig.interface';
 import { ILang } from '../interfaces/lang.interface';
+import { setTheme, ThemeMode } from '../../../library/functions/theme.function';
 
 @Injectable({
   providedIn: 'root',
@@ -23,13 +24,15 @@ export class AppConfigService {
   private readonly keys: IEnvironment['LocalStorageKeys'] =
     environment.LocalStorageKeys;
 
+  public token = signal<string>('');
+  public theme = signal<ThemeMode>(setTheme(this.keys.THEME_MODE));
+
   public currentLang = signal<LangEnum>(
     getLocalStorage<LangEnum>(this.keys.CURRENT_LANG, LangEnum.it),
   );
   public currentCursor = signal<string>(
     getLocalStorage<string>(this.keys.CURRENT_CURSOR, ''),
   );
-  public token = signal<string>('');
 
   public config!: IAppConfig;
   public lang!: ILang;

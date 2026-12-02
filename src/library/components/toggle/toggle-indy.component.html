@@ -29,9 +29,11 @@
   }
 </div>
 
+@let isMenuOpen = menuOpen() === titolo();
+
 @switch (tipo()) {
   @case ("single") {
-    @if (menuOpen() == titolo()) {
+    @if (isMenuOpen) {
       <div class="dropdown-panel u-shadow-sm" [style]="styles()">
         <ul class="custom-nav">
           @for (item of toggleMenus()[0].menuElementi; track $index) {
@@ -66,7 +68,7 @@
   }
 
   @case ("multiple") {
-    @if (menuOpen() == titolo()) {
+    @if (isMenuOpen) {
       <div class="dropdown-panel u-shadow-sm" [style]="styles()">
         <ul class="custom-nav">
           @for (toggle of toggleMenus(); track toggle.titolo) {
@@ -109,7 +111,7 @@
   }
 
   @case ("content") {
-    @if (menuOpen() == titolo()) {
+    @if (isMenuOpen) {
       <div class="dropdown-panel u-shadow-sm" [style]="styles()">
         <ng-content select="[onlyContent]" />
       </div>

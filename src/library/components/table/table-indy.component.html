@@ -1,4 +1,6 @@
 <div class="table-wrapper">
+  @let filteredElements = filtri.elemFilter();
+
   @if (titoloTabella()) {
     <div class="table-header">
       <div class="header-content">
@@ -49,17 +51,19 @@
     </div>
   }
 
-  @if (filtri.elemFilter().length > 0 || dataTableHttp()) {
+  @if (filteredElements.length > 0 || dataTableHttp()) {
     <div class="table-container">
       <table class="table-custom">
         <thead>
           <tr>
             @for (key of keyofElem; track $index; let idx = $index) {
+              @let column = colonne()[key]!;
+
               <th (click)="ordinaColonna(key)">
                 <span class="th-content">
-                  {{ colonne()[key]!.titolo }}
+                  {{ column.titolo }}
 
-                  @if (colonne()[key]!.sortCol) {
+                  @if (column.sortCol) {
                     @let ordinaElem =
                       this.ordinaElem() || { key: null, order: null };
 
@@ -106,7 +110,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (elem of filtri.elemFilter(); track trackByFn($index, elem)) {
+          @for (elem of filteredElements; track trackByFn($index, elem)) {
             <tr
               class="table-row"
               [class.expanded]="expandedRow() === elem[keyPrimary()!]"
@@ -208,7 +212,7 @@
     </div>
   }
 
-  @if (filtri.elemFilter().length == 0) {
+  @if (filteredElements.length == 0) {
     @if (dataTableHttp()) {
       <app-spinner-indy [mt]="'2rem'"></app-spinner-indy>
     } @else {

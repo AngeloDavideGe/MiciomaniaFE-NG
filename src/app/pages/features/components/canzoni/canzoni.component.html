@@ -1,3 +1,5 @@
+@let allCanzoni = canzoniAll();
+
 <app-container-micio
   [titolo]="lang.Titolo"
   [descrizione]="lang.Descrizione"
@@ -19,7 +21,7 @@
       [elementi]="categorie"
       [(selezionato)]="currentCategoria"
     >
-      @if (canzoniAll().length > 0) {
+      @if (allCanzoni.length > 0) {
         <app-card-indy
           [elems]="dataCard()"
           [altezzaImg]="'15rem'"
@@ -42,7 +44,7 @@
 
 @if (showCategoriaToAdd()) {
   <app-opere-micio
-    [opere]="canzoniAll()"
+    [opere]="allCanzoni"
     (close)="showCategoriaToAdd.set(false)"
     (addOperaToUtente)="addCanzoneToUtente($event)"
   />

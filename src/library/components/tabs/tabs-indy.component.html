@@ -1,13 +1,15 @@
+@let selectedTab = selectTab();
+
 <nav class="indy-tabs">
   @for (tab of tabs(); track tab.id) {
     <button
       class="indy-tab u-me-2 u-px-3 u-py-2"
       (click)="clickTabFunc(tab)"
       [style.color]="
-        selectTab() === tab.id ? tab.color || 'var(--primary)' : 'var(--text)'
+        selectedTab === tab.id ? tab.color || 'var(--primary)' : 'var(--text)'
       "
       [style.border-bottom]="
-        selectTab() === tab.id
+        selectedTab === tab.id
           ? '2px solid ' + tab.color
           : '2px solid var(--border)'
       "

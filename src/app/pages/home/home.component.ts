@@ -84,7 +84,6 @@ export class HomeComponent implements OnInit {
   private openNow: boolean = true;
   public menuOpen = signal<string>('');
   public isMobile = signal<boolean>(window.innerWidth < 768);
-  public themeMode = signal<ThemeMode>(setTheme());
 
   public lang = computed<ILang['Home']>(() => {
     this.appConfig.currentLang();
@@ -101,8 +100,9 @@ export class HomeComponent implements OnInit {
       this.appConfig,
       this.lang().Toggle,
       this.toggleIcons,
-      this.themeMode(),
-      (theme: ThemeMode) => this.themeMode.set(setTheme(theme)),
+      this.appConfig.theme(),
+      (theme: ThemeMode) =>
+        this.appConfig.theme.set(setTheme(this.keys.THEME_MODE, theme)),
     ),
   );
 
@@ -143,7 +143,7 @@ export class HomeComponent implements OnInit {
     effect(() => this.loadNotifiche());
     effect(() => this.updateUserEffect());
     effect(() =>
-      gestisciCursore(this.appConfig.currentCursor(), this.themeMode()),
+      gestisciCursore(this.appConfig.currentCursor(), this.appConfig.theme()),
     );
   }
 

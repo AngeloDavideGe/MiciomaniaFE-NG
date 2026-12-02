@@ -1,4 +1,8 @@
 @if (profilo()) {
+  @let profileUser = user();
+  @let profilePosts = posts();
+  @let isPersonal = isPersonalProfile();
+
   <app-container-micio
     [titolo]="''"
     [descrizione]="''"
@@ -8,22 +12,22 @@
       <div class="profile-identity">
         <div class="avatar-wrap">
           <img
-            [src]="user().credenziali.profilePic || defaultPic"
+            [src]="profileUser.credenziali.profilePic || defaultPic"
             [alt]="lang.AvatarAlt"
           />
         </div>
         <div>
           <div class="name-line">
-            <h2>{{ user().credenziali.nome }}</h2>
+            <h2>{{ profileUser.credenziali.nome }}</h2>
           </div>
-          <p class="handle">{{ user().id }}</p>
+          <p class="handle">{{ profileUser.id }}</p>
           <span class="premium"
             ><i [innerHTML]="roleIcon" aria-hidden="true"></i
-            >{{ user().admin.ruolo }}</span
+            >{{ profileUser.admin.ruolo }}</span
           >
         </div>
       </div>
-      @if (isPersonalProfile()) {
+      @if (isPersonal) {
         <button class="edit-button" type="button" (click)="openEditProfile()">
           <i [innerHTML]="editIcon" aria-hidden="true"></i>
           <span>{{ lang.ModificaProfilo }}</span>
@@ -34,29 +38,29 @@
     <div all-row class="profile-body">
       <div class="">
         <p class="bio">
-          {{ user().profile.bio }}
+          {{ profileUser.profile.bio }}
         </p>
         <div class="profile-meta">
           <span
             ><i [innerHTML]="birthdayIcon" aria-hidden="true"></i>
             {{ lang.EditUser.Campi.Compleanno }}
             <strong>{{
-              (user().profile.compleanno | dateFormat) || "N.D."
+              (profileUser.profile.compleanno | dateFormat) || "N.D."
             }}</strong></span
           >
           <span
             ><i [innerHTML]="locationIcon" aria-hidden="true"></i>
-            <strong>{{ user().iscrizione.provincia || "N.D." }}</strong></span
+            <strong>{{ profileUser.iscrizione.provincia || "N.D." }}</strong></span
           >
         </div>
       </div>
       <div class="profile-stats" [attr.aria-label]="'Stats'">
         <div>
-          <strong>{{ profilo()?.tweets?.length || 0 }}</strong
+          <strong>{{ profilePosts.length }}</strong
           ><span>{{ lang.Post }}</span>
         </div>
         <div>
-          <strong>{{ user().iscrizione.punteggio || 0 }}</strong
+          <strong>{{ profileUser.iscrizione.punteggio || 0 }}</strong
           ><span>{{ lang.Punti }}</span>
         </div>
       </div>
@@ -74,13 +78,13 @@
 
     <app-posts-user
       [lang]="lang"
-      [user]="user()"
-      [posts]="posts()"
+      [user]="profileUser"
+      [posts]="profilePosts"
       [currentTab]="currentTab()"
     />
   </app-container-micio>
 
-  @if (isPersonalProfile() && editProfiloOpen()) {
+  @if (isPersonal && editProfiloOpen()) {
     <app-modal-indy
       [title]="lang.Modale.Titolo"
       [subtitle]="lang.Modale.Sottotitolo"

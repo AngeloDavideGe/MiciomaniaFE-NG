@@ -1,103 +1,107 @@
 <div [formGroup]="form" class="u-p-3">
   @for (field of arrayForm; track $index) {
+    @let fieldKey = keys[$index];
+    @let fieldConfig = strutturaForm()[fieldKey];
+    @let fieldControl = f[fieldKey];
+
     <div class="form-field">
-      <label [for]="keys[$index]" class="indy-form-label">
+      <label [for]="fieldKey" class="indy-form-label">
         {{ field.titolo }}
       </label>
 
       @switch (field.tipo) {
         @case ("Text") {
           <input
-            [id]="keys[$index]"
-            [formControlName]="keys[$index]"
-            [readonly]="strutturaForm()[keys[$index]]?.readonly || false"
+            [id]="fieldKey"
+            [formControlName]="fieldKey"
+            [readonly]="fieldConfig?.readonly || false"
             type="text"
             class="form-input"
             [class.is-invalid]="
-              f[keys[$index]]?.invalid && f[keys[$index]]?.touched
+              fieldControl?.invalid && fieldControl?.touched
             "
             [class.is-valid]="
-              f[keys[$index]]?.valid && f[keys[$index]]?.touched
+              fieldControl?.valid && fieldControl?.touched
             "
-            (input)="onInputChange($event, keys[$index])"
+            (input)="onInputChange($event, fieldKey)"
           />
 
           <div class="counter">
-            {{ f[keys[$index]].value?.length || 0 }}
+            {{ fieldControl.value?.length || 0 }}
           </div>
         }
 
         @case ("Password") {
           <input
-            [id]="keys[$index]"
-            [formControlName]="keys[$index]"
-            [readonly]="strutturaForm()[keys[$index]]?.readonly || false"
+            [id]="fieldKey"
+            [formControlName]="fieldKey"
+            [readonly]="fieldConfig?.readonly || false"
             type="password"
             class="form-input"
             [class.is-invalid]="
-              f[keys[$index]]?.invalid && f[keys[$index]]?.touched
+              fieldControl?.invalid && fieldControl?.touched
             "
             [class.is-valid]="
-              f[keys[$index]]?.valid && f[keys[$index]]?.touched
+              fieldControl?.valid && fieldControl?.touched
             "
-            (input)="onInputChange($event, keys[$index])"
+            (input)="onInputChange($event, fieldKey)"
           />
         }
 
         @case ("Textarea") {
           <textarea
-            [id]="keys[$index]"
-            [formControlName]="keys[$index]"
-            [readonly]="strutturaForm()[keys[$index]]?.readonly || false"
+            [id]="fieldKey"
+            [formControlName]="fieldKey"
+            [readonly]="fieldConfig?.readonly || false"
             rows="4"
             class="form-input"
             [class.is-invalid]="
-              f[keys[$index]]?.invalid && f[keys[$index]]?.touched
+              fieldControl?.invalid && fieldControl?.touched
             "
             [class.is-valid]="
-              f[keys[$index]]?.valid && f[keys[$index]]?.touched
+              fieldControl?.valid && fieldControl?.touched
             "
-            (input)="onInputChange($event, keys[$index])"
+            (input)="onInputChange($event, fieldKey)"
           ></textarea>
 
           <div class="counter">
-            {{ f[keys[$index]].value?.length || 0 }}
+            {{ fieldControl.value?.length || 0 }}
           </div>
         }
 
         @case ("Date") {
           <input
-            [id]="keys[$index]"
-            [formControlName]="keys[$index]"
-            [readonly]="strutturaForm()[keys[$index]]?.readonly || false"
+            [id]="fieldKey"
+            [formControlName]="fieldKey"
+            [readonly]="fieldConfig?.readonly || false"
             type="date"
             class="form-input"
             [class.is-invalid]="
-              f[keys[$index]]?.invalid && f[keys[$index]]?.touched
+              fieldControl?.invalid && fieldControl?.touched
             "
             [class.is-valid]="
-              f[keys[$index]]?.valid && f[keys[$index]]?.touched
+              fieldControl?.valid && fieldControl?.touched
             "
-            (input)="onInputChange($event, keys[$index])"
+            (input)="onInputChange($event, fieldKey)"
           />
         }
 
         @case ("Select") {
           <select
-            [id]="keys[$index]"
-            [formControlName]="keys[$index]"
+            [id]="fieldKey"
+            [formControlName]="fieldKey"
             class="indy-form-select"
             [class.is-invalid]="
-              f[keys[$index]]?.invalid && f[keys[$index]]?.touched
+              fieldControl?.invalid && fieldControl?.touched
             "
             [class.is-valid]="
-              f[keys[$index]]?.valid && f[keys[$index]]?.touched
+              fieldControl?.valid && fieldControl?.touched
             "
-            (change)="onInputChange($event, keys[$index])"
+            (change)="onInputChange($event, fieldKey)"
           >
             <option value="">Seleziona un'opzione</option>
             @for (
-              option of strutturaForm()[keys[$index]].optionsSelect;
+              option of fieldConfig.optionsSelect;
               track option
             ) {
               <option [value]="option">
@@ -109,26 +113,26 @@
 
         @case ("Checkbox") {
           <app-checkbox-indy
-            [checks]="strutturaForm()[keys[$index]].checkbox || []"
-            [initialChecked]="strutturaForm()[keys[$index]].valueInit"
-            (checkChangeString)="onCheckboxChange($event, keys[$index])"
+            [checks]="fieldConfig.checkbox || []"
+            [initialChecked]="fieldConfig.valueInit"
+            (checkChangeString)="onCheckboxChange($event, fieldKey)"
           >
           </app-checkbox-indy>
         }
 
         @case ("File") {
           <input
-            [id]="keys[$index]"
+            [id]="fieldKey"
             type="file"
             class="u-mb-3"
             style="border-radius: 30px"
-            [accept]="strutturaForm()[keys[$index]].file?.accept || 'image/*'"
-            (change)="onFileSelected($event, keys[$index])"
+            [accept]="fieldConfig.file?.accept || 'image/*'"
+            (change)="onFileSelected($event, fieldKey)"
           />
 
-          @if (strutturaForm()[keys[$index]].file?.previewUrl) {
+          @if (fieldConfig.file?.previewUrl) {
             <img
-              [src]="strutturaForm()[keys[$index]].file?.previewUrl"
+              [src]="fieldConfig.file?.previewUrl"
               alt="preview"
               class="indy-image-preview u-mt-2"
               width="200"
@@ -137,9 +141,9 @@
         }
       }
 
-      @if (f[keys[$index]]?.invalid && f[keys[$index]]?.touched) {
+      @if (fieldControl?.invalid && fieldControl?.touched) {
         <div class="error-message">
-          {{ strutturaForm()[keys[$index]]?.errorMessage || " " }}
+          {{ fieldConfig?.errorMessage || " " }}
         </div>
       }
 

@@ -1,9 +1,11 @@
+@let homeLang = lang();
+
 <app-navbar-indy>
   <div rightContent>
     <div class="elementi-laterali u-gap-3">
       <app-toggle-indy
         [icona]="notificheIcon"
-        [titolo]="lang().Notifiche"
+        [titolo]="homeLang.Notifiche"
         [tipo]="'single'"
         [toggleMenus]="notificheToggle()"
         [toggleStyles]="toggleStylesNotifiche()"
@@ -12,13 +14,13 @@
       />
       <app-toggle-indy
         [icona]="impostazioniIcon"
-        [titolo]="lang().Impostazioni"
+        [titolo]="homeLang.Impostazioni"
         [toggleMenus]="impostazioniToggle()"
         [toggleStyles]="isMobile() ? { width: '100%' } : { width: '20rem' }"
         [(menuOpen)]="menuOpen"
       />
       <app-toggle-indy
-        [titolo]="lang().AccountUtente"
+        [titolo]="homeLang.AccountUtente"
         [imgIcona]="imgToggle()"
         [tipo]="'single'"
         [toggleMenus]="accountToggle()"
@@ -33,7 +35,7 @@
               <span class="account-action-icon">
                 <i [innerHTML]="aggiungiAccountIcon"></i>
               </span>
-              <span>{{ lang().AggiungiAccount }}</span>
+              <span>{{ homeLang.AggiungiAccount }}</span>
             </button>
           }
 
@@ -43,7 +45,7 @@
               class="logout-all"
               (click)="logoutAllAccounts()"
             >
-              {{ lang().EsciAccount }}
+              {{ homeLang.EsciAccount }}
             </button>
           }
         </div>
@@ -54,8 +56,8 @@
 
 <section style="padding-top: 4rem">
   <app-container-micio
-    [titolo]="lang().Benvenuti"
-    [descrizione]="lang().Descrizione"
+    [titolo]="homeLang.Benvenuti"
+    [descrizione]="homeLang.Descrizione"
     [immagine]="picPage"
   />
 </section>
@@ -63,7 +65,7 @@
 <section class="card-section">
   <app-card-indy
     [elems]="cardsHome()"
-    [titoloLista]="lang().CardsTitle"
+    [titoloLista]="homeLang.CardsTitle"
     [tipoSlice]="'single'"
     [altezzaImg]="'13rem'"
     [cardPosition]="'start'"

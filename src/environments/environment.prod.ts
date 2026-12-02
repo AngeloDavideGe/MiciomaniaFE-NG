@@ -14,5 +14,6 @@ export const environment: IEnvironment = {
     AUTH_TOKEN: 'authToken',
     CURRENT_LANG: 'currentLingua',
     CURRENT_CURSOR: 'currentCursor',
+    THEME_MODE: 'currentTheme',
   },
 };

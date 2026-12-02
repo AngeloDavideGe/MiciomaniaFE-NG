@@ -21,9 +21,11 @@
           />
         </label>
 
-        @if (filtri.elemFilter().length > 0) {
+        @let filteredUsers = filtri.elemFilter();
+
+        @if (filteredUsers.length > 0) {
           <ul class="user-results">
-            @for (utente of filtri.elemFilter(); track utente.id) {
+            @for (utente of filteredUsers; track utente.id) {
               <li class="user-result-item">
                 <button
                   type="button"

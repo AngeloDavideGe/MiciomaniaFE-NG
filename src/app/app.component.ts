@@ -29,7 +29,6 @@ export class AppComponent implements OnInit {
   private readonly keys = environment.LocalStorageKeys;
 
   ngOnInit(): void {
-    setTheme();
     this.appConfig.requestToken(this.authService.currentUser());
     gestisciCursore(this.appConfig.currentCursor());
   }

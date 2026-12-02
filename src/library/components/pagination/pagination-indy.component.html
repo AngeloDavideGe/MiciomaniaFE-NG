@@ -1,11 +1,15 @@
-@if (filtri().totalPage() > 1) {
+@let pagination = filtri();
+@let currentPage = pagination.currentPage();
+@let totalPages = pagination.totalPage();
+
+@if (totalPages > 1) {
   <div class="pagination-container">
     <div class="pagination-controls">
       <button
         class="pagination-btn prev-btn"
-        (click)="filtri().previousPage()"
-        [disabled]="filtri().currentPage() === 1"
-        [class.disabled]="filtri().currentPage() === 1"
+        (click)="pagination.previousPage()"
+        [disabled]="currentPage === 1"
+        [class.disabled]="currentPage === 1"
         aria-label="Pagina precedente"
       >
         <i [innerHTML]="chevronLeftIcon" aria-hidden="true"></i>
@@ -14,9 +18,9 @@
       @switch (tipo()) {
         @case ("singolo") {
           <div class="page-indicator">
-            <span class="current-page">{{ filtri().currentPage() }}</span>
+            <span class="current-page">{{ currentPage }}</span>
             <span class="separator">/</span>
-            <span class="total-pages">{{ filtri().totalPage() }}</span>
+            <span class="total-pages">{{ totalPages }}</span>
           </div>
         }
         @case ("multiplo") {
@@ -26,8 +30,8 @@
             @if (oPage.startNumber) {
               <button
                 class="page-btn"
-                (click)="filtri().selectPage(1)"
-                [class.active]="filtri().currentPage() === 1"
+                (click)="pagination.selectPage(1)"
+                [class.active]="currentPage === 1"
                 aria-label="Pagina 1"
               >
                 1
@@ -41,8 +45,8 @@
             @for (page of arrayPage(); track $index) {
               <button
                 class="page-btn"
-                (click)="filtri().selectPage(page)"
-                [class.active]="filtri().currentPage() === page"
+                (click)="pagination.selectPage(page)"
+                [class.active]="currentPage === page"
                 aria-label="Pagina {{ page }}"
               >
                 {{ page }}
@@ -56,11 +60,11 @@
             @if (oPage.endNumber) {
               <button
                 class="page-btn"
-                (click)="filtri().selectPage(filtri().totalPage())"
-                [class.active]="filtri().currentPage() === filtri().totalPage()"
-                aria-label="Pagina {{ filtri().totalPage() }}"
+                (click)="pagination.selectPage(totalPages)"
+                [class.active]="currentPage === totalPages"
+                aria-label="Pagina {{ totalPages }}"
               >
-                {{ filtri().totalPage() }}
+                {{ totalPages }}
               </button>
             }
           </div>
@@ -69,9 +73,9 @@
 
       <button
         class="pagination-btn next-btn"
-        (click)="filtri().nextPage()"
-        [disabled]="filtri().currentPage() === filtri().totalPage()"
-        [class.disabled]="filtri().currentPage() === filtri().totalPage()"
+        (click)="pagination.nextPage()"
+        [disabled]="currentPage === totalPages"
+        [class.disabled]="currentPage === totalPages"
         aria-label="Pagina successiva"
       >
         <i [innerHTML]="chevronRightIcon" aria-hidden="true"></i>
