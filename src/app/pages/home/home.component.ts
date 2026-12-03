@@ -77,8 +77,8 @@ export class HomeComponent implements OnInit {
   private readonly keys = environment.LocalStorageKeys;
   public readonly arrayRaggi = defaultHomeArrayPags();
   private readonly toggleIcons = getHomeIcons();
-  public readonly notificheIcon = getIconSafe(INTERFACE_ICONS.bell);
-  public readonly impostazioniIcon = getIconSafe(INTERFACE_ICONS.settings);
+  public readonly notificheIcon = INTERFACE_ICONS.bell;
+  public readonly impostazioniIcon = INTERFACE_ICONS.settings;
   public readonly aggiungiAccountIcon = getIconSafe(USER_ICONS.userPlus);
 
   private openNow: boolean = true;

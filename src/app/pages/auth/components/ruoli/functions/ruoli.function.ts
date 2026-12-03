@@ -9,6 +9,7 @@ import { Ruolo } from '../../../../../shared/enums/users.enum';
 import { UserParams } from '../../../../../shared/interfaces/users.interface';
 import { TabsRuoli } from '../models/ruoli.model';
 import { SafeHtml } from '@angular/platform-browser';
+import { USER_ICONS } from '../../../../../../library/icons/users-icons.constant';
 
 export function getRuoliTabs(lang: ILang['Ruoli']['Tabs']): iTab[] {
   return [
@@ -16,11 +17,13 @@ export function getRuoliTabs(lang: ILang['Ruoli']['Tabs']): iTab[] {
       id: TabsRuoli.tutti,
       label: lang.TuttiGliUtenti,
       color: 'var(--primary-light)',
+      icona: USER_ICONS.users,
     },
     {
       id: TabsRuoli.perRuolo,
       label: lang.PerRuolo,
       color: 'var(--primary-light)',
+      icona: USER_ICONS.userCheck,
     },
   ];
 }

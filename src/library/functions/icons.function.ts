@@ -2,10 +2,11 @@ import { inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 export function getIconSafe(
-  icon: (options?: IconOptions) => string,
+  icon: IconFunction,
   options?: IconOptions,
+  sanitizer: DomSanitizer = inject(DomSanitizer),
 ): SafeHtml {
-  return inject(DomSanitizer).bypassSecurityTrustHtml(icon(options));
+  return sanitizer.bypassSecurityTrustHtml(icon(options));
 }
 
 export function geticon(paths: string[], options?: IconOptions): string {
@@ -31,3 +32,5 @@ export interface IconOptions {
   fill?: string;
   size?: string | number;
 }
+
+export type IconFunction = (options?: IconOptions) => string;

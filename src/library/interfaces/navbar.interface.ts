@@ -1,4 +1,5 @@
 import { SafeHtml } from '@angular/platform-browser';
+import type { IconFunction } from '../functions/icons.function';
 
 export interface PulsanteNavbar {
   id: string;
@@ -12,12 +13,12 @@ export interface iTab {
   id: string;
   label?: string;
   color?: string;
-  icona?: SafeHtml;
+  icona?: IconFunction;
   azione?: (id?: string) => void;
 }
 
 export interface ISidebarItem {
   id: string;
   nome: string;
-  icona: SafeHtml;
+  icona: IconFunction;
 }

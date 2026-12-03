@@ -2,10 +2,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   effect,
+  inject,
   input,
   model,
   output,
 } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { getIconSafe as createSafeIcon } from '../../functions/icons.function';
 import { iTab } from '../../interfaces/navbar.interface';
 
 @Component({
@@ -17,6 +20,9 @@ import { iTab } from '../../interfaces/navbar.interface';
   styleUrl: './tabs-indy.component.scss',
 })
 export class TabsIndyComponent {
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly safeIcons = new Map<NonNullable<iTab['icona']>, SafeHtml>();
+
   public tabs = input.required<iTab[]>();
   public disableNext = input<boolean>(false);
   public initialTab = input<string>('');
@@ -26,6 +32,17 @@ export class TabsIndyComponent {
   public next = output<{ current: string; next: string }>();
 
   public selectTab = model<string>('');
+
+  public getIconSafe(iconFunction: NonNullable<iTab['icona']>): SafeHtml {
+    let icon = this.safeIcons.get(iconFunction);
+
+    if (!icon) {
+      icon = createSafeIcon(iconFunction, { size: '1.2rem' }, this.sanitizer);
+      this.safeIcons.set(iconFunction, icon);
+    }
+
+    return icon;
+  }
 
   constructor() {
     effect(() => {

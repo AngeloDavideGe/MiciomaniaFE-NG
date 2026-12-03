@@ -2,6 +2,7 @@
   <div rightContent>
     <app-toggle-indy
       [icona]="searchIcon"
+      [iconaOptions]="{ stroke: 'currentColor', size: '0.95rem' }"
       [(menuOpen)]="menuOpen"
       [titolo]="lang.CercaUtenti"
       [caricamento]="caricamento()"
@@ -10,7 +11,7 @@
     >
       <div onlyContent class="user-search-panel">
         <label class="user-search">
-          <i [innerHTML]="searchIcon" aria-hidden="true"></i>
+          <i [innerHTML]="searchIconSafe" aria-hidden="true"></i>
           <input
             type="search"
             [value]="searchQuery()"

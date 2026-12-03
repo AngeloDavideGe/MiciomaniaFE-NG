@@ -41,10 +41,11 @@ export class NavbarMicioComponent {
 
   public readonly lang = this.appConfig.lang.Feature.Navbar;
   public readonly defaultPic = this.appConfig.config.defaultPicsUrl.user;
-  public readonly searchIcon: SafeHtml = getIconSafe(INTERFACE_ICONS.search, {
-    stroke: 'currentColor',
-    size: '0.95rem',
-  });
+  public readonly searchIcon = INTERFACE_ICONS.search;
+  public readonly searchIconSafe: SafeHtml = getIconSafe(
+    this.searchIcon,
+    { stroke: 'currentColor', size: '0.95rem' },
+  );
   public readonly chevronRightIcon: SafeHtml = getIconSafe(
     NAVIGATION_ICONS.chevronRight,
     { stroke: 'currentColor', size: '1em' },

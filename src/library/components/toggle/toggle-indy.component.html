@@ -1,3 +1,8 @@
+@let isMenuOpen = menuOpen() === titolo();
+@let currentIcon = isMenuOpen
+  ? getIconSafe(iconX)
+  : getIconSafe(icona(), iconaOptions());
+
 <div class="home-navbar-wrapper">
   @if (caricamento()) {
     <app-spinner-indy [dim]="dimToggleIcona()" />
@@ -16,10 +21,7 @@
         [style]="{ width: dimToggleIcona(), height: dimToggleIcona() }"
         (click)="toggleMenu()"
       >
-        <i
-          class="u-mt-2"
-          [innerHTML]="menuOpen() == titolo() ? iconX : icona()"
-        ></i>
+        <i class="u-mt-2" [innerHTML]="currentIcon"></i>
       </button>
 
       @if (titoloVisible()) {
@@ -29,8 +31,6 @@
   }
 </div>
 
-@let isMenuOpen = menuOpen() === titolo();
-
 @switch (tipo()) {
   @case ("single") {
     @if (isMenuOpen) {
@@ -38,10 +38,12 @@
         <ul class="custom-nav">
           @for (item of toggleMenus()[0].menuElementi; track $index) {
             @if (item.condition) {
+              @let icona = item.icona ? getIconSafe(item.icona) : null;
+
               <li>
                 <a (click)="item.azione()">
-                  @if (item.icona) {
-                    <i [innerHTML]="item.icona"></i>
+                  @if (icona) {
+                    <i [innerHTML]="icona"></i>
                   } @else if (item.image) {
                     <img class="img-icona" [src]="item.image" />
                   }
@@ -73,13 +75,15 @@
         <ul class="custom-nav">
           @for (toggle of toggleMenus(); track toggle.titolo) {
             <li class="menu-item">
+              @let icona = toggle.icona ? getIconSafe(toggle.icona) : null;
+
               <button
                 class="menu-trigger"
                 type="button"
                 (click)="cambiaDropdown(toggle.titolo)"
               >
-                @if (toggle.icona) {
-                  <span class="u-me-2" [innerHTML]="toggle.icona"></span>
+                @if (icona) {
+                  <span class="u-me-2" [innerHTML]="icona"></span>
                 }
                 {{ toggle.titolo }}
               </button>
@@ -88,10 +92,12 @@
             @if (currentButton() == toggle.titolo) {
               @for (item of toggle.menuElementi; track $index) {
                 @if (item.condition) {
+                  @let icona = item.icona ? getIconSafe(item.icona) : null;
+
                   <li>
                     <a (click)="item.azione()">
-                      @if (item.icona) {
-                        <i [innerHTML]="item.icona"></i>
+                      @if (icona) {
+                        <i [innerHTML]="icona"></i>
                       } @else if (item.image) {
                         <img class="img-icona" [src]="item.image" />
                       }

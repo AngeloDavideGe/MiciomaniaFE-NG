@@ -1,4 +1,6 @@
 import { iTab } from '../../../../../../library/interfaces/navbar.interface';
+import { DATA_ICONS } from '../../../../../../library/icons/data-icons.constant';
+import { USER_ICONS } from '../../../../../../library/icons/users-icons.constant';
 import {
   SvgBar,
   SvgCircle,
@@ -17,16 +19,19 @@ export function getClassificaTabs(lang: ILang['Classifica']['Tabs']): iTab[] {
       id: TabsClassifica.giocatori,
       label: lang.Giocatori,
       color: 'var(--primary-light)',
+      icona: USER_ICONS.user,
     },
     {
       id: TabsClassifica.squadre,
       label: lang.Squadre,
       color: 'var(--primary-light)',
+      icona: USER_ICONS.users,
     },
     {
       id: TabsClassifica.grafico,
       label: lang.Grafico,
       color: 'var(--primary-light)',
+      icona: DATA_ICONS.chartBar,
     },
   ];
 }

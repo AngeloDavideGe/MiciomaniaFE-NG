@@ -11,9 +11,8 @@
 npm-debug.log
 yarn-error.log
 
-# Ignora il file app.config
+# Ignora i file app.config
 /src/assets/data/
-
 
 # IDEs and editors
 .idea/

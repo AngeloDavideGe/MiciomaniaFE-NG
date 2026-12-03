@@ -1,8 +1,8 @@
-import { SafeHtml } from '@angular/platform-browser';
+import type { IconFunction } from '../functions/icons.function';
 
 export interface ToggleProps {
   titolo: string;
-  icona?: SafeHtml;
+  icona?: IconFunction;
   image?: string;
   menuElementi: MenuElements[];
 }
@@ -11,7 +11,7 @@ export interface MenuElements {
   azione: Function;
   testo: string;
   sottotitolo?: string;
-  icona?: SafeHtml;
+  icona?: IconFunction;
   image?: string;
   selezionato?: boolean;
   condition: boolean;

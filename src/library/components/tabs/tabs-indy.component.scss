@@ -1,25 +1,30 @@
 .indy-tabs {
   display: flex;
   flex-wrap: wrap;
-}
 
-.indy-tab {
-  display: block;
-  border: 1px solid transparent;
-  border-bottom: 0;
-  border-radius: 0.375rem 0.375rem 0 0;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-  background-color: var(--background);
-  transition:
-    background-color 0.2s ease-in-out,
-    border-color 0.2s ease-in-out,
-    color 0.2s ease-in-out;
-
-  &:hover {
-    background-color: var(--background);
-    border-color: var(--border);
+  .indy-tab {
+    display: block;
+    border: 1px solid transparent;
     border-bottom: 0;
+    border-radius: 0.375rem 0.375rem 0 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    background-color: var(--background);
+    transition:
+      background-color 0.2s ease-in-out,
+      border-color 0.2s ease-in-out,
+      color 0.2s ease-in-out;
+
+    &:hover {
+      background-color: var(--background);
+      border-color: var(--border);
+      border-bottom: 0;
+    }
+  }
+
+  .indy-tab-icon {
+    position: relative;
+    top: 2px;
   }
 }

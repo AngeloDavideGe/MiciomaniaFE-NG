@@ -2,6 +2,8 @@
 
 <nav class="indy-tabs">
   @for (tab of tabs(); track tab.id) {
+    @let icona = tab.icona ? getIconSafe(tab.icona) : null;
+
     <button
       class="indy-tab u-me-2 u-px-3 u-py-2"
       (click)="clickTabFunc(tab)"
@@ -18,9 +20,10 @@
         {{ tab.label }}
       }
 
-      @if (tab.icona) {
+      @if (icona) {
         <i
-          [innerHTML]="tab.icona"
+          class="indy-tab-icon"
+          [innerHTML]="icona"
           [style]="{ 'padding-left': tab.label ? '1rem' : '0' }"
         ></i>
       }

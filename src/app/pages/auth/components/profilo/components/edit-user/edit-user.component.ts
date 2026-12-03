@@ -12,6 +12,7 @@ import { FormIndyComponent } from '../../../../../../../library/components/form/
 import { MultiFormComponent } from '../../../../../../../library/components/multi-form/multi-form.component';
 import { TabsIndyComponent } from '../../../../../../../library/components/tabs/tabs-indy.component';
 import { handlerFunc } from '../../../../../../../library/functions/handler.function';
+import { USER_ICONS } from '../../../../../../../library/icons/users-icons.constant';
 import {
   RecordStruttura,
   RecordStrutturaMultiForm,
@@ -52,8 +53,16 @@ export class EditUserComponent {
   public passwordFormValid = signal(false);
 
   public readonly tabs: iTab[] = [
-    { id: 'user-data', label: this.lang.Tabs.DatiUtente },
-    { id: 'password', label: this.lang.Tabs.Password },
+    {
+      id: 'user-data',
+      label: this.lang.Tabs.DatiUtente,
+      icona: USER_ICONS.user,
+    },
+    {
+      id: 'password',
+      label: this.lang.Tabs.Password,
+      icona: USER_ICONS.lock,
+    },
   ];
 
   public formEditUser = computed<RecordStrutturaMultiForm>(() =>

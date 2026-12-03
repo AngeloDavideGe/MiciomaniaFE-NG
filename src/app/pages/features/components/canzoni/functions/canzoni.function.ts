@@ -6,7 +6,6 @@ import {
 } from '../../../../../shared/interfaces/opere.interface';
 import { ILang } from '../../../../../core/interfaces/lang.interface';
 import { CategorieCanzoni } from '../models/canzoni.model';
-import { getIconSafe } from '../../../../../../library/functions/icons.function';
 import { INTERFACE_ICONS } from '../../../../../../library/icons/interface-icons.constant';
 import { SOCIAL_ICONS } from '../../../../../../library/icons/social-icons.constant';
 
@@ -34,8 +33,8 @@ export function getCanzoniSidebar(
   lang: ILang['Canzoni']['Categorie'],
 ): ISidebarItem[] {
   const icons = {
-    tutte: getIconSafe(INTERFACE_ICONS.menuGrid),
-    preferite: getIconSafe(SOCIAL_ICONS.heart),
+    tutte: INTERFACE_ICONS.menuGrid,
+    preferite: SOCIAL_ICONS.heart,
   };
 
   return [

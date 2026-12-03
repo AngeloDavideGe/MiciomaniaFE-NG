@@ -5,12 +5,14 @@
 
       <div class="sidebar-list">
         @for (item of elementi(); track item.id) {
+          @let icona = getIconSafe(item.icona);
+
           <button
             class="sidebar-item"
             [class.active]="selezionato() === item.id"
             (click)="selezionato.set(item.id)"
           >
-            <i class="u-mt-2" [innerHTML]="item.icona"></i>
+            <i class="u-mt-2" [innerHTML]="icona"></i>
 
             <span>{{ item.nome }}</span>
           </button>

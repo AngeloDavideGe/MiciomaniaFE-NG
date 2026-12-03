@@ -1,4 +1,4 @@
-import { SafeHtml } from '@angular/platform-browser';
+import type { IconFunction } from '../../../../library/functions/icons.function';
 
 export const RecordNotifiche: Record<string, string> = {
   Manga: 'manga',
@@ -17,22 +17,22 @@ export interface UserReduced {
 }
 
 export interface HomeToggleIcons {
-  account: SafeHtml;
-  profile: SafeHtml;
-  roles: SafeHtml;
-  cursor: SafeHtml;
-  eyedropper: SafeHtml;
-  feather: SafeHtml;
-  lightning: SafeHtml;
-  wand: SafeHtml;
-  screwdriver: SafeHtml;
-  cancel: SafeHtml;
-  globe: SafeHtml;
-  selectedLanguage: SafeHtml;
-  language: SafeHtml;
-  light: SafeHtml;
-  dark: SafeHtml;
-  auth: SafeHtml;
-  logout: SafeHtml;
-  login: SafeHtml;
+  account: IconFunction;
+  profile: IconFunction;
+  roles: IconFunction;
+  cursor: IconFunction;
+  eyedropper: IconFunction;
+  feather: IconFunction;
+  lightning: IconFunction;
+  wand: IconFunction;
+  screwdriver: IconFunction;
+  cancel: IconFunction;
+  globe: IconFunction;
+  selectedLanguage: IconFunction;
+  language: IconFunction;
+  light: IconFunction;
+  dark: IconFunction;
+  auth: IconFunction;
+  logout: IconFunction;
+  login: IconFunction;
 }

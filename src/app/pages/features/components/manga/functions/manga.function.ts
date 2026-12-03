@@ -13,7 +13,7 @@ import {
   SottoCategorieManga,
   TabsManga,
 } from '../models/manga.model';
-import { getIconSafe } from '../../../../../../library/functions/icons.function';
+import { FILE_ICONS } from '../../../../../../library/icons/files-icons.constant';
 import { INTERFACE_ICONS } from '../../../../../../library/icons/interface-icons.constant';
 import { SOCIAL_ICONS } from '../../../../../../library/icons/social-icons.constant';
 
@@ -23,16 +23,19 @@ export function getMangaTabs(lang: ILang['Manga']['Tabs']): iTab[] {
       id: TabsManga.tutti,
       label: lang.Tutti,
       color: 'var(--primary-light)',
+      icona: INTERFACE_ICONS.menuGrid,
     },
     {
       id: TabsManga.inCorso,
       label: lang.InCorso,
       color: 'var(--primary-light)',
+      icona: INTERFACE_ICONS.clock,
     },
     {
       id: TabsManga.completati,
       label: lang.Completati,
       color: 'var(--primary-light)',
+      icona: FILE_ICONS.fileCheck,
     },
   ];
 }
@@ -49,8 +52,8 @@ export function getMangaSidebar(
   lang: ILang['Manga']['Categorie'],
 ): ISidebarItem[] {
   const icone = {
-    ufficiali: getIconSafe(INTERFACE_ICONS.menuGrid),
-    miciomania: getIconSafe(INTERFACE_ICONS.menuGrid),
+    ufficiali: INTERFACE_ICONS.menuGrid,
+    miciomania: INTERFACE_ICONS.menuGrid,
   };
 
   return [
@@ -71,9 +74,9 @@ export function getMangaSidebarSub(
   lang: ILang['Manga']['Sottocategorie'],
 ): ISidebarItem[] {
   const icons = {
-    tutti: getIconSafe(INTERFACE_ICONS.menuGrid),
-    preferiti: getIconSafe(SOCIAL_ICONS.heart),
-    leggendo: getIconSafe(INTERFACE_ICONS.eye),
+    tutti: INTERFACE_ICONS.menuGrid,
+    preferiti: SOCIAL_ICONS.heart,
+    leggendo: INTERFACE_ICONS.eye,
   };
 
   return [

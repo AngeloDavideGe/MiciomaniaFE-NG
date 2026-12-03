@@ -2,7 +2,7 @@ import { IEnvironment } from './environment.interface';
 
 export const environment: IEnvironment = {
   production: true,
-  appConfigUrl: 'assets/data/appConfig.json',
+  appConfigUrl: 'assets/data/appConfig.prod.json',
   BE: {
     CS: 'http://localhost:5019/api/',
     PY: 'http://localhost:5000/api/',
