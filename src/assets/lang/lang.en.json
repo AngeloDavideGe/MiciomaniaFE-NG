@@ -12,6 +12,7 @@
       "Account": "Account",
       "Profilo": "Profile",
       "Ruoli": "User roles",
+      "Interazioni": "User interactions",
       "Auth": "Authentication",
       "Esci": "Log out",
       "Login": "Log in",
@@ -186,11 +187,26 @@
       "Ruolo": "Role"
     }
   },
+  "Interazioni": {
+    "Titolo": "User interactions",
+    "Descrizione": "View the interactions recorded between users.",
+    "ErroreCaricamento": "Interactions could not be loaded.",
+    "NessunaInterazione": "No interactions found",
+    "DataNonDisponibile": "Date unavailable",
+    "Colonne": {
+      "Id": "ID",
+      "Utente1": "User 1",
+      "Utente2": "User 2",
+      "Conteggio": "Interactions",
+      "UltimoInvio": "Last interaction"
+    }
+  },
   "Profilo": {
     "AvatarAlt": "Profile avatar",
     "OnlineAriaLabel": "Online",
     "ProfiloVerificatoAriaLabel": "Verified profile",
     "ModificaProfilo": "Edit profile",
+    "Interagisci": "Interact",
     "IscrittoDa": "Joined on",
     "Post": "Posts",
     "Punti": "Points",

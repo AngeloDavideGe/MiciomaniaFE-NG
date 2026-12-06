@@ -6,6 +6,7 @@ import {
   CanzoniGet,
   Classifica,
   iManga,
+  Interazione,
   MangaGet,
   OpereUtente,
 } from '../interfaces/opere.interface';
@@ -19,10 +20,12 @@ export class OpereService extends BaseMicioService {
   public canzoni = signal<Canzoni[]>([]);
   public opereUtente = signal<OpereUtente | null>(null);
   public classifica = signal<Classifica | null>(null);
+  public interazioni = signal<Interazione[]>([]);
 
   public mangaLoaded: boolean = false;
   public canzoniLoaded: boolean = false;
   public classificaLoaded: boolean = false;
+  public interazioniLoaded: boolean = false;
 
   constructor() {
     super('CS');
@@ -43,6 +46,23 @@ export class OpereService extends BaseMicioService {
     return forkJoin({
       canzoni: this.getCustom<Canzoni[]>('Manga/get_all_canzoni'),
       opereUtente: this.getOpereUtente(currentUser),
+    });
+  }
+
+  getAllInterazioni(): Observable<Interazione[]> {
+    return this.getCustom<Interazione[]>('Interazioni/get_all_interazioni');
+  }
+
+  getAllInterazioniById(id: string): Observable<Interazione[]> {
+    return this.getCustom<Interazione[]>(
+      'Interazioni/get_interazioni_by_id/' + id,
+    );
+  }
+
+  upsertInterazione(user1: string, user2: string): Observable<void> {
+    return this.postCustom<void>('Interazioni/upsert_interazione', {
+      body: { user1, user2 },
+      requiresToken: true,
     });
   }
 

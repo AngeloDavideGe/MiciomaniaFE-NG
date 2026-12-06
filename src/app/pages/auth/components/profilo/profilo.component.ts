@@ -18,6 +18,7 @@ import { ACTION_ICONS } from '../../../../../library/icons/actions-icons.constan
 import { INTERFACE_ICONS } from '../../../../../library/icons/interface-icons.constant';
 import { LOCATION_ICONS } from '../../../../../library/icons/location-icons.constant';
 import { SOCIAL_ICONS } from '../../../../../library/icons/social-icons.constant';
+import { USER_ICONS } from '../../../../../library/icons/users-icons.constant';
 import { iTab } from '../../../../../library/interfaces/navbar.interface';
 import { DateFormatPipe } from '../../../../../library/pipes/date-format.pipe';
 import { AppConfigService } from '../../../../core/api/appConfig.service';
@@ -25,6 +26,7 @@ import { ContaierMicioComponent } from '../../../../shared/components/container-
 import { loadAllUsers } from '../../../../shared/functions/users.handler';
 import { User } from '../../../../shared/interfaces/users.interface';
 import { AuthService } from '../../../../shared/services/auth.service';
+import { OpereService } from '../../../../shared/services/opere.service';
 import { EditUserComponent } from './components/edit-user/edit-user.component';
 import { PostsUserComponent } from './components/posts-user/posts-user.component';
 import { getProfiloTabs } from './functions/profilo.function';
@@ -48,6 +50,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly authService = inject(AuthService);
+  private readonly opereService = inject(OpereService);
   private readonly appConfig = inject(AppConfigService);
 
   public readonly lang = this.appConfig.lang.Profilo;
@@ -63,6 +66,10 @@ export class ProfileComponent implements OnInit, OnDestroy {
     stroke: 'currentColor',
     size: '1em',
   });
+  public readonly interactionIcon: SafeHtml = getIconSafe(USER_ICONS.userPlus, {
+    stroke: 'currentColor',
+    size: '1em',
+  });
   public readonly birthdayIcon: SafeHtml = getIconSafe(
     INTERFACE_ICONS.calendar,
     { stroke: 'currentColor', size: '1em' },
@@ -74,6 +81,8 @@ export class ProfileComponent implements OnInit, OnDestroy {
 
   public currentTab = signal<string>(TabsProfilo.text);
   public editProfiloOpen = signal<boolean>(false);
+  public interactionLoading = signal<boolean>(false);
+  public interactionCount = signal<number>(0);
   public profilo = signal<iProfilo | null>(null);
   private destroy$ = new Subject<void>();
 
@@ -107,8 +116,10 @@ export class ProfileComponent implements OnInit, OnDestroy {
       skipCall: !!this.authService.profiliCaricati[idUser],
       destroy$: this.destroy$,
       callHttp: () => this.authService.getProfiloById(idUser),
-      elseCall: () =>
-        this.profilo.set(this.authService.profiliCaricati[idUser]),
+      elseCall: () => {
+        this.profilo.set(this.authService.profiliCaricati[idUser]);
+        this.loadInteractionCount(idUser);
+      },
       nextCall: (data: iProfilo | null) => {
         if (!data) {
           this.router.navigate(['home']);
@@ -116,6 +127,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
         }
 
         this.profilo.set(data);
+        this.loadInteractionCount(idUser);
         this.authService.profiliCaricati[idUser] = data;
 
         const accountPersonale: User | undefined = this.authService
@@ -135,5 +147,63 @@ export class ProfileComponent implements OnInit, OnDestroy {
     if (this.isPersonalProfile()) {
       this.editProfiloOpen.set(true);
     }
+  }
+
+  public interactWithProfile(): void {
+    const currentUser = this.currentUser();
+    const profileUser = this.user();
+
+    if (
+      !currentUser ||
+      !profileUser.id ||
+      currentUser.id === profileUser.id ||
+      this.interactionLoading()
+    ) {
+      return;
+    }
+
+    this.interactionLoading.set(true);
+    handlerFunc<void>({
+      callHttp: () =>
+        this.opereService.upsertInterazione(currentUser.id, profileUser.id),
+      nextCall: () => {
+        this.interactionLoading.set(false);
+        this.loadInteractionCount(profileUser.id);
+      },
+      errorCall: () => this.interactionLoading.set(false),
+    });
+  }
+
+  private loadInteractionCount(profileId: string): void {
+    const currentUser = this.currentUser();
+
+    this.interactionCount.set(0);
+
+    if (!currentUser || currentUser.id === profileId) {
+      return;
+    }
+
+    handlerFunc({
+      destroy$: this.destroy$,
+      callHttp: () => this.opereService.getAllInterazioniById(currentUser.id),
+      nextCall: (interactions) => {
+        if (
+          this.user().id !== profileId ||
+          this.currentUser()?.id !== currentUser.id
+        ) {
+          return;
+        }
+
+        const relation = interactions.find(
+          (interaction) =>
+            (interaction.user1 === currentUser.id &&
+              interaction.user2 === profileId) ||
+            (interaction.user1 === profileId &&
+              interaction.user2 === currentUser.id),
+        );
+
+        this.interactionCount.set(relation?.conteggio || 0);
+      },
+    });
   }
 }

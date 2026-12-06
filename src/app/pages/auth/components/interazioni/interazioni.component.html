@@ -1,0 +1,21 @@
+<app-container-micio
+  [titolo]="lang.Titolo"
+  [descrizione]="lang.Descrizione"
+  [immagine]="picPage"
+>
+  @let interazioni = opereService.interazioni();
+
+  <div all-row class="interazioni-content">
+    @if (interazioni.length > 0) {
+      <app-table-indy
+        [elemTable]="interazioni"
+        [titoloTabella]="lang.Titolo"
+        [colonne]="columns"
+        [noElement]="lang.NessunaInterazione"
+        [trackByKey]="'id'"
+      />
+    } @else {
+      <app-spinner-indy [mt]="'5rem'" />
+    }
+  </div>
+</app-container-micio>

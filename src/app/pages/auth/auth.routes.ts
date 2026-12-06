@@ -34,6 +34,14 @@ export const AUTH_ROUTES: Routes = [
           ),
         canActivate: [ruoliUtentePermissionGuard],
       },
+      {
+        path: 'interazioni',
+        loadComponent: () =>
+          import('./components/interazioni/interazioni.component').then(
+            (m) => m.InterazioniComponent,
+          ),
+        canActivate: [ruoliUtentePermissionGuard],
+      },
     ],
   },
 ];

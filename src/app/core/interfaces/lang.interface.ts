@@ -12,6 +12,7 @@ export interface ILang {
       Account: string;
       Profilo: string;
       Ruoli: string;
+      Interazioni: string;
       Auth: string;
       Esci: string;
       Login: string;
@@ -177,11 +178,26 @@ export interface ILang {
       Ruolo: string;
     };
   };
+  Interazioni: {
+    Titolo: string;
+    Descrizione: string;
+    ErroreCaricamento: string;
+    NessunaInterazione: string;
+    DataNonDisponibile: string;
+    Colonne: {
+      Id: string;
+      Utente1: string;
+      Utente2: string;
+      Conteggio: string;
+      UltimoInvio: string;
+    };
+  };
   Profilo: {
     AvatarAlt: string;
     OnlineAriaLabel: string;
     ProfiloVerificatoAriaLabel: string;
     ModificaProfilo: string;
+    Interagisci: string;
     IscrittoDa: string;
     Post: string;
     Punti: string;

@@ -83,6 +83,23 @@
       background: var(--primary-muted);
     }
   }
+
+  .interaction-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+
+  .interaction-count {
+    display: inline-grid;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    place-items: center;
+    padding-inline: 0.25rem;
+    border-radius: 999px;
+    background: var(--primary-muted);
+    color: var(--primary-light);
+    font-size: 0.75rem;
+  }
 }
 
 .profile-body {

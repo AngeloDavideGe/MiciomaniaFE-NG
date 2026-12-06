@@ -12,6 +12,7 @@
       "Account": "Account",
       "Profilo": "Profilo",
       "Ruoli": "Ruoli utenti",
+      "Interazioni": "Interazioni utenti",
       "Auth": "Autenticazione",
       "Esci": "Esci",
       "Login": "Accedi",
@@ -186,11 +187,26 @@
       "Ruolo": "Ruolo"
     }
   },
+  "Interazioni": {
+    "Titolo": "Interazioni tra utenti",
+    "Descrizione": "Visualizza le interazioni registrate tra gli utenti.",
+    "ErroreCaricamento": "Non è stato possibile caricare le interazioni.",
+    "NessunaInterazione": "Nessuna interazione trovata",
+    "DataNonDisponibile": "Data non disponibile",
+    "Colonne": {
+      "Id": "ID",
+      "Utente1": "Utente 1",
+      "Utente2": "Utente 2",
+      "Conteggio": "Interazioni",
+      "UltimoInvio": "Ultima interazione"
+    }
+  },
   "Profilo": {
     "AvatarAlt": "Avatar profilo",
     "OnlineAriaLabel": "Online",
     "ProfiloVerificatoAriaLabel": "Profilo verificato",
     "ModificaProfilo": "Modifica profilo",
+    "Interagisci": "Interagisci",
     "IscrittoDa": "Iscritto da",
     "Post": "Post",
     "Punti": "Punti",

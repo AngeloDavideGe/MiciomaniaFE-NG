@@ -25,6 +25,7 @@ import {
   getUsersByRole,
 } from './functions/ruoli.function';
 import { TabsRuoli } from './models/ruoli.model';
+import { SpinnerIndyComponent } from '../../../../../library/components/spinner/spinner-indy.component';
 
 @Component({
   selector: 'app-ruoli',
@@ -35,6 +36,7 @@ import { TabsRuoli } from './models/ruoli.model';
     TabsIndyComponent,
     ModalIndyComponent,
     FormIndyComponent,
+    SpinnerIndyComponent,
   ],
   templateUrl: './ruoli.component.html',
   styleUrl: './ruoli.component.scss',
@@ -106,7 +108,7 @@ export class RuoliComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    loadAllUsers(this.authService, true);
+    loadAllUsers(this.authService);
   }
 
   public openEditRole(user: UserParams): void {

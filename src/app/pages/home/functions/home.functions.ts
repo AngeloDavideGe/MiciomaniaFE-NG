@@ -86,6 +86,13 @@ export function getToggleProps(
             !!currentUser?.admin.permessi[Permessi.visualizzaRuoliUtente],
           azione: () => router.navigate(['auth/ruoli']),
         },
+        {
+          testo: lang.Interazioni,
+          icona: icons.roles,
+          condition:
+            !!currentUser?.admin.permessi[Permessi.visualizzaRuoliUtente],
+          azione: () => router.navigate(['auth/interazioni']),
+        },
       ],
     },
     {

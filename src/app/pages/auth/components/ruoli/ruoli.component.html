@@ -8,40 +8,44 @@
       <app-tabs-indy [tabs]="tabs" [(selectTab)]="currentTab" />
     </div>
 
-    @switch (currentTab()) {
-      @case (enumTabs.perRuolo) {
-        @for (role of roles; track role) {
-          @let users = usersByRole()[role];
+    @let users = allUsers();
 
+    @if (users.length > 0) {
+      @switch (currentTab()) {
+        @case (enumTabs.perRuolo) {
+          @for (role of roles; track role) {
+            @let users = usersByRole()[role];
+
+            @if (users.length > 0) {
+              <app-table-indy
+                [elemTable]="users"
+                [titoloTabella]="role"
+                [colonne]="columns"
+                [noElement]="lang.NessunUtente"
+                [trackByKey]="'id'"
+                [azioni]="azioni"
+              />
+            }
+          }
+        }
+
+        @case (enumTabs.tutti) {
           @if (users.length > 0) {
             <app-table-indy
+              style="min-width: 0"
               [elemTable]="users"
-              [titoloTabella]="role"
-              [colonne]="columns"
+              [titoloTabella]="lang.Tabs.TuttiGliUtenti"
+              [colonne]="columnsAll"
               [noElement]="lang.NessunUtente"
               [trackByKey]="'id'"
-              [azioni]="azioni"
+              [recordBadge]="badgeRuoli"
+              [azioni]="azioniAll"
             />
           }
         }
       }
-
-      @case (enumTabs.tutti) {
-        @let users = allUsers();
-
-        @if (users.length > 0) {
-          <app-table-indy
-            style="min-width: 0"
-            [elemTable]="users"
-            [titoloTabella]="lang.Tabs.TuttiGliUtenti"
-            [colonne]="columnsAll"
-            [noElement]="lang.NessunUtente"
-            [trackByKey]="'id'"
-            [recordBadge]="badgeRuoli"
-            [azioni]="azioniAll"
-          />
-        }
-      }
+    } @else {
+      <app-spinner-indy [mt]="'5rem'" />
     }
   </div>
 </app-container-micio>

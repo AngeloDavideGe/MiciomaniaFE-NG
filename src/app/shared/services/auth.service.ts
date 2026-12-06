@@ -127,12 +127,8 @@ export class AuthService extends BaseMicioService {
   }
 
   updateRuoloUtente(id: string, ruolo: Ruolo): Observable<void> {
-    const body = {
-      ruolo: ruolo,
-    };
-
     return this.putCustom<void>(`Utenti/update_ruolo_admin/${id}`, {
-      body: body,
+      body: { ruolo: ruolo },
       requiresToken: true,
       contexts: [{ contextToken: LOADING_CONTEXT, value: true }],
     });
