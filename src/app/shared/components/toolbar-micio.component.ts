@@ -2,12 +2,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   input,
   model,
   signal,
 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { getIconSafe } from '../../../library/functions/icons.function';
+import type { IconFunction } from '../../../library/functions/icons.function';
 import { INTERFACE_ICONS } from '../../../library/icons/interface-icons.constant';
 import { AbbreviateNumberPipe } from '../../../library/pipes/number-format.pipe';
 import { OpereToolbar } from '../interfaces/opere.interface';
@@ -23,8 +25,10 @@ import { ICheckBox } from '../../../library/interfaces/form.interface';
     <div class="manga-top">
       <div class="stats">
         @for (stat of stats(); track stat.title) {
+          @let statIcon = getSafeStatIcon(stat.icon);
+
           <div class="stat-card">
-            <i [innerHTML]="stat.icon" aria-hidden="true"></i>
+            <i [innerHTML]="statIcon" aria-hidden="true"></i>
 
             <div>
               <h4>{{ stat.value | abbreviateNumber }}</h4>
@@ -189,6 +193,8 @@ import { ICheckBox } from '../../../library/interfaces/form.interface';
   `,
 })
 export class ToolbarMicioComponent {
+  private readonly sanitizer = inject(DomSanitizer);
+
   public readonly searchIcon: SafeHtml = getIconSafe(INTERFACE_ICONS.search, {
     stroke: 'currentColor',
     size: '1em',
@@ -200,4 +206,14 @@ export class ToolbarMicioComponent {
   public selectedItems = model<ICheckBox[]>([]);
   public placeholder = input<string>('Cerca...');
   public typeFilter = input<'input' | 'select'>('input');
+
+  public getSafeStatIcon(iconFunction: IconFunction): SafeHtml {
+    let icon = getIconSafe(
+      iconFunction,
+      { stroke: 'currentColor', size: '1.6rem' },
+      this.sanitizer,
+    );
+
+    return icon;
+  }
 }

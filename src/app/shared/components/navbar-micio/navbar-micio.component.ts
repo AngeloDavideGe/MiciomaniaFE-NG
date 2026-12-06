@@ -114,10 +114,7 @@ function getMicioNavbar(
   return [
     {
       id: 'home',
-      icon: getIconSafe(NAVIGATION_ICONS.home, {
-        stroke: 'currentColor',
-        size: '1.2rem',
-      }),
+      icon: NAVIGATION_ICONS.home,
       text: lang.Home,
       condition: true,
       azione: () => router.navigate(['home']),

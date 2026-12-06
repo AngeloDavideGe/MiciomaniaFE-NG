@@ -1,9 +1,8 @@
-import { SafeHtml } from '@angular/platform-browser';
-import type { IconFunction } from '../functions/icons.function';
+import { IconFunction } from '../functions/icons.function';
 
 export interface PulsanteNavbar {
   id: string;
-  icon: SafeHtml;
+  icon: IconFunction;
   text: string;
   azione: Function;
   condition: boolean;

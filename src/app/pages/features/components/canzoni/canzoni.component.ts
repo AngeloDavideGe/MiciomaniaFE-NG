@@ -6,17 +6,14 @@ import {
   Signal,
   signal,
 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
 import { CardIndyComponent } from '../../../../../library/components/card/card-indy.component';
 import { SidebarIndyComponent } from '../../../../../library/components/sidebar/sidebar-indy.component';
 import { SpinnerIndyComponent } from '../../../../../library/components/spinner/spinner-indy.component';
 import { AudioService } from '../../../../../library/dialogs/audio/audio.service';
 import { effectTimeoutCustom } from '../../../../../library/functions/debounce.function';
-import { getIconSafe } from '../../../../../library/functions/icons.function';
 import { handlerFunc } from '../../../../../library/functions/handler.function';
+import { IconFunction } from '../../../../../library/functions/icons.function';
 import { GetFiltriCustom } from '../../../../../library/functions/pagination.function';
-import { FILE_ICONS } from '../../../../../library/icons/files-icons.constant';
-import { INTERFACE_ICONS } from '../../../../../library/icons/interface-icons.constant';
 import { SOCIAL_ICONS } from '../../../../../library/icons/social-icons.constant';
 import { iCard } from '../../../../../library/interfaces/card.interface';
 import { FiltriInterface } from '../../../../../library/interfaces/pagination.interface';
@@ -28,7 +25,6 @@ import {
   Canzoni,
   CanzoniGet,
   OpereToolbar,
-  OpereToolbarIcons,
   OpereUtente,
 } from '../../../../shared/interfaces/opere.interface';
 import { User } from '../../../../shared/interfaces/users.interface';
@@ -55,17 +51,7 @@ import { CategorieCanzoni } from './models/canzoni.model';
   templateUrl: './canzoni.component.html',
 })
 export class CanzoniComponent implements OnInit {
-  public readonly favoriteIcon: SafeHtml = getIconSafe(SOCIAL_ICONS.heart);
-  public readonly toolbarIcons: OpereToolbarIcons = {
-    book: getIconSafe(FILE_ICONS.fileText, {
-      stroke: 'currentColor',
-      size: '1.6rem',
-    }),
-    grid: getIconSafe(INTERFACE_ICONS.menuGrid, {
-      stroke: 'currentColor',
-      size: '1.6rem',
-    }),
-  };
+  public readonly favoriteIcon = SOCIAL_ICONS.heart;
 
   private opereService = inject(OpereService);
   private audioService = inject(AudioService);
@@ -106,12 +92,7 @@ export class CanzoniComponent implements OnInit {
     });
 
     const volumi: number = Object.values(cantanti).length;
-    return getCanzoniToolbar(
-      volumi,
-      canzoni.length,
-      this.lang.Toolbar,
-      this.toolbarIcons,
-    );
+    return getCanzoniToolbar(volumi, canzoni.length, this.lang.Toolbar);
   });
 
   public canzoniAll = computed<Canzoni[]>(() => this.opereService.canzoni());
@@ -139,9 +120,9 @@ export class CanzoniComponent implements OnInit {
     return canzoniPreferite;
   });
 
-  public recordPreferiti = computed<Record<string, SafeHtml>>(() => {
+  public recordPreferiti = computed<Record<string, IconFunction>>(() => {
     const canzoniPreferite: Canzoni[] = this.canzoniPreferite();
-    let recordPreferiti: Record<string, SafeHtml> = {};
+    let recordPreferiti: Record<string, IconFunction> = {};
 
     canzoniPreferite.forEach(
       (x: Canzoni) => (recordPreferiti[x.id.toString()] = this.favoriteIcon),

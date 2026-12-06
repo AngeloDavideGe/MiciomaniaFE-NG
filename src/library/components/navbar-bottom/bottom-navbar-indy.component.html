@@ -6,13 +6,15 @@
       @if (buttons.length > 0) {
         @for (pulsante of buttons; track pulsante.id) {
           @if (pulsante.condition) {
+            @let icona = getIconSafe(pulsante.icon);
+
             <a
               [class.active]="pulsante.id === selectPulsante()"
               [attr.aria-label]="pulsante.text"
               (click)="clickPulsante(pulsante)"
             >
               <div class="icon">
-                <i [innerHTML]="pulsante.icon" aria-hidden="true"></i>
+                <i [innerHTML]="icona" aria-hidden="true"></i>
               </div>
             </a>
           }

@@ -9,8 +9,9 @@
       (change)="onCheckChange($event, check)"
     />
     <label [for]="check.id" class="check-label-custom">
-      @if (check.icon) {
-        <i [innerHTML]="check.icon" aria-hidden="true"></i>
+      @let icona = check.icon ? getIconSafe(check.icon) : null;
+      @if (icona) {
+        <i [innerHTML]="icona" aria-hidden="true"></i>
       }
       {{ check.testo }}
     </label>

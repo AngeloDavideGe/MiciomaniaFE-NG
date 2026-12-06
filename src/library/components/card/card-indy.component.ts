@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,11 +13,13 @@ import {
   signal,
   TemplateRef,
 } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { SafeHtml } from '@angular/platform-browser';
 import { debounceTimeoutCustom } from '../../functions/debounce.function';
-import { getIconSafe } from '../../functions/icons.function';
+import { getIconSafe, IconFunction } from '../../functions/icons.function';
 import { GetFiltriCustom } from '../../functions/pagination.function';
+import { ACTION_ICONS } from '../../icons/actions-icons.constant';
+import { NAVIGATION_ICONS } from '../../icons/navigation-icons.constant';
 import { iCard } from '../../interfaces/card.interface';
 import {
   FiltriInterface,
@@ -24,11 +27,8 @@ import {
   TipoPaginazione,
   TypePagination,
 } from '../../interfaces/pagination.interface';
-import { ACTION_ICONS } from '../../icons/actions-icons.constant';
-import { NAVIGATION_ICONS } from '../../icons/navigation-icons.constant';
 import { ButtonIndyComponent } from '../button/button-indy.component';
 import { PaginazioneIndyComponent } from '../pagination/pagination-indy.component';
-import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
   selector: 'app-card-indy',
@@ -40,6 +40,7 @@ import { NgTemplateOutlet } from '@angular/common';
 })
 export class CardIndyComponent {
   public readonly router = inject(Router);
+  private readonly sanitizer = inject(DomSanitizer);
   public readonly chevronLeftIcon: SafeHtml = getIconSafe(
     NAVIGATION_ICONS.chevronLeft,
     { stroke: 'currentColor', size: '2rem' },
@@ -69,7 +70,7 @@ export class CardIndyComponent {
   public sliceAutomaticoInSec = input<number | undefined>(undefined);
   public secondNameButton = input<string | undefined>(undefined);
   public templateCardCustom = input<TemplateRef<any> | null>(null);
-  public recordIcons = input<Record<string, SafeHtml>>({});
+  public recordIcons = input<Record<string, IconFunction>>({});
   public cardVoidFunction = input<Function | null>(null);
 
   public singleSliceIndicators = computed(() => {
@@ -84,6 +85,11 @@ export class CardIndyComponent {
 
   public changeButton = output<string | null>();
   public currentButton = model<string | null>(null);
+
+  public getIconSafe(iconFunction: IconFunction): SafeHtml {
+    let icon = getIconSafe(iconFunction, undefined, this.sanitizer);
+    return icon;
+  }
 
   public viewFirstButton = computed(() => {
     if (!this.filtri) return false;

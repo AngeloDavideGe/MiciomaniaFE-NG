@@ -76,7 +76,6 @@ export class HomeComponent implements OnInit {
   public readonly maxUsers = this.appConfig.config.maxElement.users;
   private readonly keys = environment.LocalStorageKeys;
   public readonly arrayRaggi = defaultHomeArrayPags();
-  private readonly toggleIcons = getHomeIcons();
   public readonly notificheIcon = INTERFACE_ICONS.bell;
   public readonly impostazioniIcon = INTERFACE_ICONS.settings;
   public readonly aggiungiAccountIcon = getIconSafe(USER_ICONS.userPlus);
@@ -99,7 +98,7 @@ export class HomeComponent implements OnInit {
       this.confirmService,
       this.appConfig,
       this.lang().Toggle,
-      this.toggleIcons,
+      getHomeIcons(),
       this.appConfig.theme(),
       (theme: ThemeMode) =>
         this.appConfig.theme.set(setTheme(this.keys.THEME_MODE, theme)),
@@ -132,6 +131,8 @@ export class HomeComponent implements OnInit {
       this.authService.notifiche(),
       this.userPic(),
       this.pic,
+      this.router,
+      this.authService.currentUser()?.admin.permessi || {},
     ),
   );
 

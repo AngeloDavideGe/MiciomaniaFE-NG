@@ -1,5 +1,5 @@
 import { FormControl, FormGroup, ValidatorFn } from '@angular/forms';
-import { SafeHtml } from '@angular/platform-browser';
+import { IconFunction } from '../functions/icons.function';
 
 export type RecordStrutturaMultiForm = Record<string, StrutturaMultiForm>;
 
@@ -46,7 +46,7 @@ export interface TipoFileForm {
 export interface ICheckBox {
   id: string;
   testo: string;
-  icon?: SafeHtml;
+  icon?: IconFunction;
 }
 
 export interface ChangeCheckEvent {

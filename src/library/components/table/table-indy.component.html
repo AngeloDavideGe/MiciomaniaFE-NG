@@ -130,13 +130,15 @@
                   <div class="actions-wrapper">
                     @if (azioni().length > 0) {
                       @for (azione of azioni(); track $index) {
+                        @let icona = getIconSafe(azione.icona);
+
                         <button
                           class="action-btn"
                           (click)="azione.azione(elem, $index)"
                           [title]="azione.titolo"
                           [attr.aria-label]="azione.titolo"
                         >
-                          <i [innerHTML]="azione.icona" aria-hidden="true"></i>
+                          <i [innerHTML]="icona" aria-hidden="true"></i>
                         </button>
                       }
                     }

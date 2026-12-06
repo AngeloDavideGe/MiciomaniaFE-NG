@@ -6,7 +6,6 @@ import { ModalIndyComponent } from '../../../../../library/components/modal/moda
 import { TabellaIndyComponent } from '../../../../../library/components/table/table-indy.component';
 import { TabsIndyComponent } from '../../../../../library/components/tabs/tabs-indy.component';
 import { handlerFunc } from '../../../../../library/functions/handler.function';
-import { getIconSafe } from '../../../../../library/functions/icons.function';
 import { ACTION_ICONS } from '../../../../../library/icons/actions-icons.constant';
 import { INTERFACE_ICONS } from '../../../../../library/icons/interface-icons.constant';
 import { RecordStruttura } from '../../../../../library/interfaces/form.interface';
@@ -51,8 +50,8 @@ export class RuoliComponent implements OnInit {
   public readonly roles = Object.values(Ruolo);
   public readonly tabs = getRuoliTabs(this.lang.Tabs);
   public readonly badgeRuoli = getBadgeRuoli(this.roles);
-  public readonly eyeIcon = getIconSafe(INTERFACE_ICONS.eye);
-  public readonly editIcon = getIconSafe(ACTION_ICONS.edit);
+  public readonly eyeIcon = INTERFACE_ICONS.eye;
+  public readonly editIcon = ACTION_ICONS.edit;
   public readonly permessoEdit =
     !!this.authService.currentUser()?.admin.permessi[
       Permessi.modificaRuoliUtente

@@ -3,16 +3,17 @@ import {
   ChangeDetectionStrategy,
   Component,
   effect,
+  inject,
   input,
   model,
   output,
   signal,
   TemplateRef,
 } from '@angular/core';
-import { SafeHtml } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { debounceTimeoutCustom } from '../../functions/debounce.function';
-import { getIconSafe } from '../../functions/icons.function';
+import { getIconSafe, IconFunction } from '../../functions/icons.function';
 import { GetFiltriCustom } from '../../functions/pagination.function';
 import { DATA_ICONS } from '../../icons/data-icons.constant';
 import { INTERFACE_ICONS } from '../../icons/interface-icons.constant';
@@ -49,6 +50,7 @@ import { SpinnerIndyComponent } from '../spinner/spinner-indy.component';
   styleUrl: './table-indy.component.scss',
 })
 export class TabellaIndyComponent<T> {
+  private readonly sanitizer = inject(DomSanitizer);
   public readonly tableIcon: SafeHtml = getIconSafe(DATA_ICONS.table, {
     stroke: 'currentColor',
     size: '1.4rem',
@@ -107,6 +109,11 @@ export class TabellaIndyComponent<T> {
   public colonne = model<Partial<RecordColonne<T>>>({});
 
   public changeElements = output<ChangePageHttp>();
+
+  public getIconSafe(iconFunction: IconFunction): SafeHtml {
+    let icon = getIconSafe(iconFunction, undefined, this.sanitizer);
+    return icon;
+  }
 
   public keyofElem: Array<keyof T> = [];
   public searchQuery = signal<string>('');

@@ -1,6 +1,5 @@
 import { Router } from '@angular/router';
 import { PulsanteNavbar } from '../../../../library/interfaces/navbar.interface';
-import { getIconSafe } from '../../../../library/functions/icons.function';
 import { COMMUNICATION_ICONS } from '../../../../library/icons/communication-icons.constant';
 import { DATA_ICONS } from '../../../../library/icons/data-icons.constant';
 import { FILE_ICONS } from '../../../../library/icons/files-icons.constant';
@@ -12,26 +11,11 @@ export function getBottomNavItems(
   lang: ILang['Feature']['Navbar'],
 ): PulsanteNavbar[] {
   const icons = {
-    manga: getIconSafe(FILE_ICONS.fileText, {
-      stroke: 'currentColor',
-      size: '1.2rem',
-    }),
-    songs: getIconSafe(MULTIMEDIA_ICONS.music, {
-      stroke: 'currentColor',
-      size: '1.2rem',
-    }),
-    games: getIconSafe(MULTIMEDIA_ICONS.play, {
-      stroke: 'currentColor',
-      size: '1.2rem',
-    }),
-    posts: getIconSafe(COMMUNICATION_ICONS.messageCircle, {
-      stroke: 'currentColor',
-      size: '1.2rem',
-    }),
-    ranking: getIconSafe(DATA_ICONS.chartBar, {
-      stroke: 'currentColor',
-      size: '1.2rem',
-    }),
+    manga: FILE_ICONS.fileText,
+    songs: MULTIMEDIA_ICONS.music,
+    games: MULTIMEDIA_ICONS.play,
+    posts: COMMUNICATION_ICONS.messageCircle,
+    ranking: DATA_ICONS.chartBar,
   };
 
   return [

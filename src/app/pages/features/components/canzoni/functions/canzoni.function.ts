@@ -1,28 +1,25 @@
-import { ISidebarItem } from '../../../../../../library/interfaces/navbar.interface';
-import { RaggioPage } from '../../../../../../library/interfaces/pagination.interface';
-import {
-  OpereToolbar,
-  OpereToolbarIcons,
-} from '../../../../../shared/interfaces/opere.interface';
-import { ILang } from '../../../../../core/interfaces/lang.interface';
-import { CategorieCanzoni } from '../models/canzoni.model';
+import { FILE_ICONS } from '../../../../../../library/icons/files-icons.constant';
 import { INTERFACE_ICONS } from '../../../../../../library/icons/interface-icons.constant';
 import { SOCIAL_ICONS } from '../../../../../../library/icons/social-icons.constant';
+import { ISidebarItem } from '../../../../../../library/interfaces/navbar.interface';
+import { RaggioPage } from '../../../../../../library/interfaces/pagination.interface';
+import { ILang } from '../../../../../core/interfaces/lang.interface';
+import { OpereToolbar } from '../../../../../shared/interfaces/opere.interface';
+import { CategorieCanzoni } from '../models/canzoni.model';
 
 export function getCanzoniToolbar(
   album: number,
   canzoni: number,
   lang: ILang['Canzoni']['Toolbar'],
-  icons: OpereToolbarIcons,
 ): OpereToolbar[] {
   return [
     {
-      icon: icons.book,
+      icon: FILE_ICONS.fileText,
       value: album,
       title: lang.AlbumDisponibili,
     },
     {
-      icon: icons.grid,
+      icon: INTERFACE_ICONS.menuGrid,
       value: canzoni,
       title: lang.CanzoniTotali,
     },

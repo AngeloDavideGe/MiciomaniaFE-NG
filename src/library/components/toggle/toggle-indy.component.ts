@@ -8,13 +8,16 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import {
+  getIconSafe,
+  IconFunction,
+  IconOptions,
+} from '../../functions/icons.function';
+import { ACTION_ICONS } from '../../icons/actions-icons.constant';
+import { DATA_ICONS } from '../../icons/data-icons.constant';
 import { ToggleProps, ToggleStyles } from '../../interfaces/toggle.interface';
 import { SpinnerIndyComponent } from '../spinner/spinner-indy.component';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { getIconSafe as createSafeIcon } from '../../functions/icons.function';
-import type { IconFunction, IconOptions } from '../../functions/icons.function';
-import { DATA_ICONS } from '../../icons/data-icons.constant';
-import { ACTION_ICONS } from '../../icons/actions-icons.constant';
 
 @Component({
   selector: 'app-toggle-indy',
@@ -26,10 +29,6 @@ import { ACTION_ICONS } from '../../icons/actions-icons.constant';
 })
 export class ToggleIndyComponent {
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly safeIcons = new Map<
-    IconFunction,
-    Map<string, SafeHtml>
-  >();
 
   public readonly iconX = ACTION_ICONS.x;
   public currentButton = signal<string>('');
@@ -52,21 +51,7 @@ export class ToggleIndyComponent {
     iconFunction: IconFunction,
     options?: IconOptions,
   ): SafeHtml {
-    const optionsKey = JSON.stringify(options ?? {});
-    let iconsByOptions = this.safeIcons.get(iconFunction);
-
-    if (!iconsByOptions) {
-      iconsByOptions = new Map<string, SafeHtml>();
-      this.safeIcons.set(iconFunction, iconsByOptions);
-    }
-
-    let icon = iconsByOptions.get(optionsKey);
-
-    if (!icon) {
-      icon = createSafeIcon(iconFunction, options, this.sanitizer);
-      iconsByOptions.set(optionsKey, icon);
-    }
-
+    let icon = getIconSafe(iconFunction, options, this.sanitizer);
     return icon;
   }
 

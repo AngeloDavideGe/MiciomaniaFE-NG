@@ -1,4 +1,4 @@
-import { SafeHtml } from '@angular/platform-browser';
+import type { IconFunction } from '../../../library/functions/icons.function';
 
 export interface MangaGet {
   manga: iManga;
@@ -38,14 +38,9 @@ export interface OpereUtente {
 }
 
 export interface OpereToolbar {
-  icon: SafeHtml;
+  icon: IconFunction;
   value: number;
   title: string;
-}
-
-export interface OpereToolbarIcons {
-  book: SafeHtml;
-  grid: SafeHtml;
 }
 
 export interface Classifica {

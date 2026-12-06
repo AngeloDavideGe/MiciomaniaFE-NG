@@ -8,6 +8,8 @@
       @if (startButtons.length > 0) {
         @for (pulsante of startButtons; track pulsante.id) {
           @if (pulsante.condition) {
+            @let icona = getIconSafe(pulsante.icon);
+
             <a
               [class.active]="pulsante.id === selectPulsante()"
               [attr.aria-label]="pulsante.text"
@@ -15,7 +17,7 @@
             >
               <div class="icon">
                 <i
-                  [innerHTML]="pulsante.icon"
+                  [innerHTML]="icona"
                   [title]="pulsante.text"
                   aria-hidden="true"
                 ></i>
@@ -31,6 +33,8 @@
       @if (centerButtons.length > 0) {
         @for (pulsante of centerButtons; track pulsante.id) {
           @if (pulsante.condition) {
+            @let icona = getIconSafe(pulsante.icon);
+
             <a
               [class.active]="pulsante.id === selectPulsante()"
               [attr.aria-label]="pulsante.text"
@@ -38,7 +42,7 @@
             >
               <div class="icon">
                 <i
-                  [innerHTML]="pulsante.icon"
+                  [innerHTML]="icona"
                   [title]="pulsante.text"
                   aria-hidden="true"
                 ></i>
@@ -54,6 +58,8 @@
       @if (endButtons.length > 0) {
         @for (pulsante of endButtons; track pulsante.id) {
           @if (pulsante.condition) {
+            @let icona = getIconSafe(pulsante.icon);
+
             <a
               [class.active]="pulsante.id === selectPulsante()"
               [attr.aria-label]="pulsante.text"
@@ -61,7 +67,7 @@
             >
               <div class="icon">
                 <i
-                  [innerHTML]="pulsante.icon"
+                  [innerHTML]="icona"
                   [title]="pulsante.text"
                   aria-hidden="true"
                 ></i>

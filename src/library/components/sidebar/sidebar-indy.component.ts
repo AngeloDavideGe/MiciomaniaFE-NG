@@ -6,8 +6,7 @@ import {
   model,
 } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { getIconSafe as createSafeIcon } from '../../functions/icons.function';
-import type { IconFunction } from '../../functions/icons.function';
+import { getIconSafe, IconFunction } from '../../functions/icons.function';
 import { ISidebarItem } from '../../interfaces/navbar.interface';
 
 @Component({
@@ -19,7 +18,6 @@ import { ISidebarItem } from '../../interfaces/navbar.interface';
 })
 export class SidebarIndyComponent {
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly safeIcons = new Map<IconFunction, SafeHtml>();
 
   public titolo = input.required<string>();
   public elementi = input.required<ISidebarItem[]>();
@@ -28,13 +26,7 @@ export class SidebarIndyComponent {
   public selezionato = model<string>();
 
   public getIconSafe(iconFunction: IconFunction): SafeHtml {
-    let icon = this.safeIcons.get(iconFunction);
-
-    if (!icon) {
-      icon = createSafeIcon(iconFunction, undefined, this.sanitizer);
-      this.safeIcons.set(iconFunction, icon);
-    }
-
+    let icon = getIconSafe(iconFunction, undefined, this.sanitizer);
     return icon;
   }
 }

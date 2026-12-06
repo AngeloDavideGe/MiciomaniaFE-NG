@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import {
   ToggleProps,
   ToggleStyles,
@@ -8,7 +9,7 @@ import {
   User,
   UserParams,
 } from '../../../shared/interfaces/users.interface';
-import { UserReduced } from '../models/home.model';
+import { RecordNotifiche, UserReduced } from '../models/home.model';
 
 export function accountToggleComputed(
   user: User | null,
@@ -36,6 +37,8 @@ export function notificheToggleComputed(
   notifiche: CronUtenti[],
   usersPic: Record<string, UserReduced> | null,
   pic: string,
+  router: Router,
+  permessi: Record<string, boolean>,
 ): ToggleProps[] {
   if (notifiche.length == 0 || !usersPic) {
     return [];
@@ -44,7 +47,7 @@ export function notificheToggleComputed(
   const toggle: ToggleProps = {
     titolo: '',
     menuElementi: notifiche.map((x: CronUtenti) => ({
-      azione: () => {},
+      azione: () => RecordNotifiche[x.sezione]?.(router, x.idUtente, permessi),
       testo: x.idUtente + ': ' + x.azione,
       condition: true,
       image: usersPic[x.idUtente]?.pic || pic,

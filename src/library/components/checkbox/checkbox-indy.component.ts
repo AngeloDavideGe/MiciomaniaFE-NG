@@ -1,11 +1,14 @@
 import {
+  ChangeDetectionStrategy,
   Component,
+  inject,
   input,
+  model,
   OnInit,
   output,
-  model,
-  ChangeDetectionStrategy,
 } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { getIconSafe, IconFunction } from '../../functions/icons.function';
 import { ChangeCheckEvent, ICheckBox } from '../../interfaces/form.interface';
 
 @Component({
@@ -17,6 +20,8 @@ import { ChangeCheckEvent, ICheckBox } from '../../interfaces/form.interface';
   styleUrl: './checkbox-indy.component.scss',
 })
 export class CheckBoxIndyComponent implements OnInit {
+  private readonly sanitizer = inject(DomSanitizer);
+
   public checks = input.required<ICheckBox[]>();
   public initialChecked = input<string | undefined>(undefined);
   public tipo = input<'single' | 'multiple'>('single');
@@ -26,6 +31,11 @@ export class CheckBoxIndyComponent implements OnInit {
   public changeCheck = output<ChangeCheckEvent>();
   public checkChangeString = output<string>();
   public allChecked = output<boolean>();
+
+  public getIconSafe(iconFunction: IconFunction): SafeHtml {
+    let icon = getIconSafe(iconFunction, undefined, this.sanitizer);
+    return icon;
+  }
 
   ngOnInit(): void {
     if (this.selectedItems().length === 0 && this.initialChecked()) {

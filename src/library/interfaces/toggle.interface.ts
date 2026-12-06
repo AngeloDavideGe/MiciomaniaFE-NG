@@ -1,4 +1,4 @@
-import type { IconFunction } from '../functions/icons.function';
+import { IconFunction } from '../functions/icons.function';
 
 export interface ToggleProps {
   titolo: string;

@@ -1,21 +1,18 @@
+import { FILE_ICONS } from '../../../../../../library/icons/files-icons.constant';
+import { INTERFACE_ICONS } from '../../../../../../library/icons/interface-icons.constant';
+import { SOCIAL_ICONS } from '../../../../../../library/icons/social-icons.constant';
 import {
-  iTab,
   ISidebarItem,
+  iTab,
 } from '../../../../../../library/interfaces/navbar.interface';
 import { RaggioPage } from '../../../../../../library/interfaces/pagination.interface';
-import {
-  OpereToolbar,
-  OpereToolbarIcons,
-} from '../../../../../shared/interfaces/opere.interface';
 import { ILang } from '../../../../../core/interfaces/lang.interface';
+import { OpereToolbar } from '../../../../../shared/interfaces/opere.interface';
 import {
   CategorieManga,
   SottoCategorieManga,
   TabsManga,
 } from '../models/manga.model';
-import { FILE_ICONS } from '../../../../../../library/icons/files-icons.constant';
-import { INTERFACE_ICONS } from '../../../../../../library/icons/interface-icons.constant';
-import { SOCIAL_ICONS } from '../../../../../../library/icons/social-icons.constant';
 
 export function getMangaTabs(lang: ILang['Manga']['Tabs']): iTab[] {
   return [
@@ -102,16 +99,15 @@ export function getMangaToolbar(
   manga: number,
   capitoli: number,
   lang: ILang['Manga']['Toolbar'],
-  icons: OpereToolbarIcons,
 ): OpereToolbar[] {
   return [
     {
-      icon: icons.book,
+      icon: FILE_ICONS.fileText,
       value: manga,
       title: lang.MangaDisponibili,
     },
     {
-      icon: icons.grid,
+      icon: INTERFACE_ICONS.menuGrid,
       value: capitoli,
       title: lang.CapitoliTotali,
     },

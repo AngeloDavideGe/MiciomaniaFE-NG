@@ -8,7 +8,7 @@ import { ILang } from '../../../../../core/interfaces/lang.interface';
 import { Ruolo } from '../../../../../shared/enums/users.enum';
 import { UserParams } from '../../../../../shared/interfaces/users.interface';
 import { TabsRuoli } from '../models/ruoli.model';
-import { SafeHtml } from '@angular/platform-browser';
+import { IconFunction } from '../../../../../../library/functions/icons.function';
 import { USER_ICONS } from '../../../../../../library/icons/users-icons.constant';
 
 export function getRuoliTabs(lang: ILang['Ruoli']['Tabs']): iTab[] {
@@ -73,7 +73,7 @@ export function getBadgeRuoli(roles: Ruolo[]): Record<string, string> {
 export function getAzioniRuoli(
   lang: ILang['Ruoli'],
   router: Router,
-  eyeIcon: SafeHtml,
+  eyeIcon: IconFunction,
 ): AzioniTabella<UserParams>[] {
   return [
     {
@@ -87,7 +87,7 @@ export function getAzioniRuoli(
 export function getAzioniEditRuolo(
   permesso: boolean,
   lang: ILang['Ruoli'],
-  editIcon: SafeHtml,
+  editIcon: IconFunction,
   editAzione: (elem: UserParams) => void,
 ): AzioniTabella<UserParams>[] {
   if (permesso) {
