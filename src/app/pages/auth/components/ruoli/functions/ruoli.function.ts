@@ -1,4 +1,7 @@
 import { Router } from '@angular/router';
+import { ACTION_ICONS } from '../../../../../../library/icons/actions-icons.constant';
+import { INTERFACE_ICONS } from '../../../../../../library/icons/interface-icons.constant';
+import { USER_ICONS } from '../../../../../../library/icons/users-icons.constant';
 import { iTab } from '../../../../../../library/interfaces/navbar.interface';
 import {
   AzioniTabella,
@@ -8,8 +11,8 @@ import { ILang } from '../../../../../core/interfaces/lang.interface';
 import { Ruolo } from '../../../../../shared/enums/users.enum';
 import { UserParams } from '../../../../../shared/interfaces/users.interface';
 import { TabsRuoli } from '../models/ruoli.model';
-import { IconFunction } from '../../../../../../library/functions/icons.function';
-import { USER_ICONS } from '../../../../../../library/icons/users-icons.constant';
+import { Validators } from '@angular/forms';
+import { RecordStruttura } from '../../../../../../library/interfaces/form.interface';
 
 export function getRuoliTabs(lang: ILang['Ruoli']['Tabs']): iTab[] {
   return [
@@ -73,11 +76,10 @@ export function getBadgeRuoli(roles: Ruolo[]): Record<string, string> {
 export function getAzioniRuoli(
   lang: ILang['Ruoli'],
   router: Router,
-  eyeIcon: IconFunction,
 ): AzioniTabella<UserParams>[] {
   return [
     {
-      icona: eyeIcon,
+      icona: INTERFACE_ICONS.eye,
       titolo: lang.VisualizzaProfilo,
       azione: (elem: UserParams) => router.navigate(['auth/user/' + elem.id]),
     },
@@ -87,13 +89,12 @@ export function getAzioniRuoli(
 export function getAzioniEditRuolo(
   permesso: boolean,
   lang: ILang['Ruoli'],
-  editIcon: IconFunction,
   editAzione: (elem: UserParams) => void,
 ): AzioniTabella<UserParams>[] {
   if (permesso) {
     return [
       {
-        icona: editIcon,
+        icona: ACTION_ICONS.edit,
         titolo: lang.ModificaRuolo,
         azione: (elem: UserParams) => editAzione(elem),
       },
@@ -101,4 +102,28 @@ export function getAzioniEditRuolo(
   } else {
     return [];
   }
+}
+
+export function strutturaRuoli(
+  user: UserParams | null,
+  lang: ILang['Ruoli'],
+  roles: Ruolo[],
+): RecordStruttura {
+  return {
+    id: {
+      titolo: lang.Modale.Form.IdUtente,
+      validators: [],
+      tipo: 'Text',
+      valueInit: user?.id || '',
+      readonly: true,
+    },
+    ruolo: {
+      titolo: lang.Modale.Form.Ruolo,
+      validators: [Validators.required],
+      tipo: 'Select',
+      valueInit: user?.ruolo || '',
+      optionsSelect: roles,
+      errorMessage: lang.Modale.Form.ErroreRuolo,
+    },
+  };
 }

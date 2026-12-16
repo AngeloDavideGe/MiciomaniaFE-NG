@@ -100,7 +100,10 @@ export class ProfileComponent implements OnInit, OnDestroy {
       route: this.route,
       nameParam: 'id',
       destroy: this.destroy$,
-      func: (id: string) => this.loadProfile(id),
+      func: (id: string) => {
+        this.loadProfile(id);
+        this.loadInteractionCount(id);
+      },
     });
 
     loadAllUsers(this.authService);
@@ -118,7 +121,6 @@ export class ProfileComponent implements OnInit, OnDestroy {
       callHttp: () => this.authService.getProfiloById(idUser),
       elseCall: () => {
         this.profilo.set(this.authService.profiliCaricati[idUser]);
-        this.loadInteractionCount(idUser);
       },
       nextCall: (data: iProfilo | null) => {
         if (!data) {
@@ -127,7 +129,6 @@ export class ProfileComponent implements OnInit, OnDestroy {
         }
 
         this.profilo.set(data);
-        this.loadInteractionCount(idUser);
         this.authService.profiliCaricati[idUser] = data;
 
         const accountPersonale: User | undefined = this.authService
@@ -140,6 +141,36 @@ export class ProfileComponent implements OnInit, OnDestroy {
           );
         }
       },
+    });
+  }
+
+  private loadInteractionCount(profileId: string): void {
+    const currentUser = this.currentUser();
+
+    if (!currentUser || currentUser.id === profileId) {
+      this.interactionLoading.set(false);
+      return;
+    }
+
+    this.interactionLoading.set(true);
+    this.interactionCount.set(0);
+
+    handlerFunc({
+      callHttp: () => this.opereService.getAllInterazioniById(currentUser.id),
+      nextCall: (interactions) => {
+        this.opereService.interazioniUser.set(interactions);
+
+        const relation = interactions.find(
+          (interaction) =>
+            (interaction.user1 === currentUser.id &&
+              interaction.user2 === profileId) ||
+            (interaction.user1 === profileId &&
+              interaction.user2 === currentUser.id),
+        );
+
+        this.interactionCount.set(relation?.conteggio || 0);
+      },
+      finalizeCall: () => this.interactionLoading.set(false),
     });
   }
 
@@ -167,43 +198,11 @@ export class ProfileComponent implements OnInit, OnDestroy {
       callHttp: () =>
         this.opereService.upsertInterazione(currentUser.id, profileUser.id),
       nextCall: () => {
-        this.interactionLoading.set(false);
-        this.loadInteractionCount(profileUser.id);
-      },
-      errorCall: () => this.interactionLoading.set(false),
-    });
-  }
-
-  private loadInteractionCount(profileId: string): void {
-    const currentUser = this.currentUser();
-
-    this.interactionCount.set(0);
-
-    if (!currentUser || currentUser.id === profileId) {
-      return;
-    }
-
-    handlerFunc({
-      destroy$: this.destroy$,
-      callHttp: () => this.opereService.getAllInterazioniById(currentUser.id),
-      nextCall: (interactions) => {
-        if (
-          this.user().id !== profileId ||
-          this.currentUser()?.id !== currentUser.id
-        ) {
-          return;
+        if (this.user().id === profileUser.id) {
+          this.interactionCount.update((count) => count + 1);
         }
-
-        const relation = interactions.find(
-          (interaction) =>
-            (interaction.user1 === currentUser.id &&
-              interaction.user2 === profileId) ||
-            (interaction.user1 === profileId &&
-              interaction.user2 === currentUser.id),
-        );
-
-        this.interactionCount.set(relation?.conteggio || 0);
       },
+      finalizeCall: () => this.interactionLoading.set(false),
     });
   }
 }

@@ -3,11 +3,7 @@
   @let profilePosts = posts();
   @let isPersonal = isPersonalProfile();
 
-  <app-container-micio
-    [titolo]="''"
-    [descrizione]="''"
-    [immagine]="picPage"
-  >
+  <app-container-micio [titolo]="''" [descrizione]="''" [immagine]="picPage">
     <div half-row class="profile-summary">
       <div class="profile-identity">
         <div class="avatar-wrap">
@@ -33,17 +29,21 @@
           <span>{{ lang.ModificaProfilo }}</span>
         </button>
       } @else if (currentUser()) {
+        @let numInterazioni = interactionCount();
+        @let loadingInt = interactionLoading();
+
         <button
           class="edit-button interaction-button"
           type="button"
-          [disabled]="interactionLoading()"
-          [attr.aria-busy]="interactionLoading()"
+          [disabled]="loadingInt"
+          [attr.aria-busy]="loadingInt"
           (click)="interactWithProfile()"
         >
           <i [innerHTML]="interactionIcon" aria-hidden="true"></i>
           <span>{{ lang.Interagisci }}</span>
-          @if (interactionCount() > 0) {
-            <span class="interaction-count">{{ interactionCount() }}</span>
+
+          @if (numInterazioni > 0) {
+            <span class="interaction-count">{{ numInterazioni }}</span>
           }
         </button>
       }
@@ -64,7 +64,9 @@
           >
           <span
             ><i [innerHTML]="locationIcon" aria-hidden="true"></i>
-            <strong>{{ profileUser.iscrizione.provincia || "N.D." }}</strong></span
+            <strong>{{
+              profileUser.iscrizione.provincia || "N.D."
+            }}</strong></span
           >
         </div>
       </div>

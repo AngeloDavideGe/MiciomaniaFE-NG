@@ -11,6 +11,7 @@ import {
   OpereUtente,
 } from '../interfaces/opere.interface';
 import { User } from '../interfaces/users.interface';
+import { LOADING_CONTEXT } from '../../../library/interceptors/loading.interceptor';
 
 @Injectable({
   providedIn: 'root',
@@ -21,6 +22,7 @@ export class OpereService extends BaseMicioService {
   public opereUtente = signal<OpereUtente | null>(null);
   public classifica = signal<Classifica | null>(null);
   public interazioni = signal<Interazione[]>([]);
+  public interazioniUser = signal<Interazione[] | null>(null);
 
   public mangaLoaded: boolean = false;
   public canzoniLoaded: boolean = false;
@@ -54,13 +56,19 @@ export class OpereService extends BaseMicioService {
   }
 
   getAllInterazioniById(id: string): Observable<Interazione[]> {
-    return this.getCustom<Interazione[]>(
-      'Interazioni/get_interazioni_by_id/' + id,
-    );
+    const interazioni: Interazione[] | null = this.interazioniUser();
+
+    if(interazioni) {
+      return of(interazioni);
+    } else {
+      return this.getCustom<Interazione[]>(
+        'Interazioni/get_interazioni_by_id/' + id,
+      );
+    }
   }
 
   upsertInterazione(user1: string, user2: string): Observable<void> {
-    return this.postCustom<void>('Interazioni/upsert_interazione', {
+    return this.putCustom<void>('Interazioni/upsert_interazione', {
       body: { user1, user2 },
       requiresToken: true,
     });

@@ -17,6 +17,7 @@ import { Permessi } from '../../../shared/enums/users.enum';
 import { User } from '../../../shared/interfaces/users.interface';
 import { AuthService } from '../../../shared/services/auth.service';
 import { HomeToggleIcons } from '../models/home.model';
+import { OpereService } from '../../../shared/services/opere.service';
 
 export function getCategorieCard(lang: ILang['Home']): iCard[] {
   return [
@@ -57,6 +58,7 @@ export function getCategorieCard(lang: ILang['Home']): iCard[] {
 
 export function getToggleProps(
   authService: AuthService,
+  opereService: OpereService,
   router: Router,
   confirmService: ConfirmService,
   appConfig: AppConfigService,
@@ -217,6 +219,7 @@ export function getToggleProps(
                   authService.currentUser.set(null);
                   authService.notifiche.set([]);
                   authService.notificheCaricate = false;
+                  opereService.interazioniUser.set(null);
                 }
               },
             });

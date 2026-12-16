@@ -94,6 +94,7 @@ export class HomeComponent implements OnInit {
   public impostazioniToggle = computed<ToggleProps[]>(() =>
     getToggleProps(
       this.authService,
+      this.opereService,
       this.router,
       this.confirmService,
       this.appConfig,
@@ -117,6 +118,7 @@ export class HomeComponent implements OnInit {
       this.pic,
       (account: User) => {
         this.authService.currentUser.set(account);
+        this.opereService.interazioniUser.set(null);
         this.menuOpen.set('');
       },
     ),
@@ -169,6 +171,7 @@ export class HomeComponent implements OnInit {
         this.menuOpen.set('');
         this.authService.notifiche.set([]);
         this.authService.notificheCaricate = false;
+        this.opereService.interazioniUser.set(null);
       },
     });
   }

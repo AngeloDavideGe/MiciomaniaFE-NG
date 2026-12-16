@@ -1,13 +1,11 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { FormIndyComponent } from '../../../../../library/components/form/form-indy.component';
 import { ModalIndyComponent } from '../../../../../library/components/modal/modal-indy.component';
+import { SpinnerIndyComponent } from '../../../../../library/components/spinner/spinner-indy.component';
 import { TabellaIndyComponent } from '../../../../../library/components/table/table-indy.component';
 import { TabsIndyComponent } from '../../../../../library/components/tabs/tabs-indy.component';
 import { handlerFunc } from '../../../../../library/functions/handler.function';
-import { ACTION_ICONS } from '../../../../../library/icons/actions-icons.constant';
-import { INTERFACE_ICONS } from '../../../../../library/icons/interface-icons.constant';
 import { RecordStruttura } from '../../../../../library/interfaces/form.interface';
 import { capitalizeFirstLetter } from '../../../../../library/pipes/capitalize.pipe';
 import { AppConfigService } from '../../../../core/api/appConfig.service';
@@ -23,9 +21,9 @@ import {
   getRuoliColum,
   getRuoliTabs,
   getUsersByRole,
+  strutturaRuoli,
 } from './functions/ruoli.function';
 import { TabsRuoli } from './models/ruoli.model';
-import { SpinnerIndyComponent } from '../../../../../library/components/spinner/spinner-indy.component';
 
 @Component({
   selector: 'app-ruoli',
@@ -52,20 +50,15 @@ export class RuoliComponent implements OnInit {
   public readonly roles = Object.values(Ruolo);
   public readonly tabs = getRuoliTabs(this.lang.Tabs);
   public readonly badgeRuoli = getBadgeRuoli(this.roles);
-  public readonly eyeIcon = INTERFACE_ICONS.eye;
-  public readonly editIcon = ACTION_ICONS.edit;
   public readonly permessoEdit =
     !!this.authService.currentUser()?.admin.permessi[
       Permessi.modificaRuoliUtente
     ];
-  public readonly azioni = getAzioniRuoli(this.lang, this.router, this.eyeIcon);
+  public readonly azioni = getAzioniRuoli(this.lang, this.router);
   public readonly azioniAll = [
     ...this.azioni,
-    ...getAzioniEditRuolo(
-      this.permessoEdit,
-      this.lang,
-      this.editIcon,
-      (elem: UserParams) => this.openEditRole(elem),
+    ...getAzioniEditRuolo(this.permessoEdit, this.lang, (elem: UserParams) =>
+      this.openEditRole(elem),
     ),
   ];
   public readonly columns = getRuoliColum(this.lang);
@@ -85,27 +78,9 @@ export class RuoliComponent implements OnInit {
   public usersByRole = computed<Record<Ruolo, UserParams[]>>(() =>
     getUsersByRole(this.roles, this.authService.users()),
   );
-  public formEditRuolo = computed<RecordStruttura>(() => {
-    const user = this.selectedUser();
-
-    return {
-      id: {
-        titolo: this.lang.Modale.Form.IdUtente,
-        validators: [],
-        tipo: 'Text',
-        valueInit: user?.id || '',
-        readonly: true,
-      },
-      ruolo: {
-        titolo: this.lang.Modale.Form.Ruolo,
-        validators: [Validators.required],
-        tipo: 'Select',
-        valueInit: user?.ruolo || '',
-        optionsSelect: this.roles,
-        errorMessage: this.lang.Modale.Form.ErroreRuolo,
-      },
-    };
-  });
+  public formEditRuolo = computed<RecordStruttura>(() =>
+    strutturaRuoli(this.selectedUser(), this.lang, this.roles),
+  );
 
   ngOnInit(): void {
     loadAllUsers(this.authService);
