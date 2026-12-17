@@ -3,15 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <title>MiciomaniaWeb</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script
-      type="text/javascript"
-      src="https://www.gstatic.com/charts/loader.js"
-    ></script>
     <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090913" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
   </head>
   <body>
     <app-root></app-root>
+
+    <div
+      id="app-loading-screen"
+      role="status"
+      aria-live="polite"
+      aria-label="Caricamento in corso"
+    >
+      <div class="loading-content">
+        <img src="favicon.ico" alt="" width="40" height="40" />
+        <span>Caricamento</span>
+        <span class="loading-dots" aria-hidden="true">
+          <span>.</span><span>.</span><span>.</span>
+        </span>
+      </div>
+    </div>
   </body>
 </html>

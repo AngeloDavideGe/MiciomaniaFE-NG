@@ -31,6 +31,7 @@ import { EditUserComponent } from './components/edit-user/edit-user.component';
 import { PostsUserComponent } from './components/posts-user/posts-user.component';
 import { getProfiloTabs } from './functions/profilo.function';
 import { iProfilo, ProfilePost, TabsProfilo } from './models/profilo.model';
+import { Interazione } from '../../../../shared/interfaces/opere.interface';
 
 @Component({
   selector: 'app-profile',
@@ -155,7 +156,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
     this.interactionLoading.set(true);
     this.interactionCount.set(0);
 
-    handlerFunc({
+    handlerFunc<Interazione[]>({
       callHttp: () => this.opereService.getAllInterazioniById(currentUser.id),
       nextCall: (interactions) => {
         this.opereService.interazioniUser.set(interactions);

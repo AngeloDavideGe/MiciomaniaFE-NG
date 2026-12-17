@@ -2,19 +2,19 @@ import { DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   debounceTime,
+  filter,
+  finalize,
+  firstValueFrom,
+  map,
   MonoTypeOperatorFunction,
   Observable,
   of,
   Subject,
+  Subscription,
   switchMap,
   take,
   takeUntil,
-  map,
-  finalize,
-  firstValueFrom,
-  Subscription,
-  takeWhile,
-  first,
+  takeWhile
 } from 'rxjs';
 
 export function handlerFunc<T, S = T, M = S>(
@@ -56,6 +56,9 @@ export function callHttpFunc<T, S = T, M = S>(
 ): Observable<M> {
   return params.callHttp().pipe(
     debounceTime(params.debounce || 0),
+    filter((value: T) =>
+      params.filterPredicate ? params.filterPredicate(value) : true,
+    ),
     getTakeFunc(
       params.numTake,
       params.destroy$,
@@ -104,6 +107,7 @@ interface HandlerInterface<T, S = T, M = S> {
   destroy$?: Subject<void>;
   destroyRef?: DestroyRef;
   callHttp: () => Observable<T>;
+  filterPredicate?: (value: T) => boolean;
   switchMapCall?: (value: T) => Observable<S>;
   mapCall?: (value: S) => M;
   finalizeCall?: () => void;
