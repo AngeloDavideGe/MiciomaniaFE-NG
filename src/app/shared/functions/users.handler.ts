@@ -1,4 +1,7 @@
+import { environment } from '../../../environments/environment';
 import { handlerFunc } from '../../../library/functions/handler.function';
+import { getLocalStorage } from '../../../library/functions/storage.function';
+import { FeedPostOld } from '../interfaces/opere.interface';
 import { UserParams } from '../interfaces/users.interface';
 import { AuthService } from '../services/auth.service';
 
@@ -14,4 +17,20 @@ export function loadAllUsers(
   });
 
   authService.usersCaricati = true;
+}
+
+export function getLastPostsFromStorage(): FeedPostOld {
+  const defaultDate = new Date();
+  defaultDate.setFullYear(defaultDate.getFullYear() - 1);
+
+  const stored = getLocalStorage<Partial<FeedPostOld> | null>(
+    environment.LocalStorageKeys.DATE_POSTS,
+    null,
+  );
+  const storedDate = stored?.date ? new Date(String(stored.date)) : defaultDate;
+
+  return {
+    date: Number.isNaN(storedDate.getTime()) ? defaultDate : storedDate,
+    feeds: Array.isArray(stored?.feeds) ? stored.feeds : [],
+  };
 }

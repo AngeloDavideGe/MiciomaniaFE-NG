@@ -51,8 +51,7 @@ export class ToggleIndyComponent {
     iconFunction: IconFunction,
     options?: IconOptions,
   ): SafeHtml {
-    let icon = getIconSafe(iconFunction, options, this.sanitizer);
-    return icon;
+    return getIconSafe(iconFunction, options, this.sanitizer);
   }
 
   public styles = computed<ToggleStyles>(() => ({

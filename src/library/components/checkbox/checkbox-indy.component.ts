@@ -33,8 +33,7 @@ export class CheckBoxIndyComponent implements OnInit {
   public allChecked = output<boolean>();
 
   public getIconSafe(iconFunction: IconFunction): SafeHtml {
-    let icon = getIconSafe(iconFunction, undefined, this.sanitizer);
-    return icon;
+    return getIconSafe(iconFunction, undefined, this.sanitizer);
   }
 
   ngOnInit(): void {

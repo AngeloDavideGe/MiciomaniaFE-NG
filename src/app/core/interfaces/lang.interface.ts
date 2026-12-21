@@ -90,6 +90,7 @@ export interface ILang {
     DescrizioneVuotoFoto: string;
     NessunTesto: string;
     DescrizioneVuotoTesto: string;
+    PostPrecedenti: string;
     Tabs: {
       Tutti: string;
       Foto: string;

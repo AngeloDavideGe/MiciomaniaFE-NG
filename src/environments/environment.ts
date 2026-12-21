@@ -15,5 +15,6 @@ export const environment: IEnvironment = {
     CURRENT_LANG: 'currentLingua',
     CURRENT_CURSOR: 'currentCursor',
     THEME_MODE: 'currentTheme',
+    DATE_POSTS: 'lastDatePosts',
   },
 };

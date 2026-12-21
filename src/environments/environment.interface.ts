@@ -13,5 +13,6 @@ export interface IEnvironment {
     CURRENT_LANG: string;
     CURRENT_CURSOR: string;
     THEME_MODE: string;
+    DATE_POSTS: string;
   };
 }

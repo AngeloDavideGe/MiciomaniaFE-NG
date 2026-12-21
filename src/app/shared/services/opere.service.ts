@@ -1,19 +1,20 @@
+import { HttpParams } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { forkJoin, Observable, of } from 'rxjs';
-import { BaseMicioService } from './base-micio.service';
 import {
   Canzoni,
   CanzoniGet,
   Classifica,
   FeedPost,
+  FeedPostOld,
   iManga,
   Interazione,
   MangaGet,
   OpereUtente,
 } from '../interfaces/opere.interface';
 import { User } from '../interfaces/users.interface';
-import { LOADING_CONTEXT } from '../../../library/interceptors/loading.interceptor';
-import { HttpParams } from '@angular/common/http';
+import { BaseMicioService } from './base-micio.service';
+import { getLastPostsFromStorage } from '../functions/users.handler';
 
 @Injectable({
   providedIn: 'root',
@@ -26,6 +27,7 @@ export class OpereService extends BaseMicioService {
   public interazioni = signal<Interazione[]>([]);
   public interazioniUser = signal<Interazione[] | null>(null);
   public lastPosts = signal<FeedPost[]>([]);
+  public lastDatePosts = signal<FeedPostOld>(getLastPostsFromStorage());
 
   public mangaLoaded: boolean = false;
   public canzoniLoaded: boolean = false;
@@ -78,10 +80,10 @@ export class OpereService extends BaseMicioService {
     });
   }
 
-  getLastPosts(lastLoad: Date): Observable<FeedPost[]> {
+  getLastPosts(): Observable<FeedPost[]> {
     const params = new HttpParams()
       .set('maxElems', this.appConfig.config.maxElement.postVisible)
-      .set('time', lastLoad.toISOString());
+      .set('time', this.lastDatePosts().date.toISOString());
 
     return this.getCustom<FeedPost[]>('Posts/get_all_last_posts', { params });
   }

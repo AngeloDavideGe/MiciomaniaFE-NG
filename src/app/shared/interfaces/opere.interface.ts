@@ -80,3 +80,8 @@ export interface FeedPost {
   userProfilePic: string;
   userName: string;
 }
+
+export interface FeedPostOld {
+  date: Date;
+  feeds: FeedPost[];
+}

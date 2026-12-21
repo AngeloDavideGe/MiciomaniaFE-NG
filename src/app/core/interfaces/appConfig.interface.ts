@@ -10,6 +10,8 @@ export interface IAppConfig {
     elemPagine: number;
     postVisible: number;
     notifiche: number;
+    like: number;
+    saved: number;
   };
   defaultPicsUrl: {
     user: string;

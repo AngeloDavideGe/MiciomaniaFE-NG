@@ -110,11 +110,6 @@ export class TabellaIndyComponent<T> {
 
   public changeElements = output<ChangePageHttp>();
 
-  public getIconSafe(iconFunction: IconFunction): SafeHtml {
-    let icon = getIconSafe(iconFunction, undefined, this.sanitizer);
-    return icon;
-  }
-
   public keyofElem: Array<keyof T> = [];
   public searchQuery = signal<string>('');
   private debounceQuery = signal<string>('');
@@ -243,5 +238,9 @@ export class TabellaIndyComponent<T> {
       if (x == key) return null;
       else return key;
     });
+  }
+
+  public getIconSafe(iconFunction: IconFunction): SafeHtml {
+    return getIconSafe(iconFunction, undefined, this.sanitizer);
   }
 }

@@ -6,6 +6,7 @@ import {
   OnInit,
 } from '@angular/core';
 import { Event, NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { environment } from '../environments/environment';
 import { gestisciCursore } from '../library/functions/cursor.functions';
 import {
@@ -14,9 +15,11 @@ import {
 } from '../library/functions/handler.function';
 import { setLocalStorage } from '../library/functions/storage.function';
 import { AppConfigService, LangEnum } from './core/api/appConfig.service';
+import { FeedPostOld } from './shared/interfaces/opere.interface';
 import { User } from './shared/interfaces/users.interface';
 import { AuthService } from './shared/services/auth.service';
-import { filter } from 'rxjs';
+import { OpereService } from './shared/services/opere.service';
+import { getLastPostsStorage } from './core/functions/core.function';
 
 @Component({
   selector: 'app-root',
@@ -36,6 +39,7 @@ import { filter } from 'rxjs';
 export class AppComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly appConfig = inject(AppConfigService);
+  private readonly opereService = inject(OpereService);
   private readonly appRef = inject(ApplicationRef);
   private readonly router = inject(Router);
   private readonly keys = environment.LocalStorageKeys;
@@ -75,6 +79,13 @@ export class AppComponent implements OnInit {
     setLocalStorage<string>(
       this.keys.CURRENT_CURSOR,
       this.appConfig.currentCursor(),
+    );
+    setLocalStorage<FeedPostOld>(
+      this.keys.DATE_POSTS,
+      getLastPostsStorage(
+        this.opereService,
+        this.appConfig.config.maxElement.postVisible,
+      ),
     );
   }
 }

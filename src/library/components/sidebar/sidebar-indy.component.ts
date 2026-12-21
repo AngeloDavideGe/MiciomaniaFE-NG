@@ -26,7 +26,6 @@ export class SidebarIndyComponent {
   public selezionato = model<string>();
 
   public getIconSafe(iconFunction: IconFunction): SafeHtml {
-    let icon = getIconSafe(iconFunction, undefined, this.sanitizer);
-    return icon;
+    return getIconSafe(iconFunction, undefined, this.sanitizer);
   }
 }

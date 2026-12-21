@@ -27,13 +27,11 @@ export class NavbarIndyComponent {
   public altezzaNavbar = input<string>('3.5rem');
 
   public getIconSafe(iconFunction: IconFunction): SafeHtml {
-    let icon = getIconSafe(
+    return getIconSafe(
       iconFunction,
       { stroke: 'currentColor', size: '1.2rem' },
       this.sanitizer,
     );
-
-    return icon;
   }
 
   public clickPulsante(pulsante: PulsanteNavbar): void {

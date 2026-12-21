@@ -14,9 +14,26 @@
       </div>
 
       @let posts = filteredPosts();
-      @if (posts.length > 0) {
+      @let oldPosts = filteredOldPosts();
+
+      @if (posts.length > 0 || oldPosts.length > 0) {
         <div class="feed-posts">
           @for (post of posts; track post.id) {
+            <app-card-micio
+              [element]="post"
+              [defaultPic]="defaultPic"
+              [lunghezzaCard]="'100%'"
+              [templateCardCustom]="templateCardCustom"
+            />
+          }
+
+          @if (oldPosts.length > 0) {
+            <div class="feed-history-divider" role="separator">
+              <span>{{ lang.PostPrecedenti }}</span>
+            </div>
+          }
+
+          @for (post of oldPosts; track post.id) {
             <app-card-micio
               [element]="post"
               [defaultPic]="defaultPic"
@@ -42,10 +59,10 @@
       <button
         type="button"
         class="post-action"
-        [class.is-active]="isLiked(post)"
-        [attr.aria-pressed]="isLiked(post)"
+        [class.is-active]="likedPosts[post.id]"
+        [attr.aria-pressed]="likedPosts[post.id]"
         [attr.aria-label]="
-          isLiked(post) ? lang.Azioni.MiPiaceAttivo : lang.Azioni.MiPiace
+          likedPosts[post.id] ? lang.Azioni.MiPiaceAttivo : lang.Azioni.MiPiace
         "
         (click)="toggleLike(post)"
       >
@@ -64,10 +81,10 @@
     <button
       type="button"
       class="post-action"
-      [class.is-active]="isSaved(post)"
-      [attr.aria-pressed]="isSaved(post)"
+      [class.is-active]="savedPosts[post.id]"
+      [attr.aria-pressed]="savedPosts[post.id]"
       [attr.aria-label]="
-        isSaved(post) ? lang.Azioni.Salvato : lang.Azioni.Salva
+        savedPosts[post.id] ? lang.Azioni.Salvato : lang.Azioni.Salva
       "
       (click)="toggleSaved(post)"
     >

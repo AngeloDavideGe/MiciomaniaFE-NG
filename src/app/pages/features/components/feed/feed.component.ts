@@ -30,8 +30,6 @@ export class FeedComponent implements OnInit {
   public readonly picPage = this.appConfig.config.picsPage.feed;
   public readonly feedTabs = FeedTabs;
   public readonly currentTab = signal<string>(FeedTabs.all);
-  public readonly likedPosts = signal<Set<number>>(new Set());
-  public readonly savedPosts = signal<Set<number>>(new Set());
   public readonly tabs: iTab[] = getFeedTabs(this.lang.Tabs);
 
   public readonly heartIcon: SafeHtml = getIconSafe(SOCIAL_ICONS.heart, {
@@ -49,7 +47,10 @@ export class FeedComponent implements OnInit {
     { size: '2rem' },
   );
 
-  public readonly filteredPosts = computed(() => {
+  public likedPosts: Record<number, boolean> = {};
+  public savedPosts: Record<number, boolean> = {};
+
+  public filteredPosts = computed<FeedPost[]>(() => {
     const posts = this.opereService.lastPosts();
     const tab = this.currentTab();
 
@@ -64,7 +65,27 @@ export class FeedComponent implements OnInit {
     return posts;
   });
 
-  public readonly emptyTitle = computed(() => {
+  public filteredOldPosts = computed<FeedPost[]>(() => {
+    const newPostIds = new Set(
+      this.opereService.lastPosts().map((post) => post.id),
+    );
+    const posts = this.opereService
+      .lastDatePosts()
+      .feeds.filter((post) => !newPostIds.has(post.id));
+    const tab = this.currentTab();
+
+    if (tab === FeedTabs.photo) {
+      return posts.filter((post) => !!post.immaginePost);
+    }
+
+    if (tab === FeedTabs.text) {
+      return posts.filter((post) => !post.immaginePost);
+    }
+
+    return posts;
+  });
+
+  public emptyTitle = computed<string>(() => {
     switch (this.currentTab()) {
       case FeedTabs.photo:
         return this.lang.NessunaFoto;
@@ -75,7 +96,7 @@ export class FeedComponent implements OnInit {
     }
   });
 
-  public readonly emptyDescription = computed(() => {
+  public emptyDescription = computed<string>(() => {
     switch (this.currentTab()) {
       case FeedTabs.photo:
         return this.lang.DescrizioneVuotoFoto;
@@ -89,10 +110,7 @@ export class FeedComponent implements OnInit {
   ngOnInit(): void {
     handlerFunc({
       skipCall: this.opereService.lastPostsLoaded,
-      callHttp: () =>
-        this.opereService.getLastPosts(
-          new Date(Date.now() - 365 * 24 * 60 * 60 * 1000),
-        ),
+      callHttp: () => this.opereService.getLastPosts(),
       nextCall: (posts: FeedPost[]) => this.opereService.lastPosts.set(posts),
       errorCall: () => (this.opereService.lastPostsLoaded = false),
     });
@@ -100,27 +118,17 @@ export class FeedComponent implements OnInit {
     this.opereService.lastPostsLoaded = true;
   }
 
-  public isLiked(post: FeedPost): boolean {
-    return this.likedPosts().has(post.id);
-  }
-
   public toggleLike(post: FeedPost): void {
-    this.likedPosts.update((posts) => {
-      const updated = new Set(posts);
-      updated.has(post.id) ? updated.delete(post.id) : updated.add(post.id);
-      return updated;
-    });
-  }
-
-  public isSaved(post: FeedPost): boolean {
-    return this.savedPosts().has(post.id);
+    this.likedPosts = {
+      ...this.likedPosts,
+      [post.id]: !this.likedPosts[post.id],
+    };
   }
 
   public toggleSaved(post: FeedPost): void {
-    this.savedPosts.update((posts) => {
-      const updated = new Set(posts);
-      updated.has(post.id) ? updated.delete(post.id) : updated.add(post.id);
-      return updated;
-    });
+    this.savedPosts = {
+      ...this.savedPosts,
+      [post.id]: !this.savedPosts[post.id],
+    };
   }
 }
