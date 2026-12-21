@@ -1,0 +1,107 @@
+.feed-stream {
+  width: min(100%, 46rem);
+  margin: 0 auto;
+}
+
+.feed-tabs {
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.feed-posts {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0.75rem 0;
+}
+
+.feed-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  min-height: 18rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--text-secondary);
+  border: 1px dashed var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+
+  > i {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border: 1px solid var(--primary-border);
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary-light);
+  }
+
+  h2 {
+    margin: 0.5rem 0 0;
+    color: var(--text);
+    font-size: 1.1rem;
+  }
+
+  p {
+    max-width: 24rem;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.65rem;
+}
+
+.post-actions-main {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.post-action {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    background: var(--primary-soft);
+    color: var(--primary-light);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
+  }
+
+  &.is-active {
+    color: var(--primary-light);
+  }
+
+  &.is-active i ::ng-deep svg {
+    fill: currentColor;
+  }
+}
+
+@media (max-width: 576px) {
+  .feed-posts {
+    gap: 0.9rem;
+  }
+}

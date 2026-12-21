@@ -1,0 +1,46 @@
+@let elem = element();
+
+<article
+  class="micio-card"
+  [class.text-only]="!elem.immaginePost"
+  [style]="{
+    width: lunghezzaCard(),
+    'border-radius': borderRadiusCard(),
+  }"
+>
+  <header class="post-header">
+    <img
+      class="post-avatar"
+      [src]="elem.userProfilePic || defaultPic()"
+      alt=""
+      loading="lazy"
+    />
+    <div class="post-author">
+      <strong>{{ elem.userName }}</strong>
+      <span>{{ elem.dataCreazione | dateFormat: "dd mmmm yyyy - hh:mm" }}</span>
+    </div>
+  </header>
+
+  @if (elem?.immaginePost) {
+    <div class="post-media">
+      <img [src]="elem.immaginePost" [alt]="elem.testo" loading="lazy" />
+    </div>
+  } @else {
+    <div class="text-post-copy" [innerHTML]="elem.testo"></div>
+  }
+
+  <div class="post-footer">
+    @if (templateCardCustom()) {
+      <ng-container
+        *ngTemplateOutlet="templateCardCustom(); context: { $implicit: elem }"
+      />
+    }
+
+    @if (elem.immaginePost && elem.testo) {
+      <div class="post-caption">
+        <strong>{{ elem.userName }}</strong>
+        <span [innerHTML]="elem.testo"></span>
+      </div>
+    }
+  </div>
+</article>

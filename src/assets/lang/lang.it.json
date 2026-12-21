@@ -81,6 +81,29 @@
       "copertinaAlt": "Copertina dell'opera"
     }
   },
+  "Feed": {
+    "Titolo": "Feed",
+    "Descrizione": "Scopri gli ultimi post della community.",
+    "NessunPost": "Ancora nessun post",
+    "DescrizioneVuoto": "Quando la community pubblicherà qualcosa, lo troverai qui.",
+    "NessunaFoto": "Nessun post con foto",
+    "DescrizioneVuotoFoto": "I post con foto appariranno qui.",
+    "NessunTesto": "Nessun post di testo",
+    "DescrizioneVuotoTesto": "I post di testo appariranno qui.",
+    "Tabs": {
+      "Tutti": "Tutti",
+      "Foto": "Foto",
+      "Testo": "Testo"
+    },
+    "Azioni": {
+      "MiPiace": "Metti mi piace",
+      "MiPiaceAttivo": "Rimuovi mi piace",
+      "Commenta": "Commenta",
+      "Condividi": "Condividi",
+      "Salva": "Salva post",
+      "Salvato": "Rimuovi post salvato"
+    }
+  },
   "Canzoni": {
     "Titolo": "Canzoni",
     "Descrizione": "Ascolta le tue canzoni preferite cantate da Miciomania e Sirius",

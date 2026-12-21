@@ -5,6 +5,7 @@ import {
   Canzoni,
   CanzoniGet,
   Classifica,
+  FeedPost,
   iManga,
   Interazione,
   MangaGet,
@@ -12,6 +13,7 @@ import {
 } from '../interfaces/opere.interface';
 import { User } from '../interfaces/users.interface';
 import { LOADING_CONTEXT } from '../../../library/interceptors/loading.interceptor';
+import { HttpParams } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
@@ -23,11 +25,13 @@ export class OpereService extends BaseMicioService {
   public classifica = signal<Classifica | null>(null);
   public interazioni = signal<Interazione[]>([]);
   public interazioniUser = signal<Interazione[] | null>(null);
+  public lastPosts = signal<FeedPost[]>([]);
 
   public mangaLoaded: boolean = false;
   public canzoniLoaded: boolean = false;
   public classificaLoaded: boolean = false;
   public interazioniLoaded: boolean = false;
+  public lastPostsLoaded: boolean = false;
 
   constructor() {
     super('CS');
@@ -58,7 +62,7 @@ export class OpereService extends BaseMicioService {
   getAllInterazioniById(id: string): Observable<Interazione[]> {
     const interazioni: Interazione[] | null = this.interazioniUser();
 
-    if(interazioni) {
+    if (interazioni) {
       return of(interazioni);
     } else {
       return this.getCustom<Interazione[]>(
@@ -72,6 +76,14 @@ export class OpereService extends BaseMicioService {
       body: { user1, user2 },
       requiresToken: true,
     });
+  }
+
+  getLastPosts(lastLoad: Date): Observable<FeedPost[]> {
+    const params = new HttpParams()
+      .set('maxElems', this.appConfig.config.maxElement.postVisible)
+      .set('time', lastLoad.toISOString());
+
+    return this.getCustom<FeedPost[]>('Posts/get_all_last_posts', { params });
   }
 
   private getOpereUtente(currentUser: User | null): Observable<OpereUtente> {

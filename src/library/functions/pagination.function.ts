@@ -7,8 +7,6 @@ import {
 import { GetOrderCustom } from './ordinamento.function';
 import { ICheckBox } from '../interfaces/form.interface';
 
-const maxElementForPage = 20;
-
 export function GetFiltriCustom<T, F = null>(
   params: InputFiltri<T, F>,
 ): FiltriInterface<T> {
@@ -57,7 +55,7 @@ export function GetFiltriCustom<T, F = null>(
 
     const elemForPage: number = params.elemForPage
       ? params.elemForPage()
-      : maxElementForPage;
+      : Infinity;
 
     const numElems: number = params.totalElemHttp
       ? params.totalElemHttp()
@@ -73,7 +71,7 @@ export function GetFiltriCustom<T, F = null>(
 
     const elemForPage: number = params.elemForPage
       ? params.elemForPage()
-      : maxElementForPage;
+      : Infinity;
 
     const totalPageHttp: number | null = params.totalElemHttp
       ? params.totalElemHttp()
@@ -115,7 +113,7 @@ export function GetFiltriCustom<T, F = null>(
 
     const elemForPage: number = params.elemForPage
       ? params.elemForPage()
-      : maxElementForPage;
+      : Infinity;
 
     const start: number = Math.max(0, 1 + (currentPages - 1) * elemForPage);
     const end: number = Math.min(start + elemForPage - 1, totalElem);
@@ -154,7 +152,7 @@ export function GetFiltriCustom<T, F = null>(
   const nextSlice: Function = () => {
     const elemForPage: number = params.elemForPage
       ? params.elemForPage()
-      : maxElementForPage;
+      : Infinity;
 
     if (currentSlice() < params.elemTable().length - elemForPage) {
       currentSlice.update((x: number) => x + 1);

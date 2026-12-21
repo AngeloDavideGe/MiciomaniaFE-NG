@@ -1,0 +1,77 @@
+<app-container-micio
+  [titolo]="lang.Titolo"
+  [descrizione]="lang.Descrizione"
+  [immagine]="picPage"
+>
+  <div all-row class="feed-all-row">
+    <section class="feed-stream" [attr.aria-label]="lang.Titolo">
+      <div class="feed-tabs elemento-centrato u-p-2">
+        <app-tabs-indy
+          [tabs]="tabs"
+          [initialTab]="feedTabs.all"
+          (clickTab)="currentTab.set($event)"
+        />
+      </div>
+
+      @let posts = filteredPosts();
+      @if (posts.length > 0) {
+        <div class="feed-posts">
+          @for (post of posts; track post.id) {
+            <app-card-micio
+              [element]="post"
+              [defaultPic]="defaultPic"
+              [lunghezzaCard]="'100%'"
+              [templateCardCustom]="templateCardCustom"
+            />
+          }
+        </div>
+      } @else {
+        <div class="feed-empty">
+          <i [innerHTML]="emptyIcon" aria-hidden="true"></i>
+          <h2>{{ emptyTitle() }}</h2>
+          <p>{{ emptyDescription() }}</p>
+        </div>
+      }
+    </section>
+  </div>
+</app-container-micio>
+
+<ng-template #templateCardCustom let-post>
+  <div class="post-actions">
+    <div class="post-actions-main">
+      <button
+        type="button"
+        class="post-action"
+        [class.is-active]="isLiked(post)"
+        [attr.aria-pressed]="isLiked(post)"
+        [attr.aria-label]="
+          isLiked(post) ? lang.Azioni.MiPiaceAttivo : lang.Azioni.MiPiace
+        "
+        (click)="toggleLike(post)"
+      >
+        <i [innerHTML]="heartIcon" aria-hidden="true"></i>
+      </button>
+
+      <button
+        type="button"
+        class="post-action"
+        [attr.aria-label]="lang.Azioni.Commenta"
+      >
+        <i [innerHTML]="commentIcon" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="post-action"
+      [class.is-active]="isSaved(post)"
+      [attr.aria-pressed]="isSaved(post)"
+      [attr.aria-label]="
+        isSaved(post) ? lang.Azioni.Salvato : lang.Azioni.Salva
+      "
+      (click)="toggleSaved(post)"
+    >
+      <i [innerHTML]="bookmarkIcon" aria-hidden="true"></i>
+    </button>
+  </div>
+</ng-template>

@@ -70,3 +70,13 @@ export interface Interazione {
   conteggio: number;
   ultimoInvio: Date;
 }
+
+export interface FeedPost {
+  id: number;
+  dataCreazione: Date;
+  testo: string;
+  idUtente: string;
+  immaginePost: string;
+  userProfilePic: string;
+  userName: string;
+}

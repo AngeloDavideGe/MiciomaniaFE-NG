@@ -68,6 +68,7 @@
                 }
 
                 @let iconFunction = elem.id ? recordIcons()[elem.id] : null;
+
                 @if (iconFunction) {
                   @let icona = getIconSafe(iconFunction);
                   <i [innerHTML]="icona"></i>

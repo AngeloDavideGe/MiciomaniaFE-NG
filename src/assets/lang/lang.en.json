@@ -81,6 +81,29 @@
       "copertinaAlt": "Opera cover"
     }
   },
+  "Feed": {
+    "Titolo": "Feed",
+    "Descrizione": "Discover the latest posts from the community.",
+    "NessunPost": "No posts yet",
+    "DescrizioneVuoto": "When the community shares something, you'll find it here.",
+    "NessunaFoto": "No photo posts",
+    "DescrizioneVuotoFoto": "Photo posts will appear here.",
+    "NessunTesto": "No text posts",
+    "DescrizioneVuotoTesto": "Text posts will appear here.",
+    "Tabs": {
+      "Tutti": "All",
+      "Foto": "Photos",
+      "Testo": "Text"
+    },
+    "Azioni": {
+      "MiPiace": "Like",
+      "MiPiaceAttivo": "Unlike",
+      "Commenta": "Comment",
+      "Condividi": "Share",
+      "Salva": "Save post",
+      "Salvato": "Remove saved post"
+    }
+  },
   "Canzoni": {
     "Titolo": "Songs",
     "Descrizione": "Listen to your favorite songs sung by Miciomania and Sirius",

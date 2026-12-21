@@ -41,11 +41,11 @@ export function getBottomNavItems(
       azione: () => router.navigate(['feature/giochi']),
     },
     {
-      id: 'post',
+      id: 'feed',
       icon: icons.posts,
       text: lang.Post,
       condition: true,
-      azione: () => router.navigate(['feature/post']),
+      azione: () => router.navigate(['feature/feed']),
     },
     {
       id: 'classifica',

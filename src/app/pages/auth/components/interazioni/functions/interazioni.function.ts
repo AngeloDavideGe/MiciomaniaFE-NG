@@ -1,15 +1,12 @@
 import { RecordColonne } from '../../../../../../library/interfaces/table.interface';
 import { dateFormat } from '../../../../../../library/pipes/date-format.pipe';
+import { ILang } from '../../../../../core/interfaces/lang.interface';
 import { Interazione } from '../../../../../shared/interfaces/opere.interface';
 
 export function getInterazioniColumns(
-  lang: any,
+  lang: ILang['Interazioni'],
 ): Partial<RecordColonne<Interazione>> {
   return {
-    id: {
-      titolo: lang.Colonne.Id,
-      sortCol: true,
-    },
     user1: {
       titolo: lang.Colonne.Utente1,
       sortCol: true,

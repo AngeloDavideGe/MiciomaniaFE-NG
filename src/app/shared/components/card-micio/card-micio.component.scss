@@ -1,0 +1,95 @@
+.micio-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 0.35rem 1rem var(--shadow-color);
+
+  .post-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .post-avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    border: 2px solid var(--primary-light);
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--background);
+  }
+
+  .post-author {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+
+    strong {
+      overflow: hidden;
+      color: var(--text);
+      font-size: 0.95rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    span {
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+    }
+  }
+
+  .post-media {
+    overflow: hidden;
+    background: var(--background);
+
+    img {
+      display: block;
+      width: 100%;
+      max-height: 40rem;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  .text-post-copy {
+    padding: 0.15rem 1rem 0.35rem;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .post-footer {
+    padding: 0.15rem 1rem 1rem;
+  }
+
+  .post-caption {
+    padding-top: 0.35rem;
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+
+    strong {
+      margin-right: 0.35rem;
+    }
+  }
+
+  &.text-only {
+    .text-post-copy {
+      padding-top: 0.2rem;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .micio-card {
+    .text-post-copy {
+      font-size: 0.98rem;
+    }
+  }
+}

@@ -81,6 +81,29 @@ export interface ILang {
       copertinaAlt: string;
     };
   };
+  Feed: {
+    Titolo: string;
+    Descrizione: string;
+    NessunPost: string;
+    DescrizioneVuoto: string;
+    NessunaFoto: string;
+    DescrizioneVuotoFoto: string;
+    NessunTesto: string;
+    DescrizioneVuotoTesto: string;
+    Tabs: {
+      Tutti: string;
+      Foto: string;
+      Testo: string;
+    };
+    Azioni: {
+      MiPiace: string;
+      MiPiaceAttivo: string;
+      Commenta: string;
+      Condividi: string;
+      Salva: string;
+      Salvato: string;
+    };
+  };
   Canzoni: {
     Titolo: string;
     Descrizione: string;

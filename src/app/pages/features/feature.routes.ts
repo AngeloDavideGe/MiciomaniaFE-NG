@@ -46,13 +46,13 @@ export const FEATURE_ROUTES: Routes = [
           ),
         canActivate: [giochiPermissionGuard],
       },
-      // {
-      //   path: 'post',
-      //   loadComponent: () =>
-      //     import('./components/manga/manga.component').then(
-      //       (m) => m.MangaComponent,
-      //     ),
-      // },
+      {
+        path: 'feed',
+        loadComponent: () =>
+          import('./components/feed/feed.component').then(
+            (m) => m.FeedComponent,
+          ),
+      },
       {
         path: 'no-permission',
         loadComponent: () =>
