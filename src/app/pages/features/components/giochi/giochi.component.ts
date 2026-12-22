@@ -1,10 +1,8 @@
-import { AsyncPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, Signal, signal } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
-import { Observable } from 'rxjs';
 import { CardIndyComponent } from '../../../../../library/components/card/card-indy.component';
 import { GetFiltriCustom } from '../../../../../library/functions/pagination.function';
-import { isCurrentRoute } from '../../../../../library/functions/router.function';
+import { isCurrentRouteSign } from '../../../../../library/functions/router.function';
 import { ICheckBox } from '../../../../../library/interfaces/form.interface';
 import { FiltriInterface } from '../../../../../library/interfaces/pagination.interface';
 import { AppConfigService } from '../../../../core/api/appConfig.service';
@@ -26,7 +24,6 @@ import { DescrizioneGiochi, IGiochi } from './models/giochi.model';
     ToolbarMicioComponent,
     CardIndyComponent,
     RouterOutlet,
-    AsyncPipe,
   ],
   templateUrl: './giochi.component.html',
   styleUrl: './giochi.component.scss',
@@ -59,7 +56,7 @@ export class GiochiComponent {
     }),
   );
 
-  public isGiochi$: Observable<boolean> = isCurrentRoute({
+  public isGiochi: Signal<boolean> = isCurrentRouteSign({
     router: this.router,
     eventName: '/feature/giochi',
     mapFunc: (event: { url: string }) => {

@@ -25,6 +25,7 @@
       [titolo]="lang.CategorieTitolo"
       [elementi]="categorie"
       [(selezionato)]="currentCategoria"
+      [(collapsed)]="collapsedSidebar"
     >
       <div down-content>
         <app-sidebar-indy
@@ -32,6 +33,7 @@
           [titolo]="lang.SottocategorieTitolo"
           [elementi]="sottoCategorie"
           [(selezionato)]="currentSottoCategoria"
+          [(collapsed)]="collapsedSidebar"
         />
       </div>
 

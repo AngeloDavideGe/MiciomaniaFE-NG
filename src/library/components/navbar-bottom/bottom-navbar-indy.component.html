@@ -1,25 +1,28 @@
-<footer class="bottom-navbar" [style]="{ height: altezzaNavbar() }">
+<footer class="bottom-navbar" [style.height]="altezzaNavbar()">
   <nav>
     @let buttons = pulsanti();
 
     <div class="elementi">
-      @if (buttons.length > 0) {
-        @for (pulsante of buttons; track pulsante.id) {
-          @if (pulsante.condition) {
-            @let icona = getIconSafe(pulsante.icon);
+      @for (pulsante of buttons; track pulsante.id) {
+        @if (pulsante.condition) {
+          @let icona = getIconSafe(pulsante.icon);
 
-            <a
-              [class.active]="pulsante.id === selectPulsante()"
-              [attr.aria-label]="pulsante.text"
-              (click)="clickPulsante(pulsante)"
-            >
-              <div class="icon">
-                <i [innerHTML]="icona" aria-hidden="true"></i>
-              </div>
-            </a>
-          }
+          <a
+            class="navbar-item"
+            [class.active]="pulsante.id === selectPulsante()"
+            [attr.aria-label]="pulsante.text"
+            [attr.aria-current]="
+              pulsante.id === selectPulsante() ? 'page' : null
+            "
+            (click)="clickPulsante(pulsante)"
+          >
+            <div class="icon">
+              <i [innerHTML]="icona" aria-hidden="true"></i>
+            </div>
+          </a>
         }
       }
+
       <ng-content />
     </div>
   </nav>

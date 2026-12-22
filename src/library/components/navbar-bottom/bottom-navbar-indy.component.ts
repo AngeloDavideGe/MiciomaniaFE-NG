@@ -22,7 +22,7 @@ export class BottomNavbarComponent {
 
   public selectPulsante = model<string>('');
   public pulsanti = input<PulsanteNavbar[]>([]);
-  public altezzaNavbar = input<string>('3.5rem');
+  public altezzaNavbar = input<string>('4rem');
 
   public getIconSafe(iconFunction: IconFunction): SafeHtml {
     return getIconSafe(

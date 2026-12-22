@@ -1,3 +1,4 @@
+import { toSignal } from '@angular/core/rxjs-interop';
 import {
   ActivatedRoute,
   NavigationEnd,
@@ -14,13 +15,17 @@ import {
   Subject,
 } from 'rxjs';
 
+export const isCurrentRouteSign = (params: RouterInput) =>
+  toSignal(isCurrentRoute(params), {
+    initialValue: params.router.url === params.eventName,
+  });
+
 export function isCurrentRoute(params: RouterInput): Observable<boolean> {
   return params.router.events.pipe(
     filter((event): event is NavigationEnd => event instanceof NavigationEnd),
     startWith({ url: params.router.url }),
-    map(
-      (event: { url: string }) =>
-        params.mapFunc?.(event) || event.url == params.eventName,
+    map((event: { url: string }) =>
+      params.mapFunc ? params.mapFunc(event) : event.url === params.eventName,
     ),
     tap((isCurrent: boolean) => params.tapFunc?.(isCurrent)),
   );

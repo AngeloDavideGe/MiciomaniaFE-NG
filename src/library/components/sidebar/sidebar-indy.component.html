@@ -1,18 +1,49 @@
-<div class="sidebar-layout" style="padding: 0">
-  <div class="sidebar-wrapper" [style.width]="width()">
+<div
+  class="sidebar-layout"
+  [class.sidebar-right]="side() === 'right'"
+  [class.is-collapsed]="collapsed()"
+>
+  <aside
+    class="sidebar-wrapper"
+    [style.width]="collapsed() ? '4.5rem' : width()"
+  >
     <div class="sidebar-card">
-      <h3>{{ titolo() }}</h3>
+      <div class="sidebar-header">
+        @if (!collapsed()) {
+          <h3>{{ titolo() }}</h3>
+        }
+
+        <button
+          type="button"
+          class="sidebar-toggle"
+          (click)="collapsed.update((value) => !value)"
+          [attr.aria-label]="collapsed() ? 'Espandi sidebar' : 'Riduci sidebar'"
+          [attr.title]="collapsed() ? 'Espandi sidebar' : 'Riduci sidebar'"
+        >
+          <i
+            class="u-mt-1"
+            [innerHTML]="collapsed() ? chevronRightIcon : chevronLeftIcon"
+            aria-hidden="true"
+          ></i>
+        </button>
+      </div>
 
       <div class="sidebar-list">
         @for (item of elementi(); track item.id) {
           @let icona = getIconSafe(item.icona);
 
           <button
+            type="button"
             class="sidebar-item"
             [class.active]="selezionato() === item.id"
+            [attr.aria-label]="item.nome"
+            [attr.title]="collapsed() ? item.nome : null"
+            [attr.aria-current]="selezionato() === item.id ? 'page' : null"
             (click)="selezionato.set(item.id)"
           >
-            <i class="u-mt-2" [innerHTML]="icona"></i>
+            <div class="sidebar-icon">
+              <i [innerHTML]="icona" aria-hidden="true"></i>
+            </div>
 
             <span>{{ item.nome }}</span>
           </button>
@@ -23,7 +54,7 @@
     <div class="down-content-wrapper">
       <ng-content select="[down-content]" />
     </div>
-  </div>
+  </aside>
 
   <div class="content-wrapper">
     <ng-content />

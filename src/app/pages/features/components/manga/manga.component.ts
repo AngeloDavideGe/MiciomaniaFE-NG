@@ -75,6 +75,7 @@ export class MangaComponent implements OnInit {
   public searchQuery = signal<string>('');
   public debounceQuery = signal<string>('');
   public currentCategoria = signal<CategorieManga>(CategorieManga.ufficiali);
+  public collapsedSidebar = signal<boolean>(false);
   public currentSottoCategoria = signal<SottoCategorieManga>(
     SottoCategorieManga.tutti,
   );

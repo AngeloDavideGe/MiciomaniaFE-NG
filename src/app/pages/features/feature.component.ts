@@ -1,26 +1,19 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, Signal, signal } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
-import { Observable } from 'rxjs';
-import { isCurrentRoute } from '../../../library/functions/router.function';
+import { BottomNavbarComponent } from '../../../library/components/navbar-bottom/bottom-navbar-indy.component';
+import { isCurrentRouteSign } from '../../../library/functions/router.function';
 import { AppConfigService } from '../../core/api/appConfig.service';
+import { NavbarMicioComponent } from '../../shared/components/navbar-micio/navbar-micio.component';
 import { loadAllUsers } from '../../shared/functions/users.handler';
 import { AuthService } from '../../shared/services/auth.service';
 import { getBottomNavItems } from './functions/feature.function';
-import { AsyncPipe } from '@angular/common';
-import { BottomNavbarComponent } from '../../../library/components/navbar-bottom/bottom-navbar-indy.component';
-import { NavbarMicioComponent } from '../../shared/components/navbar-micio/navbar-micio.component';
 
 @Component({
-  selector: 'app-auth',
+  selector: 'app-feature',
   standalone: true,
-  imports: [
-    NavbarMicioComponent,
-    BottomNavbarComponent,
-    RouterOutlet,
-    AsyncPipe,
-  ],
+  imports: [NavbarMicioComponent, BottomNavbarComponent, RouterOutlet],
   template: `
-    @if (!(isFeature$ | async)) {
+    @if (!isFeature()) {
       <app-navbar-micio />
 
       <section class="router-section">
@@ -36,7 +29,7 @@ import { NavbarMicioComponent } from '../../shared/components/navbar-micio/navba
   styles: `
     .router-section {
       padding-top: 4rem;
-      padding-bottom: 4rem;
+      padding-bottom: 6rem;
     }
   `,
 })
@@ -54,7 +47,7 @@ export class FeatureComponent implements OnInit {
 
   public initialPulsante = signal<string>('feed');
 
-  public isFeature$: Observable<boolean> = isCurrentRoute({
+  public isFeature: Signal<boolean> = isCurrentRouteSign({
     router: this.router,
     eventName: '/feature',
     mapFunc: (event: { url: string }) => {

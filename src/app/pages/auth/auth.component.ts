@@ -1,16 +1,14 @@
-import { AsyncPipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, Signal, signal } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
-import { Observable } from 'rxjs';
-import { isCurrentRoute } from '../../../library/functions/router.function';
+import { isCurrentRouteSign } from '../../../library/functions/router.function';
 import { NavbarMicioComponent } from '../../shared/components/navbar-micio/navbar-micio.component';
 
 @Component({
   selector: 'app-auth',
   standalone: true,
-  imports: [RouterOutlet, AsyncPipe, NavbarMicioComponent],
+  imports: [RouterOutlet, NavbarMicioComponent],
   template: `
-    @if (isAuth$ | async) {
+    @if (isAuth()) {
       @if (viewNavbar()) {
         <app-navbar-micio />
         <div class="u-pt-5"></div>
@@ -29,11 +27,10 @@ export class AuthComponent {
 
   public viewNavbar = signal<boolean>(false);
 
-  public isAuth$: Observable<boolean> = isCurrentRoute({
+  public isAuth: Signal<boolean> = isCurrentRouteSign({
     router: this.router,
     eventName: '/auth',
     mapFunc: (event) => {
-      console.log();
       if (event.url == '/auth') {
         this.router.navigate(['/home']);
         return false;
