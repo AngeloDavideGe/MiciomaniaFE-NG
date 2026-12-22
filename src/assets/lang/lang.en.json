@@ -61,6 +61,11 @@
       "titolo": "Ranking",
       "descrizione": "Ranking",
       "bottone": "View ranking"
+    },
+    "Card5": {
+      "titolo": "Feed",
+      "descrizione": "Discover the latest posts from the community.",
+      "bottone": "Go to feed"
     }
   },
   "Feature": {

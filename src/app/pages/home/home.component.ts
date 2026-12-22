@@ -89,7 +89,9 @@ export class HomeComponent implements OnInit {
     return this.appConfig.lang.Home;
   });
 
-  public cardsHome = computed<iCard[]>(() => getCategorieCard(this.lang()));
+  public cardsHome = computed<iCard[]>(() =>
+    getCategorieCard(this.lang(), this.appConfig.config.picsPage),
+  );
 
   public impostazioniToggle = computed<ToggleProps[]>(() =>
     getToggleProps(

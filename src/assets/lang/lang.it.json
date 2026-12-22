@@ -61,6 +61,11 @@
       "titolo": "Classifica",
       "descrizione": "Classifica",
       "bottone": "Visualizza classifica"
+    },
+    "Card5": {
+      "titolo": "Feed",
+      "descrizione": "Scopri gli ultimi post della community.",
+      "bottone": "Vai al feed"
     }
   },
   "Feature": {

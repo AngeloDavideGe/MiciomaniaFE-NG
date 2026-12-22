@@ -49,9 +49,10 @@ export class FeatureComponent implements OnInit {
   public readonly pulsantiBottombar = getBottomNavItems(
     this.router,
     this.lang.Navbar,
+    this.authService.currentUser(),
   );
 
-  public initialPulsante = signal<string>('manga');
+  public initialPulsante = signal<string>('feed');
 
   public isFeature$: Observable<boolean> = isCurrentRoute({
     router: this.router,
@@ -60,8 +61,8 @@ export class FeatureComponent implements OnInit {
       const cond: boolean = event.url == '/feature';
 
       if (cond) {
-        this.router.navigate(['feature/manga']);
-        this.initialPulsante.set('manga');
+        this.router.navigate(['feature/feed']);
+        this.initialPulsante.set('feed');
       } else {
         this.initialPulsante.set(event.url.split('/')[2]);
       }

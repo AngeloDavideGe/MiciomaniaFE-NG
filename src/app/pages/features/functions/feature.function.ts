@@ -5,10 +5,12 @@ import { DATA_ICONS } from '../../../../library/icons/data-icons.constant';
 import { FILE_ICONS } from '../../../../library/icons/files-icons.constant';
 import { MULTIMEDIA_ICONS } from '../../../../library/icons/multimedia-icons.constant';
 import { ILang } from '../../../core/interfaces/lang.interface';
+import { User } from '../../../shared/interfaces/users.interface';
 
 export function getBottomNavItems(
   router: Router,
   lang: ILang['Feature']['Navbar'],
+  user: User | null,
 ): PulsanteNavbar[] {
   const icons = {
     manga: FILE_ICONS.fileText,
@@ -23,21 +25,21 @@ export function getBottomNavItems(
       id: 'manga',
       icon: icons.manga,
       text: lang.Manga,
-      condition: true,
+      condition: !!user && user.admin.permessi.leggereManga,
       azione: () => router.navigate(['feature/manga']),
     },
     {
       id: 'canzoni',
       icon: icons.songs,
       text: lang.Canzoni,
-      condition: true,
+      condition: !!user && user.admin.permessi.ascoltareCanzoni,
       azione: () => router.navigate(['feature/canzoni']),
     },
     {
       id: 'giochi',
       icon: icons.games,
       text: lang.Giochi,
-      condition: true,
+      condition: !!user && user.admin.permessi.accessoGiochiMiciomani,
       azione: () => router.navigate(['feature/giochi']),
     },
     {
@@ -51,7 +53,7 @@ export function getBottomNavItems(
       id: 'classifica',
       icon: icons.ranking,
       text: lang.Classifica,
-      condition: true,
+      condition: !!user && user.admin.permessi.visualizzaClassifica,
       azione: () => router.navigate(['feature/classifica']),
     },
   ];

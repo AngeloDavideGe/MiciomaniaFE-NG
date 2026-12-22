@@ -18,28 +18,30 @@
 
       @if (posts.length > 0 || oldPosts.length > 0) {
         <div class="feed-posts">
-          @for (post of posts; track post.id) {
-            <app-card-micio
-              [element]="post"
-              [defaultPic]="defaultPic"
-              [lunghezzaCard]="'100%'"
-              [templateCardCustom]="templateCardCustom"
-            />
+          @if (posts.length > 0) {
+            @for (post of posts; track post.id) {
+              <app-card-micio
+                [element]="post"
+                [defaultPic]="defaultPic"
+                [lunghezzaCard]="'100%'"
+                [templateCardCustom]="templateCardCustom"
+              />
+            }
           }
 
           @if (oldPosts.length > 0) {
             <div class="feed-history-divider" role="separator">
               <span>{{ lang.PostPrecedenti }}</span>
             </div>
-          }
 
-          @for (post of oldPosts; track post.id) {
-            <app-card-micio
-              [element]="post"
-              [defaultPic]="defaultPic"
-              [lunghezzaCard]="'100%'"
-              [templateCardCustom]="templateCardCustom"
-            />
+            @for (post of oldPosts; track post.id) {
+              <app-card-micio
+                [element]="post"
+                [defaultPic]="defaultPic"
+                [lunghezzaCard]="'100%'"
+                [templateCardCustom]="templateCardCustom"
+              />
+            }
           }
         </div>
       } @else {
@@ -64,7 +66,7 @@
         [attr.aria-label]="
           likedPosts[post.id] ? lang.Azioni.MiPiaceAttivo : lang.Azioni.MiPiace
         "
-        (click)="toggleLike(post)"
+        (click)="likedPosts[post.id] = !likedPosts[post.id]"
       >
         <i [innerHTML]="heartIcon" aria-hidden="true"></i>
       </button>
@@ -86,7 +88,7 @@
       [attr.aria-label]="
         savedPosts[post.id] ? lang.Azioni.Salvato : lang.Azioni.Salva
       "
-      (click)="toggleSaved(post)"
+      (click)="savedPosts[post.id] = !savedPosts[post.id]"
     >
       <i [innerHTML]="bookmarkIcon" aria-hidden="true"></i>
     </button>

@@ -12,6 +12,7 @@ import {
   AppConfigService,
   LangEnum,
 } from '../../../core/api/appConfig.service';
+import { IAppConfig } from '../../../core/interfaces/appConfig.interface';
 import { ILang } from '../../../core/interfaces/lang.interface';
 import { Permessi } from '../../../shared/enums/users.enum';
 import { User } from '../../../shared/interfaces/users.interface';
@@ -19,13 +20,16 @@ import { AuthService } from '../../../shared/services/auth.service';
 import { HomeToggleIcons } from '../models/home.model';
 import { OpereService } from '../../../shared/services/opere.service';
 
-export function getCategorieCard(lang: ILang['Home']): iCard[] {
+export function getCategorieCard(
+  lang: ILang['Home'],
+  picsPage: IAppConfig['picsPage'],
+): iCard[] {
   return [
     {
       titolo: lang.Card1.titolo,
       descrizione: lang.Card1.descrizione,
       bottone: lang.Card1.bottone,
-      urlPic: 'https://i.postimg.cc/N0MRzTJn/Manga-Card.png',
+      urlPic: picsPage.manga,
       routerLink: 'feature/manga',
       color: 'var(--primary)',
     },
@@ -33,7 +37,7 @@ export function getCategorieCard(lang: ILang['Home']): iCard[] {
       titolo: lang.Card2.titolo,
       descrizione: lang.Card2.descrizione,
       bottone: lang.Card2.bottone,
-      urlPic: 'https://i.postimg.cc/6QkTfGD4/Canzoni-Card.png',
+      urlPic: picsPage.canzoni,
       routerLink: 'feature/canzoni',
       color: 'var(--primary)',
     },
@@ -41,7 +45,7 @@ export function getCategorieCard(lang: ILang['Home']): iCard[] {
       titolo: lang.Card3.titolo,
       descrizione: lang.Card3.descrizione,
       bottone: lang.Card3.bottone,
-      urlPic: 'https://i.postimg.cc/Y0w3Z0mW/Giochi-Card.png',
+      urlPic: picsPage.giochi,
       routerLink: 'feature/giochi',
       color: 'var(--primary)',
     },
@@ -49,8 +53,16 @@ export function getCategorieCard(lang: ILang['Home']): iCard[] {
       titolo: lang.Card4.titolo,
       descrizione: lang.Card4.descrizione,
       bottone: lang.Card4.bottone,
-      urlPic: 'https://i.postimg.cc/Y0w3Z0mW/Giochi-Card.png',
+      urlPic: picsPage.classifica,
       routerLink: 'feature/classifica',
+      color: 'var(--primary)',
+    },
+    {
+      titolo: lang.Card5.titolo,
+      descrizione: lang.Card5.descrizione,
+      bottone: lang.Card5.bottone,
+      urlPic: picsPage.feed,
+      routerLink: 'feature/feed',
       color: 'var(--primary)',
     },
   ];

@@ -62,6 +62,11 @@ export interface ILang {
       descrizione: string;
       bottone: string;
     };
+    Card5: {
+      titolo: string;
+      descrizione: string;
+      bottone: string;
+    };
   };
   Feature: {
     Navbar: {

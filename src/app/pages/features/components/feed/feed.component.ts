@@ -11,7 +11,12 @@ import { CardMicioComponent } from '../../../../shared/components/card-micio/car
 import { ContaierMicioComponent } from '../../../../shared/components/container-micio.component';
 import { FeedPost } from '../../../../shared/interfaces/opere.interface';
 import { OpereService } from '../../../../shared/services/opere.service';
-import { getFeedTabs } from './functions/feed.function';
+import {
+  getFeedTabs,
+  getPostsComputed,
+  getPostsDescriptionComputed,
+  getPostsTitleComputed,
+} from './functions/feed.function';
 import { FeedTabs } from './models/feed.model';
 
 @Component({
@@ -29,7 +34,6 @@ export class FeedComponent implements OnInit {
   public readonly defaultPic = this.appConfig.config.defaultPicsUrl.user;
   public readonly picPage = this.appConfig.config.picsPage.feed;
   public readonly feedTabs = FeedTabs;
-  public readonly currentTab = signal<string>(FeedTabs.all);
   public readonly tabs: iTab[] = getFeedTabs(this.lang.Tabs);
 
   public readonly heartIcon: SafeHtml = getIconSafe(SOCIAL_ICONS.heart, {
@@ -47,65 +51,28 @@ export class FeedComponent implements OnInit {
     { size: '2rem' },
   );
 
+  public currentTab = signal<string>(FeedTabs.all);
   public likedPosts: Record<number, boolean> = {};
   public savedPosts: Record<number, boolean> = {};
 
-  public filteredPosts = computed<FeedPost[]>(() => {
-    const posts = this.opereService.lastPosts();
-    const tab = this.currentTab();
+  public filteredPosts = computed<FeedPost[]>(() =>
+    getPostsComputed(this.currentTab(), this.opereService.lastPosts()),
+  );
 
-    if (tab === FeedTabs.photo) {
-      return posts.filter((post) => !!post.immaginePost);
-    }
+  public filteredOldPosts = computed<FeedPost[]>(() =>
+    getPostsComputed(
+      this.currentTab(),
+      this.opereService.lastDatePosts().feeds,
+    ),
+  );
 
-    if (tab === FeedTabs.text) {
-      return posts.filter((post) => !post.immaginePost);
-    }
+  public emptyTitle = computed<string>(() =>
+    getPostsTitleComputed(this.currentTab(), this.lang),
+  );
 
-    return posts;
-  });
-
-  public filteredOldPosts = computed<FeedPost[]>(() => {
-    const newPostIds = new Set(
-      this.opereService.lastPosts().map((post) => post.id),
-    );
-    const posts = this.opereService
-      .lastDatePosts()
-      .feeds.filter((post) => !newPostIds.has(post.id));
-    const tab = this.currentTab();
-
-    if (tab === FeedTabs.photo) {
-      return posts.filter((post) => !!post.immaginePost);
-    }
-
-    if (tab === FeedTabs.text) {
-      return posts.filter((post) => !post.immaginePost);
-    }
-
-    return posts;
-  });
-
-  public emptyTitle = computed<string>(() => {
-    switch (this.currentTab()) {
-      case FeedTabs.photo:
-        return this.lang.NessunaFoto;
-      case FeedTabs.text:
-        return this.lang.NessunTesto;
-      default:
-        return this.lang.NessunPost;
-    }
-  });
-
-  public emptyDescription = computed<string>(() => {
-    switch (this.currentTab()) {
-      case FeedTabs.photo:
-        return this.lang.DescrizioneVuotoFoto;
-      case FeedTabs.text:
-        return this.lang.DescrizioneVuotoTesto;
-      default:
-        return this.lang.DescrizioneVuoto;
-    }
-  });
+  public emptyDescription = computed<string>(() =>
+    getPostsDescriptionComputed(this.currentTab(), this.lang),
+  );
 
   ngOnInit(): void {
     handlerFunc({
@@ -116,19 +83,5 @@ export class FeedComponent implements OnInit {
     });
 
     this.opereService.lastPostsLoaded = true;
-  }
-
-  public toggleLike(post: FeedPost): void {
-    this.likedPosts = {
-      ...this.likedPosts,
-      [post.id]: !this.likedPosts[post.id],
-    };
-  }
-
-  public toggleSaved(post: FeedPost): void {
-    this.savedPosts = {
-      ...this.savedPosts,
-      [post.id]: !this.savedPosts[post.id],
-    };
   }
 }
