@@ -21,3 +21,10 @@ export interface ISidebarItem {
   nome: string;
   icona: IconFunction;
 }
+
+export interface AudioTrack {
+  url: string;
+  title: string;
+  artist: string;
+  artwork: string;
+}

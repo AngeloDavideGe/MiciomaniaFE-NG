@@ -1,6 +1,7 @@
 import {
   Component,
   computed,
+  effect,
   inject,
   OnInit,
   Signal,
@@ -51,25 +52,21 @@ import { CategorieCanzoni } from './models/canzoni.model';
   templateUrl: './canzoni.component.html',
 })
 export class CanzoniComponent implements OnInit {
-  public readonly favoriteIcon = SOCIAL_ICONS.heart;
-
-  private opereService = inject(OpereService);
-  private audioService = inject(AudioService);
-  private authService = inject(AuthService);
-  private appConfig = inject(AppConfigService);
+  private readonly opereService = inject(OpereService);
+  public readonly audioService = inject(AudioService);
+  private readonly authService = inject(AuthService);
+  private readonly appConfig = inject(AppConfigService);
 
   public readonly lang = this.appConfig.lang.Canzoni;
   public readonly picPage = this.appConfig.config.picsPage.canzoni;
   public readonly categorie = getCanzoniSidebar(this.lang.Categorie);
   public readonly arrayRaggi = defaultCanzoniArrayPags();
 
-  public currentButton: string | null = null;
-  public currentButtonSignal = signal<string | null>(null);
-
   public searchQuery = signal<string>('');
   public debounceQuery = signal<string>('');
   public currentCategoria = signal<CategorieCanzoni>(CategorieCanzoni.tutte);
   public showCategoriaToAdd = signal<boolean>(false);
+  public currentButton = signal<string | null>(null);
 
   public cardVoidFunction = computed<Function | null>(() => {
     if (this.currentCategoria() == CategorieCanzoni.tutte) {
@@ -125,7 +122,7 @@ export class CanzoniComponent implements OnInit {
     let recordPreferiti: Record<string, IconFunction> = {};
 
     canzoniPreferite.forEach(
-      (x: Canzoni) => (recordPreferiti[x.id.toString()] = this.favoriteIcon),
+      (x: Canzoni) => (recordPreferiti[x.id.toString()] = SOCIAL_ICONS.heart),
     );
 
     return recordPreferiti;
@@ -151,6 +148,10 @@ export class CanzoniComponent implements OnInit {
     effectTimeoutCustom(this.searchQuery, (value: string) =>
       this.debounceQuery.set(value),
     );
+
+    effect(() => {
+      this.currentButton.set(this.audioService.currentSong()?.title ?? null);
+    });
   }
 
   ngOnInit(): void {
@@ -175,16 +176,24 @@ export class CanzoniComponent implements OnInit {
       descrizione: canzone.genere,
       bottone: this.lang.BottoneAscolta,
       azione: () => {
-        if (this.currentButton && this.currentButton == canzone.nome) {
+        const trackUrl: string = this.getTrackUrl(canzone.path);
+
+        if (this.audioService.currentTrack() === trackUrl) {
           this.audioService.stopTrack();
         } else {
-          this.audioService.playTrack(
-            canzone.path.replace('dl=0', 'dl=1'),
-            () => this.currentButtonSignal.set(null),
-          );
+          this.audioService.playTrack({
+            url: trackUrl,
+            title: canzone.nome,
+            artist: canzone.autore,
+            artwork: canzone.copertina,
+          });
         }
       },
     };
+  }
+
+  private getTrackUrl(path: string): string {
+    return path.replace('dl=0', 'dl=1');
   }
 
   private getCanzoniFiltri(
@@ -222,4 +231,5 @@ export class CanzoniComponent implements OnInit {
 
     this.showCategoriaToAdd.set(false);
   }
+
 }

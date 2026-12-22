@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { AudioTrack } from '../../interfaces/navbar.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -7,28 +8,59 @@ export class AudioService {
   private audio: HTMLAudioElement | null = null;
 
   public currentTrack = signal<string | null>(null);
+  public currentSong = signal<AudioTrack | null>(null);
   public isPlaying = signal<boolean>(false);
 
-  public playTrack(url: string, endedCallback?: () => void) {
+  public playTrack(track: AudioTrack, endedCallback?: () => void) {
     this.stopTrack();
 
-    this.audio = new Audio(url);
-    this.currentTrack.set(url);
+    const audio = new Audio(track.url);
+    this.audio = audio;
+    this.currentTrack.set(track.url);
+    this.currentSong.set(track);
     this.isPlaying.set(true);
 
-    this.audio.play().catch((error) => {
+    audio.play().catch((error) => {
       console.error('Errore nella riproduzione:', error);
+      if (this.audio !== audio) return;
+
       this.currentTrack.set(null);
+      this.currentSong.set(null);
       this.isPlaying.set(false);
       this.audio = null;
     });
 
-    this.audio.onended = () => {
+    audio.onended = () => {
+      if (this.audio !== audio) return;
+
       this.currentTrack.set(null);
+      this.currentSong.set(null);
       this.isPlaying.set(false);
       this.audio = null;
       endedCallback?.();
     };
+  }
+
+  public togglePlayback(): void {
+    const audio = this.audio;
+    if (!audio) return;
+
+    if (this.isPlaying()) {
+      audio.pause();
+      this.isPlaying.set(false);
+      return;
+    }
+
+    this.isPlaying.set(true);
+    audio.play().catch((error) => {
+      console.error('Errore nella riproduzione:', error);
+      if (this.audio !== audio) return;
+
+      this.currentTrack.set(null);
+      this.currentSong.set(null);
+      this.isPlaying.set(false);
+      this.audio = null;
+    });
   }
 
   public stopTrack() {
@@ -39,6 +71,7 @@ export class AudioService {
     }
 
     this.currentTrack.set(null);
+    this.currentSong.set(null);
     this.isPlaying.set(false);
   }
 }

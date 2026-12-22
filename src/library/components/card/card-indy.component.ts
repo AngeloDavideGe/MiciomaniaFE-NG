@@ -9,7 +9,6 @@ import {
   inject,
   input,
   model,
-  output,
   signal,
   TemplateRef,
 } from '@angular/core';
@@ -83,7 +82,6 @@ export class CardIndyComponent {
     return Array.from({ length: count }, (_, index) => index);
   });
 
-  public changeButton = output<string | null>();
   public currentButton = model<string | null>(null);
 
   public getIconSafe(iconFunction: IconFunction): SafeHtml {
@@ -164,8 +162,6 @@ export class CardIndyComponent {
     } else {
       elem.azione?.();
     }
-
-    this.changeButton.emit(this.currentButton());
   }
 }
 
