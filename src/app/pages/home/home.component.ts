@@ -165,8 +165,8 @@ export class HomeComponent implements OnInit {
 
   public logoutAllAccounts(): void {
     this.confirmService.confirmCustom({
-      titolo: this.lang().LogoutAllTitolo,
-      messaggio: this.lang().LogoutAllMessaggio,
+      title: this.lang().LogoutAllTitolo,
+      message: this.lang().LogoutAllMessaggio,
       confirmFunc: () => {
         this.authService.currentUser.set(null);
         this.authService.accountsUser.set([]);

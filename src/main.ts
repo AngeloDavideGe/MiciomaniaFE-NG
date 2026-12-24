@@ -12,7 +12,8 @@ import { AppConfigService } from './app/core/api/appConfig.service';
 import { errorInterceptor } from './library/interceptors/error.interceptor';
 import { loadingInterceptor } from './library/interceptors/loading.interceptor';
 import { successInterceptor } from './library/interceptors/success.interceptor';
-import { provideLibraryNotifications } from './library/dialogs/notification/notification.provider';
+import { providerIndyConfirm } from './library/dialogs/confirm/confirm.provider';
+import { providerIndyNotifications } from './library/dialogs/notification/notification.provider';
 
 const appConfig: ApplicationConfig = {
   providers: [
@@ -30,7 +31,8 @@ const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled',
       }),
     ),
-    provideLibraryNotifications(),
+    providerIndyConfirm(),
+    providerIndyNotifications(),
     provideAppInitializer(
       async () => await inject(AppConfigService).loadConfig(),
     ),

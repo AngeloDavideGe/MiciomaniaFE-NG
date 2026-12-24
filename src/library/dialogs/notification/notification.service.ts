@@ -15,7 +15,7 @@ import {
   INotificationType,
 } from '../../interfaces/error.interface';
 import { NotificationComponent } from './notification.component';
-import { LIBRARY_NOTIFICATION_CONFIG } from './notification.provider';
+import { NOTIFICATION_CONFIG } from './notification.provider';
 
 @Injectable({
   providedIn: 'root',
@@ -23,7 +23,7 @@ import { LIBRARY_NOTIFICATION_CONFIG } from './notification.provider';
 export class NotificationService implements OnDestroy {
   private readonly appRef = inject(ApplicationRef);
   private readonly environmentInjector = inject(EnvironmentInjector);
-  private readonly config = inject(LIBRARY_NOTIFICATION_CONFIG);
+  private readonly config = inject(NOTIFICATION_CONFIG);
   private readonly document = inject(DOCUMENT);
 
   private readonly notificationList = signal<INotificationItem[]>([]);

@@ -212,8 +212,8 @@ export function getToggleProps(
           condition: !!currentUser,
           azione: () => {
             confirmService.confirmCustom({
-              titolo: lang.LogoutTitolo,
-              messaggio: `${lang.LogoutMessaggio} ${currentUser?.id}?`,
+              title: lang.LogoutTitolo,
+              message: `${lang.LogoutMessaggio} ${currentUser?.id}?`,
               confirmFunc: () => {
                 if (accountsUser.length > 1 && currentUser) {
                   authService.accountsUser.update((x: User[]) =>

@@ -1,20 +1,23 @@
 import { Component, model } from '@angular/core';
 import { Subject } from 'rxjs';
 import { ModalIndyComponent } from '../../components/modal/modal-indy.component';
+import { ConfirmConfig } from './confirm.provider';
 
 @Component({
   selector: 'app-confirm',
   standalone: true,
   imports: [ModalIndyComponent],
   template: `
+    @let param = params();
+
     <app-modal-indy
-      [title]="params().title"
-      [subtitle]="params().message"
+      [title]="param.title"
+      [subtitle]="param.message"
       [width]="'sm'"
       [showFooter]="true"
       [showBody]="false"
-      [secondaryButtonText]="params().buttonNo"
-      [primaryButtonText]="params().buttonSi"
+      [secondaryButtonText]="param.buttonNo"
+      [primaryButtonText]="param.buttonSi"
       (close)="onClose(false)"
       (primaryAction)="onClose(true)"
       (secondaryAction)="onClose(false)"
@@ -23,7 +26,7 @@ import { ModalIndyComponent } from '../../components/modal/modal-indy.component'
 })
 export class ConfirmComponent {
   private resultSubject = new Subject<boolean>();
-  public params = model.required<ConfirmParams>();
+  public params = model.required<ConfirmConfig>();
 
   getResultObservable() {
     return this.resultSubject.asObservable();
@@ -33,11 +36,4 @@ export class ConfirmComponent {
     this.resultSubject.next(result);
     this.resultSubject.complete();
   }
-}
-
-export interface ConfirmParams {
-  title: string;
-  message: string;
-  buttonNo: string;
-  buttonSi: string;
 }

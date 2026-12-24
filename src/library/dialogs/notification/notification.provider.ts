@@ -5,22 +5,22 @@ import {
 } from '@angular/core';
 import { INotificationType } from '../../interfaces/error.interface';
 
-export function provideLibraryNotifications(
-  options: LibraryNotificationConfigOptions = {},
+export function providerIndyNotifications(
+  options: NotificationConfigOptions = {},
 ): EnvironmentProviders {
   return makeEnvironmentProviders([
     {
-      provide: LIBRARY_NOTIFICATION_CONFIG,
+      provide: NOTIFICATION_CONFIG,
       useValue: {
         defaultDuration:
           options.defaultDuration ??
-          DEFAULT_LIBRARY_NOTIFICATION_CONFIG.defaultDuration,
+          DEFAULT_NOTIFICATION_CONFIG.defaultDuration,
         titles: {
-          ...DEFAULT_LIBRARY_NOTIFICATION_CONFIG.titles,
+          ...DEFAULT_NOTIFICATION_CONFIG.titles,
           ...options.titles,
         },
         messages: {
-          ...DEFAULT_LIBRARY_NOTIFICATION_CONFIG.messages,
+          ...DEFAULT_NOTIFICATION_CONFIG.messages,
           ...options.messages,
         },
       },
@@ -28,13 +28,15 @@ export function provideLibraryNotifications(
   ]);
 }
 
-export const LIBRARY_NOTIFICATION_CONFIG =
-  new InjectionToken<LibraryNotificationConfig>('LIBRARY_NOTIFICATION_CONFIG', {
+export const NOTIFICATION_CONFIG = new InjectionToken<NotificationConfig>(
+  'NOTIFICATION_CONFIG',
+  {
     providedIn: 'root',
-    factory: () => DEFAULT_LIBRARY_NOTIFICATION_CONFIG,
-  });
+    factory: () => DEFAULT_NOTIFICATION_CONFIG,
+  },
+);
 
-const DEFAULT_LIBRARY_NOTIFICATION_CONFIG: LibraryNotificationConfig = {
+const DEFAULT_NOTIFICATION_CONFIG: NotificationConfig = {
   defaultDuration: 5000,
   titles: {
     success: 'Successo',
@@ -50,13 +52,13 @@ const DEFAULT_LIBRARY_NOTIFICATION_CONFIG: LibraryNotificationConfig = {
   },
 };
 
-export interface LibraryNotificationConfig {
+export interface NotificationConfig {
   defaultDuration: number;
   titles: Record<INotificationType, string>;
   messages: Record<INotificationType, string>;
 }
 
-export interface LibraryNotificationConfigOptions {
+export interface NotificationConfigOptions {
   defaultDuration?: number;
   titles?: Partial<Record<INotificationType, string>>;
   messages?: Partial<Record<INotificationType, string>>;

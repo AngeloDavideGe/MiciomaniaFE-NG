@@ -8,32 +8,31 @@ import {
 } from '@angular/core';
 import { Observable } from 'rxjs';
 import { callHttpFunc, handlerFunc } from '../../functions/handler.function';
-import { ConfirmComponent, ConfirmParams } from './confirm.component';
+import { ConfirmComponent } from './confirm.component';
+import {
+  CONFIRM_CONFIG,
+  ConfirmConfig,
+  ConfirmParams,
+} from './confirm.provider';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ConfirmService {
-  private appRef = inject(ApplicationRef);
-  private environmentInjector = inject(EnvironmentInjector);
+  private readonly appRef = inject(ApplicationRef);
+  private readonly environmentInjector = inject(EnvironmentInjector);
+  private readonly config = inject(CONFIRM_CONFIG);
 
   private confirmComponentRef: ComponentRef<ConfirmComponent> | null = null;
 
-  public confirmCustom(params: {
-    titolo: string;
-    messaggio: string;
-    buttonNo?: string;
-    buttonSi?: string;
-    confirmFunc?: Function;
-    notConfirmFunc?: Function;
-  }): void {
+  public confirmCustom(params: ConfirmParams): void {
     handlerFunc<boolean>({
       callHttp: () =>
         this.confirm({
-          title: params.titolo,
-          message: params.messaggio,
-          buttonNo: params.buttonNo || 'No',
-          buttonSi: params.buttonSi || 'Si',
+          title: params.title,
+          message: params.message,
+          buttonNo: params.buttonNo,
+          buttonSi: params.buttonSi,
         }),
       nextCall: (result: boolean) => {
         if (result) {
@@ -45,27 +44,29 @@ export class ConfirmService {
     });
   }
 
-  private confirm(confirmParams: ConfirmParams): Observable<boolean> {
+  private confirm(confirmParams: Partial<ConfirmConfig>): Observable<boolean> {
     if (this.confirmComponentRef) {
       this.destroyConfirmComponent();
     }
 
-    this.confirmComponentRef = createComponent(ConfirmComponent, {
+    const params: ConfirmConfig = {
+      title: confirmParams.title ?? this.config.title,
+      message: confirmParams.message ?? this.config.message,
+      buttonNo: confirmParams.buttonNo ?? this.config.buttonNo,
+      buttonSi: confirmParams.buttonSi ?? this.config.buttonSi,
+    };
+
+    const componentRef = createComponent(ConfirmComponent, {
       environmentInjector: this.environmentInjector,
     });
 
-    this.confirmComponentRef.instance.params.set({
-      title: confirmParams.title,
-      message: confirmParams.message,
-      buttonNo: confirmParams.buttonNo,
-      buttonSi: confirmParams.buttonSi,
-    });
-
-    document.body.appendChild(this.confirmComponentRef.location.nativeElement);
-    this.appRef.attachView(this.confirmComponentRef.hostView);
+    this.confirmComponentRef = componentRef;
+    componentRef.instance.params.set(params);
+    this.appRef.attachView(componentRef.hostView);
+    document.body.appendChild(componentRef.location.nativeElement);
 
     return callHttpFunc<boolean>({
-      callHttp: () => this.confirmComponentRef!.instance.getResultObservable(),
+      callHttp: () => componentRef.instance.getResultObservable(),
       finalizeCall: () => this.destroyConfirmComponent(),
     });
   }
