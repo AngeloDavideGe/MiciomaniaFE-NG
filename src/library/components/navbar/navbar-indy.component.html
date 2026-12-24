@@ -4,7 +4,11 @@
     @let centerButtons = pulsantiCentro();
     @let endButtons = pulsantiFine();
 
-    <div class="elemento-iniziale" style="--align-start: center">
+    <div
+      class="elemento-iniziale"
+      style="--align-start: center"
+      [style.flex]="hasLeftContent() ? '1 1 0%' : '0 0 0px'"
+    >
       @if (startButtons.length > 0) {
         @for (pulsante of startButtons; track pulsante.id) {
           @if (pulsante.condition) {
@@ -29,7 +33,10 @@
       <ng-content select="[leftContent]" />
     </div>
 
-    <div class="elemento-centrato">
+    <div
+      class="elemento-centrato"
+      [style.flex]="hasCenterContent() ? '1 1 0%' : '0 0 0px'"
+    >
       @if (centerButtons.length > 0) {
         @for (pulsante of centerButtons; track pulsante.id) {
           @if (pulsante.condition) {
@@ -54,7 +61,11 @@
       <ng-content select="[centerContent]" />
     </div>
 
-    <div class="menu elemento-finale" style="--align-end: center">
+    <div
+      class="menu elemento-finale"
+      style="--align-end: center"
+      [style.flex]="hasRightContent() ? '1 1 0%' : '0 0 0px'"
+    >
       @if (endButtons.length > 0) {
         @for (pulsante of endButtons; track pulsante.id) {
           @if (pulsante.condition) {

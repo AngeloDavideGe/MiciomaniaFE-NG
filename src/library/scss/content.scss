@@ -1,4 +1,4 @@
-@use './mixin.scss' as mixin;
+@use "./mixin.scss" as mixin;
 
 .elemento {
   &-iniziale {
@@ -9,7 +9,7 @@
 
   &-finale {
     --align-end: start;
-    @include mixin.flex-justify(flex-end, var(--align-end));
+    @include mixin.flex-justify(safe flex-end, var(--align-end));
     @include mixin.scrollbar-x();
   }
 
@@ -25,7 +25,7 @@
     @include mixin.flex-justify(space-between, center);
     @include mixin.scrollbar-x();
   }
-  
+
   &-colonna {
     @include mixin.flex-justify(center, center, column);
     @include mixin.scrollbar-x();
@@ -48,4 +48,3 @@
     @include mixin.flex-justify(var(--card-position), stretch, row, grid);
   }
 }
-

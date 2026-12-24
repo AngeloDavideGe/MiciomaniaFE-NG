@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { NavbarIndyComponent } from '../../../../library/components/navbar/navbar-indy.component';
+import { RightContentDirective } from '../../../../library/components/navbar/navbar-indy.directive';
 import { PaginazioneIndyComponent } from '../../../../library/components/pagination/pagination-indy.component';
 import { ToggleIndyComponent } from '../../../../library/components/toggle/toggle-indy.component';
 import {
@@ -30,7 +31,12 @@ import { SafeHtml } from '@angular/platform-browser';
   selector: 'app-navbar-micio',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NavbarIndyComponent, ToggleIndyComponent, PaginazioneIndyComponent],
+  imports: [
+    NavbarIndyComponent,
+    RightContentDirective,
+    ToggleIndyComponent,
+    PaginazioneIndyComponent,
+  ],
   templateUrl: './navbar-micio.component.html',
   styleUrl: './navbar-micio.component.scss',
 })

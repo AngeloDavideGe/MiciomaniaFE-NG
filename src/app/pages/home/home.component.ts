@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { CardIndyComponent } from '../../../library/components/card/card-indy.component';
 import { NavbarIndyComponent } from '../../../library/components/navbar/navbar-indy.component';
+import { RightContentDirective } from '../../../library/components/navbar/navbar-indy.directive';
 import { ToggleIndyComponent } from '../../../library/components/toggle/toggle-indy.component';
 import { ConfirmService } from '../../../library/dialogs/confirm/confirm.service';
 import { gestisciCursore } from '../../../library/functions/cursor.functions';
@@ -55,6 +56,7 @@ import { UserReduced } from './models/home.model';
   standalone: true,
   imports: [
     NavbarIndyComponent,
+    RightContentDirective,
     ToggleIndyComponent,
     CardIndyComponent,
     ContaierMicioComponent,

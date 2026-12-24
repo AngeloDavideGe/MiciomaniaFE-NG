@@ -1,4 +1,7 @@
+@use "../../scss/mixin.scss" as mix;
+
 .bottom-navbar {
+  @include mix.scrollbar-x();
   position: fixed;
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   left: 50%;
@@ -22,13 +25,14 @@
     height: 100%;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     padding: 0.45rem 0.65rem;
 
     .elementi {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
+      flex: 0 0 auto;
       width: fit-content;
       height: 100%;
       gap: 1rem;

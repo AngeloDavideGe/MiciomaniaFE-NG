@@ -16,8 +16,9 @@
     padding: 0 1rem;
 
     > div {
-      flex: 1;
+      flex: 1 1 0;
       height: 100%;
+      min-width: 0;
     }
 
     .menu {
@@ -27,11 +28,11 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: .35rem;
+        gap: 0.35rem;
         text-decoration: none;
         color: var(--text-secondary);
         cursor: pointer;
-        transition: color .25s ease;
+        transition: color 0.25s ease;
 
         &:hover,
         &.active {
@@ -56,7 +57,7 @@
           align-items: center;
           border-radius: 50%;
           background: var(--card-light);
-          transition: all .25s ease;
+          transition: all 0.25s ease;
           flex-shrink: 0;
 
           i {
@@ -69,7 +70,7 @@
         span {
           width: 100%;
           text-align: center;
-          font-size: .85rem;
+          font-size: 0.85rem;
           font-weight: 500;
           line-height: 1.1;
           color: inherit;
