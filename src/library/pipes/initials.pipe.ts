@@ -5,10 +5,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   standalone: true,
 })
 export class InitialsPipe implements PipeTransform {
-  transform(
-    value: string | null | undefined,
-    limit: number = 2,
-  ): string {
+  transform(value: string | null | undefined, limit: number = 2): string {
     return initials(value, limit);
   }
 }
@@ -24,6 +21,6 @@ export function initials(
 
   return words
     .slice(0, safeLimit)
-    .map((word) => Array.from(word)[0]?.toUpperCase() ?? '')
+    .map((word) => Array.from(word)[0]?.toUpperCase() || '')
     .join('');
 }

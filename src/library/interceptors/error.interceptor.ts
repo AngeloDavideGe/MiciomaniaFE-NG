@@ -20,6 +20,7 @@ export const errorInterceptor: HttpInterceptorFn = (
 ) => {
   const errorService = inject(ErrorService);
   const notificationService = inject(NotificationService);
+
   const updateError = req.context.get(ERROR_CONTEXT);
   const showErrorNotification = req.context.get(ERROR_NOTIFICATION);
 
@@ -77,8 +78,8 @@ export const errorInterceptor: HttpInterceptorFn = (
 
       if (showErrorNotification) {
         notificationService.show({
-          message,
           title,
+          message,
           type: 'error',
         });
       } else if (updateError) {

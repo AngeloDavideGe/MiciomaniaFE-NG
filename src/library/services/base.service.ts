@@ -16,7 +16,7 @@ export abstract class BaseService {
 
   constructor(config: BaseServiceConfig) {
     this.baseUrl = config.baseUrl;
-    this.getHeaders = config.getHeaders ?? (() => new HttpHeaders());
+    this.getHeaders = config.getHeaders || (() => new HttpHeaders());
   }
 
   protected getCustom<T>(url: string, input?: HttpBaseInput): Observable<T> {

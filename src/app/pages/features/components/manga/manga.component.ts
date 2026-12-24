@@ -334,7 +334,7 @@ export class MangaComponent implements OnInit {
 
     if (!keyOpere) return;
 
-    const ids = opereUtente?.[keyOpere]?.split(',').filter(Boolean) ?? [];
+    const ids = opereUtente?.[keyOpere]?.split(',').filter(Boolean) || [];
     if (ids.includes(mangaId.toString())) return;
 
     this.opereService.opereUtente.set({

@@ -21,7 +21,7 @@ export class FileDropDirective {
 
   @HostListener('dragover', ['$event'])
   public onDragOver(event: DragEvent): void {
-    if (!Array.from(event.dataTransfer?.types ?? []).includes('Files')) {
+    if (!Array.from(event.dataTransfer?.types || []).includes('Files')) {
       return;
     }
 
@@ -44,7 +44,7 @@ export class FileDropDirective {
   public onDrop(event: DragEvent): void {
     this.isDragActive = false;
 
-    const files = Array.from(event.dataTransfer?.files ?? []);
+    const files = Array.from(event.dataTransfer?.files || []);
     if (files.length === 0) {
       return;
     }

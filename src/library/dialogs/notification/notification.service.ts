@@ -9,42 +9,47 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { NotificationComponent } from './notification.component';
 import {
-  INotificationOptions,
   INotificationItem,
+  INotificationOptions,
   INotificationType,
 } from '../../interfaces/error.interface';
+import { NotificationComponent } from './notification.component';
+import { LIBRARY_NOTIFICATION_CONFIG } from './notification.provider';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root',
+})
 export class NotificationService implements OnDestroy {
   private readonly appRef = inject(ApplicationRef);
-  private readonly document = inject(DOCUMENT);
   private readonly environmentInjector = inject(EnvironmentInjector);
+  private readonly config = inject(LIBRARY_NOTIFICATION_CONFIG);
+  private readonly document = inject(DOCUMENT);
+
   private readonly notificationList = signal<INotificationItem[]>([]);
   private readonly timers = new Map<number, ReturnType<typeof setTimeout>>();
+  public readonly notifications = this.notificationList.asReadonly();
+
   private componentRef: ComponentRef<NotificationComponent> | null = null;
   private nextId = 0;
 
-  public readonly notifications = this.notificationList.asReadonly();
-
-  public show(options: INotificationOptions): number {
-    const type = options.type ?? 'info';
-    const id = ++this.nextId;
+  public show(options?: INotificationOptions): number {
+    const id: number = ++this.nextId;
+    const type: INotificationType = options?.type || 'info';
 
     this.notificationList.update((notifications) => [
       ...notifications,
       {
         id,
         type,
-        title: options.title ?? DEFAULT_TITLES[type],
-        message: options.message,
+        title: options?.title || this.config.titles[type],
+        message: options?.message || this.config.messages[type],
       },
     ]);
 
     this.mountComponent();
 
-    const duration = options.duration ?? 5000;
+    const duration = options?.duration ?? this.config.defaultDuration;
     if (duration > 0) {
       this.timers.set(
         id,
@@ -107,10 +112,3 @@ export class NotificationService implements OnDestroy {
     this.componentRef = null;
   }
 }
-
-const DEFAULT_TITLES: Record<INotificationType, string> = {
-  success: 'Successo',
-  error: 'Errore',
-  warning: 'Attenzione',
-  info: 'Informazione',
-};

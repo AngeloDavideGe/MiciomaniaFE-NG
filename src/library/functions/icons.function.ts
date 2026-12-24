@@ -13,10 +13,10 @@ export function geticon(paths: string[], options?: IconOptions): string {
   return `
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="${options?.size ?? 24}"
-      height="${options?.size ?? 24}"
+      width="${options?.size || 24}"
+      height="${options?.size || 24}"
       viewBox="0 0 24 24"
-      fill="${options?.fill ?? 'none'}"
+      fill="${options?.fill || 'none'}"
       stroke="${options?.stroke || 'currentColor'}"
       stroke-width="2"
       stroke-linecap="round"

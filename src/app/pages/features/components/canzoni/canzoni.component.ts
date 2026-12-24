@@ -150,7 +150,7 @@ export class CanzoniComponent implements OnInit {
     );
 
     effect(() => {
-      this.currentButton.set(this.audioService.currentSong()?.title ?? null);
+      this.currentButton.set(this.audioService.currentSong()?.title || null);
     });
   }
 
@@ -221,7 +221,7 @@ export class CanzoniComponent implements OnInit {
 
     if (!opereUtente) return;
 
-    const ids = opereUtente?.[keyOpere]?.split(',').filter(Boolean) ?? [];
+    const ids = opereUtente?.[keyOpere]?.split(',').filter(Boolean) || [];
     if (ids.includes(mangaId.toString())) return;
 
     this.opereService.opereUtente.set({
@@ -231,5 +231,4 @@ export class CanzoniComponent implements OnInit {
 
     this.showCategoriaToAdd.set(false);
   }
-
 }

@@ -14,8 +14,6 @@ export interface ProblemDetails {
   extensions?: Record<string, any>;
 }
 
-export type INotificationType = 'success' | 'error' | 'warning' | 'info';
-
 export interface INotificationItem {
   id: number;
   type: INotificationType;
@@ -24,8 +22,10 @@ export interface INotificationItem {
 }
 
 export interface INotificationOptions {
-  message: string;
   type?: INotificationType;
   title?: string;
+  message?: string;
   duration?: number;
 }
+
+export type INotificationType = 'success' | 'error' | 'warning' | 'info';
