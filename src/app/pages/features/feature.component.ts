@@ -1,4 +1,11 @@
-import { Component, inject, OnInit, Signal, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  OnInit,
+  Signal,
+  signal,
+} from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { BottomNavbarComponent } from '../../../library/components/navbar-bottom/bottom-navbar-indy.component';
 import { isCurrentRouteSign } from '../../../library/functions/router.function';
@@ -7,6 +14,7 @@ import { NavbarMicioComponent } from '../../shared/components/navbar-micio/navba
 import { loadAllUsers } from '../../shared/functions/users.handler';
 import { AuthService } from '../../shared/services/auth.service';
 import { getBottomNavItems } from './functions/feature.function';
+import { AudioService } from '../../../library/dialogs/audio/audio.service';
 
 @Component({
   selector: 'app-feature',
@@ -16,13 +24,17 @@ import { getBottomNavItems } from './functions/feature.function';
     @if (!isFeature()) {
       <app-navbar-micio />
 
-      <section class="router-section">
+      <section
+        class="router-section"
+        [style.padding-bottom.rem]="bottomOffsetRem() + 5"
+      >
         <router-outlet />
       </section>
 
       <app-bottom-navbar-indy
         [pulsanti]="pulsantiBottombar"
         [selectPulsante]="initialPulsante()"
+        [bottomOffsetRem]="bottomOffsetRem()"
       />
     }
   `,
@@ -37,6 +49,7 @@ export class FeatureComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
   private readonly appConfig = inject(AppConfigService);
+  public readonly audioService = inject(AudioService);
 
   public readonly lang = this.appConfig.lang.Feature;
   public readonly pulsantiBottombar = getBottomNavItems(
@@ -46,6 +59,10 @@ export class FeatureComponent implements OnInit {
   );
 
   public initialPulsante = signal<string>('feed');
+
+  public bottomOffsetRem = computed<number>(() =>
+    this.audioService.currentTrack() ? 7 : 1,
+  );
 
   public isFeature: Signal<boolean> = isCurrentRouteSign({
     router: this.router,

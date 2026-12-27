@@ -30,7 +30,7 @@ export class AuthComponent {
   public isAuth: Signal<boolean> = isCurrentRouteSign({
     router: this.router,
     eventName: '/auth',
-    mapFunc: (event) => {
+    mapFunc: (event: { url: string }) => {
       if (event.url == '/auth') {
         this.router.navigate(['/home']);
         return false;

@@ -45,9 +45,7 @@ import { AudioService } from './audio.service';
                 : 'Riprendi la riproduzione'
             "
             (click)="audioService.togglePlayback()"
-            [innerHTML]="
-              audioService.isPlaying() ? pauseIcon : playIcon
-            "
+            [innerHTML]="audioService.isPlaying() ? pauseIcon : playIcon"
           ></button>
           <button
             class="control-button"
@@ -81,7 +79,8 @@ import { AudioService } from './audio.service';
 })
 export class AudioComponent {
   public readonly audioService = inject(AudioService);
-  public readonly bottomOffsetRem = input<number>(0);
+  public bottomOffsetRem = input<number>(0);
+
   public readonly playIcon: SafeHtml = getIconSafe(MULTIMEDIA_ICONS.play, {
     size: '1.15rem',
   });

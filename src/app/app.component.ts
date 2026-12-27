@@ -1,14 +1,12 @@
 import {
   ApplicationRef,
   Component,
-  computed,
   HostListener,
   inject,
   OnInit,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { Event, NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { filter, map } from 'rxjs';
+import { filter } from 'rxjs';
 import { environment } from '../environments/environment';
 import { gestisciCursore } from '../library/functions/cursor.functions';
 import {
@@ -16,27 +14,21 @@ import {
   handlerFunc,
 } from '../library/functions/handler.function';
 import { setLocalStorage } from '../library/functions/storage.function';
-import { AudioComponent } from '../library/dialogs/audio/audio.component';
-import { AudioService } from '../library/dialogs/audio/audio.service';
 import { AppConfigService, LangEnum } from './core/api/appConfig.service';
+import { getLastPostsStorage } from './core/functions/core.function';
 import { FeedPostOld } from './shared/interfaces/opere.interface';
 import { User } from './shared/interfaces/users.interface';
 import { AuthService } from './shared/services/auth.service';
 import { OpereService } from './shared/services/opere.service';
-import { getLastPostsStorage } from './core/functions/core.function';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, AudioComponent],
+  imports: [RouterOutlet],
   template: `
-    <main
-      id="main"
-      [style.padding-bottom.rem]="audioService.currentTrack() ? 6 : null"
-    >
+    <main id="main">
       <router-outlet />
     </main>
-    <app-audio [bottomOffsetRem]="bottomOffset()" />
   `,
   styles: `
     #main {
@@ -45,7 +37,6 @@ import { getLastPostsStorage } from './core/functions/core.function';
   `,
 })
 export class AppComponent implements OnInit {
-  public readonly audioService = inject(AudioService);
   private readonly authService = inject(AuthService);
   private readonly appConfig = inject(AppConfigService);
   private readonly opereService = inject(OpereService);
@@ -53,14 +44,6 @@ export class AppComponent implements OnInit {
   private readonly router = inject(Router);
 
   private readonly keys = environment.LocalStorageKeys;
-
-  public bottomOffset = toSignal(
-    this.router.events.pipe(
-      filter((event: Event) => event instanceof NavigationEnd),
-      map(() => (this.router.url.startsWith('/feature') ? 4 : 1)),
-    ),
-    { initialValue: 1 },
-  );
 
   ngOnInit(): void {
     this.appConfig.requestToken(this.authService.currentUser());

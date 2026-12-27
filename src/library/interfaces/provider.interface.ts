@@ -2,6 +2,7 @@ import { INotificationType } from './error.interface';
 
 export interface IndyProviderConfig {
   confirm: ConfirmConfig;
+  audio: AudioConfig;
   notifiche: {
     defaultDuration: number;
     titles: Record<INotificationType, string>;
@@ -11,6 +12,7 @@ export interface IndyProviderConfig {
 
 export interface IndyProviderOptions {
   confirm?: Partial<ConfirmConfig>;
+  audio?: Partial<AudioConfig>;
   notifiche?: {
     defaultDuration?: number;
     titles?: Partial<Record<INotificationType, string>>;
@@ -23,4 +25,8 @@ export interface ConfirmConfig {
   message: string;
   buttonNo: string;
   buttonSi: string;
+}
+
+export interface AudioConfig {
+  bottomOffsetRem: number;
 }

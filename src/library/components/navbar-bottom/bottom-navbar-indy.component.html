@@ -1,4 +1,8 @@
-<footer class="bottom-navbar" [style.height]="altezzaNavbar()">
+<footer
+  class="bottom-navbar"
+  [style.bottom.rem]="bottomOffsetRem()"
+  [style.height]="altezzaNavbar()"
+>
   <nav>
     @let buttons = pulsanti();
 

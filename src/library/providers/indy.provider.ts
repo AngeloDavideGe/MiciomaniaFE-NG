@@ -38,6 +38,9 @@ const DEFAULT_INDY_CONFIG: IndyProviderConfig = Object.freeze({
     buttonNo: 'No',
     buttonSi: 'Si',
   },
+  audio: {
+    bottomOffsetRem: 1,
+  },
   notifiche: {
     defaultDuration: 5000,
     titles: {
