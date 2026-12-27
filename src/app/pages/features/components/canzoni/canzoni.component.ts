@@ -152,6 +152,14 @@ export class CanzoniComponent implements OnInit {
     effect(() => {
       this.currentButton.set(this.audioService.currentSong()?.title || null);
     });
+
+    effect(() => {
+      this.audioService.songs.set(
+        this.canzoniAll().map((canzone) =>
+          this.mapCanzoneToAudioTrack(canzone),
+        ),
+      );
+    });
   }
 
   ngOnInit(): void {
@@ -181,14 +189,18 @@ export class CanzoniComponent implements OnInit {
         if (this.audioService.currentTrack() === trackUrl) {
           this.audioService.stopTrack();
         } else {
-          this.audioService.playTrack({
-            url: trackUrl,
-            title: canzone.nome,
-            artist: canzone.autore,
-            artwork: canzone.copertina,
-          });
+          this.audioService.playTrack(this.mapCanzoneToAudioTrack(canzone));
         }
       },
+    };
+  }
+
+  private mapCanzoneToAudioTrack(canzone: Canzoni) {
+    return {
+      url: this.getTrackUrl(canzone.path),
+      title: canzone.nome,
+      artist: canzone.autore,
+      artwork: canzone.copertina,
     };
   }
 

@@ -4,6 +4,9 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { SafeHtml } from '@angular/platform-browser';
+import { getIconSafe } from '../../functions/icons.function';
+import { MULTIMEDIA_ICONS } from '../../icons/multimedia-icons.constant';
 import { AudioService } from './audio.service';
 
 @Component({
@@ -27,6 +30,13 @@ import { AudioService } from './audio.service';
 
         <div class="player-controls">
           <button
+            class="control-button"
+            type="button"
+            aria-label="Canzone precedente"
+            [innerHTML]="previousIcon"
+            (click)="audioService.previousSong()"
+          ></button>
+          <button
             class="control-button primary-control"
             type="button"
             [attr.aria-label]="
@@ -35,27 +45,24 @@ import { AudioService } from './audio.service';
                 : 'Riprendi la riproduzione'
             "
             (click)="audioService.togglePlayback()"
-          >
-            @if (audioService.isPlaying()) {
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 4h4v16H7zM15 4h4v16h-4z" />
-              </svg>
-            } @else {
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m8 5 12 7-12 7z" />
-              </svg>
-            }
-          </button>
+            [innerHTML]="
+              audioService.isPlaying() ? pauseIcon : playIcon
+            "
+          ></button>
+          <button
+            class="control-button"
+            type="button"
+            aria-label="Canzone successiva"
+            [innerHTML]="nextIcon"
+            (click)="audioService.nextSong()"
+          ></button>
           <button
             class="control-button"
             type="button"
             aria-label="Ferma la riproduzione"
+            [innerHTML]="stopIcon"
             (click)="audioService.stopTrack()"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 5h14v14H5z" />
-            </svg>
-          </button>
+          ></button>
         </div>
 
         <div
@@ -75,4 +82,21 @@ import { AudioService } from './audio.service';
 export class AudioComponent {
   public readonly audioService = inject(AudioService);
   public readonly bottomOffsetRem = input<number>(0);
+  public readonly playIcon: SafeHtml = getIconSafe(MULTIMEDIA_ICONS.play, {
+    size: '1.15rem',
+  });
+  public readonly pauseIcon: SafeHtml = getIconSafe(MULTIMEDIA_ICONS.pause, {
+    size: '1.15rem',
+  });
+  public readonly previousIcon: SafeHtml = getIconSafe(
+    MULTIMEDIA_ICONS.skipBack,
+    { size: '1.15rem' },
+  );
+  public readonly nextIcon: SafeHtml = getIconSafe(
+    MULTIMEDIA_ICONS.skipForward,
+    { size: '1.15rem' },
+  );
+  public readonly stopIcon: SafeHtml = getIconSafe(MULTIMEDIA_ICONS.stop, {
+    size: '1.15rem',
+  });
 }

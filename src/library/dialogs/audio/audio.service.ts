@@ -7,9 +7,26 @@ import { AudioTrack } from '../../interfaces/navbar.interface';
 export class AudioService {
   private audio: HTMLAudioElement | null = null;
 
+  public songs = signal<AudioTrack[]>([]);
+  public isPlaying = signal<boolean>(false);
   public currentTrack = signal<string | null>(null);
   public currentSong = signal<AudioTrack | null>(null);
-  public isPlaying = signal<boolean>(false);
+
+  public nextSong(): void {
+    const songs = this.songs();
+    const currentIndex = this.getCurrentSongIndex(songs);
+    if (songs.length < 2 || currentIndex < 0) return;
+
+    this.playTrack(songs[(currentIndex + 1) % songs.length]);
+  }
+
+  public previousSong(): void {
+    const songs = this.songs();
+    const currentIndex = this.getCurrentSongIndex(songs);
+    if (songs.length < 2 || currentIndex < 0) return;
+
+    this.playTrack(songs[(currentIndex - 1 + songs.length) % songs.length]);
+  }
 
   public playTrack(track: AudioTrack, endedCallback?: () => void) {
     this.stopTrack();
@@ -73,5 +90,12 @@ export class AudioService {
     this.currentTrack.set(null);
     this.currentSong.set(null);
     this.isPlaying.set(false);
+  }
+
+  private getCurrentSongIndex(songs: AudioTrack[]): number {
+    const currentSong = this.currentSong();
+    return currentSong
+      ? songs.findIndex((song) => song.url === currentSong.url)
+      : -1;
   }
 }

@@ -15,7 +15,7 @@ import {
   INotificationType,
 } from '../../interfaces/error.interface';
 import { NotificationComponent } from './notification.component';
-import { NOTIFICATION_CONFIG } from './notification.provider';
+import { INDY_CONFIG } from '../../providers/indy.provider';
 
 @Injectable({
   providedIn: 'root',
@@ -23,7 +23,7 @@ import { NOTIFICATION_CONFIG } from './notification.provider';
 export class NotificationService implements OnDestroy {
   private readonly appRef = inject(ApplicationRef);
   private readonly environmentInjector = inject(EnvironmentInjector);
-  private readonly config = inject(NOTIFICATION_CONFIG);
+  private readonly config = inject(INDY_CONFIG).notifiche;
   private readonly document = inject(DOCUMENT);
 
   private readonly notificationList = signal<INotificationItem[]>([]);
@@ -35,15 +35,15 @@ export class NotificationService implements OnDestroy {
 
   public show(options?: INotificationOptions): number {
     const id: number = ++this.nextId;
-    const type: INotificationType = options?.type || 'info';
+    const type: INotificationType = options?.type ?? 'info';
 
     this.notificationList.update((notifications) => [
       ...notifications,
       {
         id,
         type,
-        title: options?.title || this.config.titles[type],
-        message: options?.message || this.config.messages[type],
+        title: options?.title ?? this.config.titles[type],
+        message: options?.message ?? this.config.messages[type],
       },
     ]);
 

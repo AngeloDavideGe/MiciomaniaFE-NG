@@ -9,11 +9,8 @@ import {
 import { Observable } from 'rxjs';
 import { callHttpFunc, handlerFunc } from '../../functions/handler.function';
 import { ConfirmComponent } from './confirm.component';
-import {
-  CONFIRM_CONFIG,
-  ConfirmConfig,
-  ConfirmParams,
-} from './confirm.provider';
+import { ConfirmConfig } from '../../interfaces/provider.interface';
+import { INDY_CONFIG } from '../../providers/indy.provider';
 
 @Injectable({
   providedIn: 'root',
@@ -21,19 +18,13 @@ import {
 export class ConfirmService {
   private readonly appRef = inject(ApplicationRef);
   private readonly environmentInjector = inject(EnvironmentInjector);
-  private readonly config = inject(CONFIRM_CONFIG);
+  private readonly config = inject(INDY_CONFIG).confirm;
 
   private confirmComponentRef: ComponentRef<ConfirmComponent> | null = null;
 
   public confirmCustom(params: ConfirmParams): void {
     handlerFunc<boolean>({
-      callHttp: () =>
-        this.confirm({
-          title: params.title,
-          message: params.message,
-          buttonNo: params.buttonNo,
-          buttonSi: params.buttonSi,
-        }),
+      callHttp: () => this.confirm(params),
       nextCall: (result: boolean) => {
         if (result) {
           params.confirmFunc?.();
@@ -78,4 +69,9 @@ export class ConfirmService {
       this.confirmComponentRef = null;
     }
   }
+}
+
+export interface ConfirmParams extends Partial<ConfirmConfig> {
+  confirmFunc?: () => void;
+  notConfirmFunc?: () => void;
 }

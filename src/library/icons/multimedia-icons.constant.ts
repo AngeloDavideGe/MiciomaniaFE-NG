@@ -9,6 +9,10 @@ export const MULTIMEDIA_ICONS = {
   play: (options?: IconOptions) => geticon(['m8 5 12 7-12 7Z'], options),
   pause: (options?: IconOptions) => geticon(['M7 4h4v16H7z', 'M15 4h4v16h-4z'], options),
   stop: (options?: IconOptions) => geticon(['M5 5h14v14H5z'], options),
+  skipBack: (options?: IconOptions) =>
+    geticon(['M19 20 9 12l10-8v16Z', 'M5 19V5'], options),
+  skipForward: (options?: IconOptions) =>
+    geticon(['M5 4l10 8-10 8V4Z', 'M19 5v14'], options),
   volume: (options?: IconOptions) =>
     geticon([
       'M11 5 6 9H3v6h3l5 4Z',

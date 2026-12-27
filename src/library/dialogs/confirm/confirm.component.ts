@@ -1,7 +1,7 @@
 import { Component, model } from '@angular/core';
 import { Subject } from 'rxjs';
 import { ModalIndyComponent } from '../../components/modal/modal-indy.component';
-import { ConfirmConfig } from './confirm.provider';
+import { ConfirmConfig } from '../../interfaces/provider.interface';
 
 @Component({
   selector: 'app-confirm',
